@@ -1,0 +1,60 @@
+import datetime as dt
+
+import pytest
+
+from assistant.slots import ZONE, SlotError, describe, find_date, find_time, resolve
+
+NOW = dt.datetime(2026, 12, 16, 12, 0, tzinfo=ZONE)
+TODAY = NOW.date()
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("tomorrow at 3", (2026, 12, 17)),
+        ("the day after tomorrow", (2026, 12, 18)),
+        ("on monday", (2026, 12, 21)),
+        ("wednesday works", (2026, 12, 23)),
+        ("the 5th of january", (2027, 1, 5)),
+        ("dec 20", (2026, 12, 20)),
+        ("2026-12-22", (2026, 12, 22)),
+        ("the first one please", None),
+        ("31 february", None),
+    ],
+)
+def test_dates(text, expected):
+    assert find_date(text, TODAY) == (dt.date(*expected) if expected else None)
+
+
+def test_next_day_moves_from_the_date_under_discussion():
+    assert find_date("the next day", TODAY, earlier=dt.date(2026, 12, 21)) == dt.date(2026, 12, 22)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [("3pm", (15, 0)), ("at 12 pm", (12, 0)), ("12am", (0, 0)), ("15:00", (15, 0)), ("noon", (12, 0)),
+     ("10:30 a.m", (10, 30)), ("listing 12", None), ("budget 40k", None), ("30pm", None)],
+)
+def test_times(text, expected):
+    assert find_time(text) == (dt.time(*expected) if expected else None)
+
+
+@pytest.mark.parametrize(
+    ("date", "time", "why"),
+    [
+        (dt.date(2026, 12, 20), dt.time(10), "Sunday"),
+        (dt.date(2026, 12, 21), dt.time(20), "8:00 PM"),
+        (dt.date(2026, 12, 21), dt.time(10, 30), "on the hour"),
+        (TODAY, dt.time(9), "already passed"),
+        (dt.date(2027, 6, 1), dt.time(9), "60 days"),
+        (None, dt.time(9), "a day"),
+        (TODAY, None, "a time"),
+    ],
+)
+def test_unusable_slots_say_why(date, time, why):
+    with pytest.raises(SlotError, match=why):
+        resolve(date, time, NOW)
+
+
+def test_a_usable_slot_is_described_in_full():
+    assert describe(resolve(dt.date(2026, 12, 21), dt.time(14), NOW)) == "Monday 21 December at 2:00 PM"
