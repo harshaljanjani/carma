@@ -1,0 +1,308 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T12:43:04+00:00",
+    "code_version": "7cb9edb",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "pgvector": "0.5.1",
+      "sqlite-vec": "0.1.9",
+      "qdrant-client": "1.20.0",
+      "lancedb": "0.42.1",
+      "numpy": "2.5.0"
+    },
+    "data": {
+      "complaints_meta.parquet": "aa8dff1b1ea69842"
+    },
+    "config": {
+      "documents": 149700,
+      "dim": 512,
+      "k": 10,
+      "queries": 300
+    }
+  },
+  "results": [
+    {
+      "store": "numpy in memory",
+      "build_s": 0.1,
+      "filter": "none",
+      "queries": 300,
+      "recall_at_10": 1.0,
+      "returned_too_few": 0,
+      "p50_ms": 4.58,
+      "p95_ms": 5.52
+    },
+    {
+      "store": "numpy in memory",
+      "build_s": 0.1,
+      "filter": "make",
+      "queries": 300,
+      "recall_at_10": 1.0,
+      "returned_too_few": 0,
+      "p50_ms": 4.05,
+      "p95_ms": 26.44
+    },
+    {
+      "store": "numpy in memory",
+      "build_s": 0.1,
+      "filter": "model",
+      "queries": 299,
+      "recall_at_10": 1.0,
+      "returned_too_few": 0,
+      "p50_ms": 0.51,
+      "p95_ms": 2.04
+    },
+    {
+      "store": "numpy in memory",
+      "build_s": 0.1,
+      "filter": "vehicle",
+      "queries": 296,
+      "recall_at_10": 1.0,
+      "returned_too_few": 0,
+      "p50_ms": 0.06,
+      "p95_ms": 0.33
+    },
+    {
+      "store": "sqlite-vec",
+      "build_s": 4.4,
+      "filter": "none",
+      "queries": 300,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 454.2,
+      "p95_ms": 459.2
+    },
+    {
+      "store": "sqlite-vec",
+      "build_s": 4.4,
+      "filter": "make",
+      "queries": 300,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 51.0,
+      "p95_ms": 148.89
+    },
+    {
+      "store": "sqlite-vec",
+      "build_s": 4.4,
+      "filter": "model",
+      "queries": 299,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 5.33,
+      "p95_ms": 22.34
+    },
+    {
+      "store": "sqlite-vec",
+      "build_s": 4.4,
+      "filter": "vehicle",
+      "queries": 296,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 0.63,
+      "p95_ms": 2.96
+    },
+    {
+      "store": "postgres exact",
+      "build_s": 2.4,
+      "filter": "none",
+      "queries": 300,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 63.98,
+      "p95_ms": 85.59
+    },
+    {
+      "store": "postgres exact",
+      "build_s": 2.4,
+      "filter": "make",
+      "queries": 300,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 31.17,
+      "p95_ms": 90.55
+    },
+    {
+      "store": "postgres exact",
+      "build_s": 2.4,
+      "filter": "model",
+      "queries": 299,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 3.12,
+      "p95_ms": 11.86
+    },
+    {
+      "store": "postgres exact",
+      "build_s": 2.4,
+      "filter": "vehicle",
+      "queries": 296,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 0.74,
+      "p95_ms": 1.89
+    },
+    {
+      "store": "postgres hnsw",
+      "build_s": 39.5,
+      "filter": "none",
+      "queries": 300,
+      "recall_at_10": 0.9907,
+      "returned_too_few": 0,
+      "p50_ms": 5.55,
+      "p95_ms": 8.08
+    },
+    {
+      "store": "postgres hnsw",
+      "build_s": 39.5,
+      "filter": "make",
+      "queries": 300,
+      "recall_at_10": 0.9723,
+      "returned_too_few": 0,
+      "p50_ms": 6.37,
+      "p95_ms": 21.78
+    },
+    {
+      "store": "postgres hnsw",
+      "build_s": 39.5,
+      "filter": "model",
+      "queries": 299,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 3.11,
+      "p95_ms": 11.92
+    },
+    {
+      "store": "postgres hnsw",
+      "build_s": 39.5,
+      "filter": "vehicle",
+      "queries": 296,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 0.69,
+      "p95_ms": 1.76
+    },
+    {
+      "store": "postgres hnsw iterative",
+      "build_s": 0.2,
+      "filter": "none",
+      "queries": 300,
+      "recall_at_10": 0.9907,
+      "returned_too_few": 0,
+      "p50_ms": 5.62,
+      "p95_ms": 8.29
+    },
+    {
+      "store": "postgres hnsw iterative",
+      "build_s": 0.2,
+      "filter": "make",
+      "queries": 300,
+      "recall_at_10": 0.9847,
+      "returned_too_few": 0,
+      "p50_ms": 6.4,
+      "p95_ms": 22.04
+    },
+    {
+      "store": "postgres hnsw iterative",
+      "build_s": 0.2,
+      "filter": "model",
+      "queries": 299,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 3.09,
+      "p95_ms": 11.88
+    },
+    {
+      "store": "postgres hnsw iterative",
+      "build_s": 0.2,
+      "filter": "vehicle",
+      "queries": 296,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 0.65,
+      "p95_ms": 1.81
+    },
+    {
+      "store": "qdrant",
+      "build_s": 44.6,
+      "filter": "none",
+      "queries": 300,
+      "recall_at_10": 0.9973,
+      "returned_too_few": 0,
+      "p50_ms": 10.21,
+      "p95_ms": 15.6
+    },
+    {
+      "store": "qdrant",
+      "build_s": 44.6,
+      "filter": "make",
+      "queries": 300,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 7.17,
+      "p95_ms": 11.78
+    },
+    {
+      "store": "qdrant",
+      "build_s": 44.6,
+      "filter": "model",
+      "queries": 299,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 4.7,
+      "p95_ms": 8.23
+    },
+    {
+      "store": "qdrant",
+      "build_s": 44.6,
+      "filter": "vehicle",
+      "queries": 296,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 3.31,
+      "p95_ms": 4.68
+    },
+    {
+      "store": "lancedb",
+      "build_s": 3.0,
+      "filter": "none",
+      "queries": 300,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 342.29,
+      "p95_ms": 382.6
+    },
+    {
+      "store": "lancedb",
+      "build_s": 3.0,
+      "filter": "make",
+      "queries": 300,
+      "recall_at_10": 0.9993,
+      "returned_too_few": 0,
+      "p50_ms": 160.77,
+      "p95_ms": 241.25
+    },
+    {
+      "store": "lancedb",
+      "build_s": 3.0,
+      "filter": "model",
+      "queries": 299,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 26.21,
+      "p95_ms": 93.54
+    },
+    {
+      "store": "lancedb",
+      "build_s": 3.0,
+      "filter": "vehicle",
+      "queries": 296,
+      "recall_at_10": 0.9997,
+      "returned_too_few": 0,
+      "p50_ms": 6.12,
+      "p95_ms": 11.88
+    }
+  ]
+}

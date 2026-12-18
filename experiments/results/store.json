@@ -1,0 +1,179 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T11:58:44+00:00",
+    "code_version": "7cb9edb",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "psycopg": "3.3.10"
+    },
+    "data": {},
+    "config": {
+      "seconds": 8,
+      "cars": 200000,
+      "hot_cars": 20,
+      "slots": 72,
+      "users": 50000
+    }
+  },
+  "results": [
+    {
+      "store": "legacy",
+      "load": "steady 100/s",
+      "writers": 32,
+      "writes_per_s": 97,
+      "p50_ms": 6.0,
+      "p95_ms": 38.97,
+      "p99_ms": 108.55,
+      "max_ms": 184.6,
+      "rejected": 0,
+      "errors": 0,
+      "double_booked": 15
+    },
+    {
+      "store": "legacy",
+      "load": "saturated",
+      "writers": 1,
+      "writes_per_s": 207,
+      "p50_ms": 4.8,
+      "p95_ms": 5.32,
+      "p99_ms": 5.72,
+      "max_ms": 7.7,
+      "rejected": 2,
+      "errors": 0,
+      "double_booked": 36
+    },
+    {
+      "store": "legacy",
+      "load": "saturated",
+      "writers": 32,
+      "writes_per_s": 212,
+      "p50_ms": 4.72,
+      "p95_ms": 5.29,
+      "p99_ms": 8250.55,
+      "max_ms": 8575.5,
+      "rejected": 0,
+      "errors": 0,
+      "double_booked": 49
+    },
+    {
+      "store": "sqlite_normal",
+      "load": "steady 100/s",
+      "writers": 32,
+      "writes_per_s": 95,
+      "p50_ms": 0.22,
+      "p95_ms": 0.31,
+      "p99_ms": 2.51,
+      "max_ms": 11.1,
+      "rejected": 15,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "sqlite_normal",
+      "load": "saturated",
+      "writers": 1,
+      "writes_per_s": 10486,
+      "p50_ms": 0.02,
+      "p95_ms": 0.05,
+      "p99_ms": 0.07,
+      "max_ms": 45.5,
+      "rejected": 19475,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "sqlite_normal",
+      "load": "saturated",
+      "writers": 32,
+      "writes_per_s": 23855,
+      "p50_ms": 0.03,
+      "p95_ms": 0.06,
+      "p99_ms": 0.08,
+      "max_ms": 6838.8,
+      "rejected": 48045,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "sqlite_full",
+      "load": "steady 100/s",
+      "writers": 32,
+      "writes_per_s": 95,
+      "p50_ms": 2.08,
+      "p95_ms": 5.11,
+      "p99_ms": 10.2,
+      "max_ms": 11.8,
+      "rejected": 15,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "sqlite_full",
+      "load": "saturated",
+      "writers": 1,
+      "writes_per_s": 650,
+      "p50_ms": 1.51,
+      "p95_ms": 1.68,
+      "p99_ms": 1.9,
+      "max_ms": 15.1,
+      "rejected": 341,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "sqlite_full",
+      "load": "saturated",
+      "writers": 32,
+      "writes_per_s": 629,
+      "p50_ms": 1.57,
+      "p95_ms": 1.78,
+      "p99_ms": 4.18,
+      "max_ms": 9645.4,
+      "rejected": 338,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "postgres",
+      "load": "steady 100/s",
+      "writers": 32,
+      "writes_per_s": 95,
+      "p50_ms": 2.11,
+      "p95_ms": 3.07,
+      "p99_ms": 3.57,
+      "max_ms": 4.3,
+      "rejected": 15,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "postgres",
+      "load": "saturated",
+      "writers": 1,
+      "writes_per_s": 886,
+      "p50_ms": 1.06,
+      "p95_ms": 1.27,
+      "p99_ms": 1.47,
+      "max_ms": 3.5,
+      "rejected": 589,
+      "errors": 0,
+      "double_booked": 0
+    },
+    {
+      "store": "postgres",
+      "load": "saturated",
+      "writers": 32,
+      "writes_per_s": 9557,
+      "p50_ms": 2.88,
+      "p95_ms": 3.57,
+      "p99_ms": 3.94,
+      "max_ms": 27.0,
+      "rejected": 17768,
+      "errors": 0,
+      "double_booked": 0
+    }
+  ]
+}
