@@ -39,7 +39,7 @@ _BODY_TERMS = sorted(
     key=len,
     reverse=True,
 )
-BODY_RE = re.compile(r"\b(" + "|".join(re.escape(t) for t in _BODY_TERMS) + r")\b", re.I)
+BODY_RE = re.compile(r"\b(" + "|".join(re.escape(t) for t in _BODY_TERMS) + r")(?:e?s)?\b", re.I)
 
 SPEC_NORMALIZE = {
     "us": "usa", "us spec": "usa", "us specs": "usa", "american": "usa",
@@ -65,6 +65,19 @@ def _first(regex, text, normalize):
         return None
     value = match.group(1).lower()
     return normalize.get(value, value)
+
+
+def _all(regex, text, normalize):
+    values = (match.group(1).lower() for match in regex.finditer(text))
+    return list(dict.fromkeys(normalize.get(value, value) for value in values))
+
+
+def find_colors(text):
+    return _all(COLOR_RE, text, COLOR_NORMALIZE)
+
+
+def find_bodies(text):
+    return _all(BODY_RE, text, BODY_NORMALIZE)
 
 
 def find_color(text):

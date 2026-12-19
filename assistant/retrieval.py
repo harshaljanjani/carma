@@ -1,8 +1,7 @@
 import re
 
 from .config import MAX_RESULTS
-from .data import all_listings, summary_text
-from .enrich import load as load_enriched
+from .data import all_listings, search_text
 from .matching import canonical_make, canonical_model
 from .text import tokens as _tokens
 
@@ -11,77 +10,56 @@ def _norm(value):
     return re.sub(r"[^a-z0-9]", "", str(value).lower()) if value else ""
 
 
-def _matches_make(listing, make):
-    return _norm(make) in _norm(listing.make) or _norm(listing.make) in _norm(make)
+def _resolve(values, known, canonical):
+    return {_norm(canonical(value, known) or value) for value in values}
 
 
-def _matches_model(listing, model):
-    return _norm(model) in _norm(listing.model) or _norm(listing.model) in _norm(model)
+def _contains_any(field, wanted):
+    return bool(field) and any(value in _norm(field) for value in wanted)
+
+
+def _filter(listings, query):
+    makes = {listing.make for listing in listings}
+    models = {listing.model for listing in listings}
+    want_make = _resolve(query.make, makes, canonical_make)
+    want_model = _resolve(query.model, models, canonical_model)
+    no_make = _resolve(query.exclude_make, makes, canonical_make)
+    no_model = _resolve(query.exclude_model, models, canonical_model)
+    want_color, no_color = {_norm(c) for c in query.color}, {_norm(c) for c in query.exclude_color}
+    want_body, no_body = {_norm(b) for b in query.body_type}, {_norm(b) for b in query.exclude_body_type}
+
+    def keep(listing):
+        return (
+            (not want_make or _norm(listing.make) in want_make)
+            and (not want_model or _norm(listing.model) in want_model)
+            and _norm(listing.make) not in no_make
+            and _norm(listing.model) not in no_model
+            and (query.year_min is None or listing.year >= query.year_min)
+            and (query.year_max is None or listing.year <= query.year_max)
+            and (
+                query.mileage_max is None
+                or (listing.mileage_km is not None and listing.mileage_km <= query.mileage_max)
+            )
+            and (not want_color or _contains_any(listing.color, want_color))
+            and (not want_body or _contains_any(listing.body_type, want_body))
+            and not _contains_any(listing.color, no_color)
+            and not _contains_any(listing.body_type, no_body)
+        )
+
+    return [listing for listing in listings if keep(listing)]
 
 
 def search(query, limit=MAX_RESULTS):
-    enriched = load_enriched()
-    candidates = all_listings()
-
-    if query.make:
-        canon = canonical_make(query.make, {l.make for l in candidates})
-        if canon:
-            candidates = [l for l in candidates if l.make == canon]
-        else:
-            candidates = [l for l in candidates if _matches_make(l, query.make)]
-    if query.model:
-        canon = canonical_model(query.model, {l.model for l in candidates})
-        if canon:
-            candidates = [l for l in candidates if l.model == canon]
-        else:
-            candidates = [l for l in candidates if _matches_model(l, query.model)]
-    if query.year_min is not None:
-        candidates = [l for l in candidates if l.year >= query.year_min]
-    if query.year_max is not None:
-        candidates = [l for l in candidates if l.year <= query.year_max]
-    if query.mileage_max is not None:
-        candidates = [l for l in candidates if l.mileage_km is not None and l.mileage_km <= query.mileage_max]
-    if query.color:
-        candidates = [l for l in candidates if l.color and _norm(query.color) in _norm(l.color)]
-    if query.body_type:
-        candidates = [l for l in candidates if l.body_type and _norm(query.body_type) in _norm(l.body_type)]
-
-    structured_applied = any(
-        [query.make, query.model, query.year_min is not None, query.year_max is not None,
-         query.mileage_max is not None, query.color, query.body_type]
-    )
-
-    if not query.keywords:
-        return candidates[:limit]
-
-    wanted = set()
-    for kw in query.keywords:
-        wanted.update(_tokens(kw))
+    candidates = _filter(all_listings(), query)
+    wanted = {token for keyword in query.keywords for token in _tokens(keyword)}
     if not wanted:
         return candidates[:limit]
 
     scored = []
     for listing in candidates:
-        hay = " ".join(
-            [
-                listing.make,
-                listing.model,
-                listing.trim,
-                listing.title,
-                summary_text(listing.listing_id),
-                enriched.get(str(listing.listing_id), {}).get("color") or "",
-                enriched.get(str(listing.listing_id), {}).get("body_type") or "",
-                enriched.get(str(listing.listing_id), {}).get("spec") or "",
-            ]
-        )
-        counts = {}
-        for tok in _tokens(hay):
-            counts[tok] = counts.get(tok, 0) + 1
-        score = sum(1 + 0.1 * counts.get(w, 0) for w in wanted if w in counts)
-        scored.append((score, listing))
-
-    if not structured_applied:
+        counts = search_text(listing.listing_id)
+        scored.append((sum(1 + 0.1 * counts[w] for w in wanted if w in counts), listing))
+    if not query.has_filter:
         scored = [pair for pair in scored if pair[0] > 0]
-
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return [listing for _, listing in scored[:limit]]

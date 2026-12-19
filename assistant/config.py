@@ -11,11 +11,12 @@ DATA_DIR.mkdir(exist_ok=True)
 
 CLEANED_CSV = BASE_DIR / "cleaned_dataset.csv"
 ENRICHED_JSON = DATA_DIR / "enriched.json"
-MEMORY_DB = DATA_DIR / "memory.db"
-LEADS_CSV = DATA_DIR / "leads.csv"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://carma:carma@localhost:5432/carma")
 
-MODEL = os.getenv("MODEL", "gemini/gemini-2.5-pro")
-HAS_LLM = bool(os.getenv("GEMINI_API_KEY"))
+MODEL = os.getenv("MODEL", "gemini/gemini-3.8-flash")
+LLM_API_BASE = os.getenv("LLM_API_BASE") or None
+LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "30"))
+HAS_LLM = bool(LLM_API_BASE or os.getenv("GEMINI_API_KEY"))
 
 BOOKING_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 ALL_DAYS = [d.lower() for d in BOOKING_DAYS] + ["sunday"]

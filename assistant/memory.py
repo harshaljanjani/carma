@@ -1,180 +1,175 @@
-import sqlite3
-from datetime import datetime, timezone
+import uuid
+from dataclasses import dataclass, field
 
-from .config import MEMORY_DB
+from psycopg.errors import UniqueViolation
+from psycopg.types.json import Jsonb
+
+from .db import connect
 from .schemas import UserProfile
+from .slots import describe
 
-_SESSIONS = {}
-
-
-def _connect():
-    conn = sqlite3.connect(MEMORY_DB)
-    conn.row_factory = sqlite3.Row
-    return conn
+MAX_TURNS = 20
 
 
-def init():
-    with _connect() as conn:
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS users (
-                user_id TEXT PRIMARY KEY,
-                name TEXT,
-                budget_aed INTEGER,
-                created_at TEXT
-            );
-            CREATE TABLE IF NOT EXISTS preferences (
-                user_id TEXT,
-                preference TEXT,
-                created_at TEXT,
-                UNIQUE(user_id, preference)
-            );
-            CREATE TABLE IF NOT EXISTS liked_listings (
-                user_id TEXT,
-                listing_id INTEGER,
-                created_at TEXT,
-                UNIQUE(user_id, listing_id)
-            );
-            CREATE TABLE IF NOT EXISTS leads (
-                user_id TEXT,
-                listing_id INTEGER,
-                budget_aed INTEGER,
-                requirements TEXT,
-                day TEXT,
-                time TEXT,
-                created_at TEXT
-            );
-            """
+class NameTaken(Exception):
+    pass
+
+
+class NotYours(Exception):
+    pass
+
+
+class SlotTaken(Exception):
+    pass
+
+
+@dataclass
+class Session:
+    session_id: str
+    user_id: str
+    history: list = field(default_factory=list)
+    last_results: list = field(default_factory=list)
+    pending: dict = None
+    degraded: bool = False
+
+    def add(self, role, content):
+        self.history = [*self.history, {"role": role, "content": content}][-MAX_TURNS:]
+
+
+def _ensure_user(conn, user_id):
+    conn.execute("INSERT INTO users (user_id) VALUES (%s) ON CONFLICT DO NOTHING", (user_id,))
+
+
+def create_account(name, passcode_hash):
+    user_id = f"user-{uuid.uuid4()}"
+    try:
+        with connect() as conn:
+            conn.execute("INSERT INTO users (user_id, name) VALUES (%s, %s)", (user_id, name))
+            conn.execute(
+                "INSERT INTO accounts (name_key, user_id, passcode_hash) VALUES (%s, %s, %s)",
+                (name.casefold(), user_id, passcode_hash),
+            )
+    except UniqueViolation as exc:
+        raise NameTaken(name) from exc
+    return user_id
+
+
+def find_account(name):
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT user_id, passcode_hash FROM accounts WHERE name_key = %s", (name.casefold(),)
+        ).fetchone()
+    return (row["user_id"], row["passcode_hash"]) if row else (None, None)
+
+
+def load_session(session_id, user_id):
+    with connect() as conn:
+        _ensure_user(conn, user_id)
+        conn.execute(
+            "INSERT INTO sessions (session_id, user_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+            (session_id, user_id),
+        )
+        row = conn.execute("SELECT user_id, state FROM sessions WHERE session_id = %s", (session_id,)).fetchone()
+    if row["user_id"] != user_id:
+        raise NotYours(session_id)
+    return Session(session_id, user_id, **row["state"])
+
+
+def save_session(session):
+    state = {"history": session.history, "last_results": session.last_results, "pending": session.pending}
+    with connect() as conn:
+        conn.execute(
+            "UPDATE sessions SET state = %s, updated_at = now() WHERE session_id = %s AND user_id = %s",
+            (Jsonb(state), session.session_id, session.user_id),
         )
 
 
-def get_session(session_id, user_id=None):
-    session = _SESSIONS.setdefault(
-        session_id, {"history": [], "last_result_ids": [], "user_id": user_id}
-    )
-    if user_id:
-        session["user_id"] = user_id
-    return session
-
-
-def append_turn(session_id, role, content):
-    session = get_session(session_id)
-    session["history"].append({"role": role, "content": content})
-    session["history"] = session["history"][-20:]
-
-
-def set_last_results(session_id, listing_ids):
-    get_session(session_id)["last_result_ids"] = list(listing_ids)
-
-
-def get_last_results(session_id):
-    return get_session(session_id).get("last_result_ids", [])
-
-
-def get_pending_booking(session_id):
-    return get_session(session_id).get("pending_booking")
-
-
-def set_pending_booking(session_id, data):
-    get_session(session_id)["pending_booking"] = data
-
-
-def clear_pending_booking(session_id):
-    get_session(session_id)["pending_booking"] = None
-
-
-def upsert_user(user_id, name=None, budget_aed=None):
-    now = datetime.now(timezone.utc).isoformat()
-    with _connect() as conn:
-        existing = conn.execute("SELECT * FROM users WHERE user_id = ?", (user_id,)).fetchone()
-        if existing is None:
-            conn.execute(
-                "INSERT INTO users (user_id, name, budget_aed, created_at) VALUES (?, ?, ?, ?)",
-                (user_id, name, budget_aed, now),
-            )
-        else:
-            new_name = name or existing["name"]
-            new_budget = budget_aed if budget_aed is not None else existing["budget_aed"]
-            conn.execute(
-                "UPDATE users SET name = ?, budget_aed = ? WHERE user_id = ?",
-                (new_name, new_budget, user_id),
-            )
+def update_user(user_id, name=None, budget_aed=None):
+    with connect() as conn:
+        conn.execute(
+            "INSERT INTO users (user_id, name, budget_aed) VALUES (%s, %s, %s) "
+            "ON CONFLICT (user_id) DO UPDATE SET name = COALESCE(excluded.name, users.name), "
+            "budget_aed = COALESCE(excluded.budget_aed, users.budget_aed)",
+            (user_id, name, budget_aed),
+        )
 
 
 def add_preference(user_id, preference):
-    if not preference:
-        return
-    now = datetime.now(timezone.utc).isoformat()
-    with _connect() as conn:
+    with connect() as conn:
+        _ensure_user(conn, user_id)
         conn.execute(
-            "INSERT OR IGNORE INTO preferences (user_id, preference, created_at) VALUES (?, ?, ?)",
-            (user_id, preference, now),
+            "INSERT INTO preferences (user_id, preference) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+            (user_id, preference),
         )
 
 
 def add_liked(user_id, listing_id):
-    now = datetime.now(timezone.utc).isoformat()
-    with _connect() as conn:
+    with connect() as conn:
+        _ensure_user(conn, user_id)
         conn.execute(
-            "INSERT OR IGNORE INTO liked_listings (user_id, listing_id, created_at) VALUES (?, ?, ?)",
-            (user_id, int(listing_id), now),
+            "INSERT INTO liked_listings (user_id, listing_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+            (user_id, listing_id),
         )
 
 
-def save_lead(user_id, listing_id, budget_aed, requirements, day, time):
-    now = datetime.now(timezone.utc).isoformat()
-    with _connect() as conn:
-        conn.execute(
-            "INSERT INTO leads (user_id, listing_id, budget_aed, requirements, day, time, created_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (user_id, listing_id, budget_aed, requirements, day, time, now),
+def create_booking(user_id, listing_id, starts_at, budget_aed=None, requirements=None):
+    try:
+        with connect() as conn:
+            _ensure_user(conn, user_id)
+            row = conn.execute(
+                "INSERT INTO bookings (user_id, listing_id, starts_at, budget_aed, requirements) "
+                "VALUES (%s, %s, %s, %s, %s) RETURNING id",
+                (user_id, listing_id, starts_at, budget_aed, requirements),
+            ).fetchone()
+    except UniqueViolation as exc:
+        if exc.diag.constraint_name == "one_viewing_per_user_and_slot":
+            raise SlotTaken(f"You already have a viewing on {describe(starts_at)}.") from exc
+        raise SlotTaken(f"Someone else is viewing that car on {describe(starts_at)}.") from exc
+    return row["id"]
+
+
+def list_bookings(user_id):
+    with connect() as conn:
+        return conn.execute(
+            "SELECT id, listing_id, starts_at FROM bookings "
+            "WHERE user_id = %s AND cancelled_at IS NULL AND starts_at > now() ORDER BY starts_at",
+            (user_id,),
+        ).fetchall()
+
+
+def cancel_booking(user_id, booking_id):
+    with connect() as conn:
+        done = conn.execute(
+            "UPDATE bookings SET cancelled_at = now() WHERE id = %s AND user_id = %s AND cancelled_at IS NULL",
+            (booking_id, user_id),
         )
+        return done.rowcount == 1
 
 
-def get_leads(user_id):
-    with _connect() as conn:
-        rows = conn.execute(
-            "SELECT rowid, listing_id, day, time FROM leads WHERE user_id = ? ORDER BY created_at", (user_id,)
-        ).fetchall()
-    return [{"rowid": r["rowid"], "listing_id": r["listing_id"], "day": r["day"], "time": r["time"]} for r in rows]
-
-
-def delete_lead(rowid):
-    with _connect() as conn:
-        conn.execute("DELETE FROM leads WHERE rowid = ?", (rowid,))
-
-
-def all_leads():
-    with _connect() as conn:
-        rows = conn.execute(
-            "SELECT user_id, listing_id, budget_aed, requirements, day, time, created_at FROM leads ORDER BY created_at"
-        ).fetchall()
-    return [dict(r) for r in rows]
+def all_bookings():
+    with connect() as conn:
+        yield from conn.execute(
+            "SELECT b.user_id, u.name, b.listing_id, b.budget_aed, b.requirements, b.starts_at, b.created_at "
+            "FROM bookings b JOIN users u USING (user_id) WHERE b.cancelled_at IS NULL ORDER BY b.created_at"
+        )
 
 
 def get_profile(user_id):
-    with _connect() as conn:
-        user = conn.execute("SELECT * FROM users WHERE user_id = ?", (user_id,)).fetchone()
+    with connect() as conn:
+        user = conn.execute("SELECT * FROM users WHERE user_id = %s", (user_id,)).fetchone()
         if user is None:
-            return None
+            return UserProfile()
         prefs = conn.execute(
-            "SELECT preference FROM preferences WHERE user_id = ? ORDER BY created_at", (user_id,)
+            "SELECT preference FROM preferences WHERE user_id = %s ORDER BY created_at", (user_id,)
         ).fetchall()
         liked = conn.execute(
-            "SELECT listing_id FROM liked_listings WHERE user_id = ? ORDER BY created_at", (user_id,)
-        ).fetchall()
-        leads = conn.execute(
-            "SELECT listing_id, day, time FROM leads WHERE user_id = ? ORDER BY created_at", (user_id,)
+            "SELECT listing_id FROM liked_listings WHERE user_id = %s ORDER BY created_at", (user_id,)
         ).fetchall()
     return UserProfile(
-        user_id=user["user_id"],
         name=user["name"],
         budget_aed=user["budget_aed"],
-        member_since=user["created_at"],
+        member_since=user["created_at"].isoformat(),
         preferences=[r["preference"] for r in prefs],
         liked_listings=[r["listing_id"] for r in liked],
-        viewings=[f"{r['day']} at {r['time']} (listing {r['listing_id']})" for r in leads],
+        viewings=[f"{describe(r['starts_at'])} (listing {r['listing_id']})" for r in list_bookings(user_id)],
     )
-
-
-init()

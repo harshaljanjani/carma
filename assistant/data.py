@@ -1,42 +1,42 @@
+from collections import Counter
+from functools import lru_cache
+
 import pandas as pd
 
+from . import enrich
 from .config import CLEANED_CSV
-from .enrich import load as load_enriched
+from .privacy import mask_phones
 from .schemas import Listing
+from .text import tokens
 
-_CATALOG = None
+
+@lru_cache(maxsize=1)
+def enriched():
+    return enrich.read_enriched()
 
 
-def _build():
-    df = pd.read_csv(CLEANED_CSV)
-    enriched = load_enriched()
-    catalog = {}
-    for _, row in df.iterrows():
+@lru_cache(maxsize=1)
+def catalog():
+    listings = {}
+    for _, row in pd.read_csv(CLEANED_CSV).iterrows():
         lid = int(row["Listing_ID"])
-        ext = enriched.get(str(lid), {})
-        catalog[lid] = Listing(
+        ext = enriched().get(str(lid), {})
+        listings[lid] = Listing(
             listing_id=lid,
             year=int(row["year"]),
             make=str(row["make"]),
             model=str(row["model"]),
             trim=str(row["trim"]),
-            title=str(row["title"]),
+            title=mask_phones(str(row["title"])),
             color=ext.get("color"),
             body_type=ext.get("body_type"),
             mileage_km=ext.get("mileage_km"),
             price_aed=ext.get("price_aed"),
             price_is_estimate=ext.get("price_is_estimate", False),
             photo_url=str(row["photo_url"]),
-            summary=ext.get("en_summary"),
+            summary=mask_phones(ext.get("en_summary")),
         )
-    return catalog
-
-
-def catalog():
-    global _CATALOG
-    if _CATALOG is None:
-        _CATALOG = _build()
-    return _CATALOG
+    return listings
 
 
 def all_listings():
@@ -48,5 +48,14 @@ def get_listing(listing_id):
 
 
 def summary_text(listing_id):
-    enriched = load_enriched()
-    return enriched.get(str(int(listing_id)), {}).get("en_summary", "")
+    listing = get_listing(listing_id)
+    return (listing.summary if listing else None) or ""
+
+
+@lru_cache(maxsize=None)
+def search_text(listing_id):
+    listing = get_listing(listing_id)
+    spec = enriched().get(str(listing_id), {}).get("spec")
+    fields = [listing.make, listing.model, listing.trim, listing.title, listing.summary, listing.color,
+              listing.body_type, spec]
+    return Counter(tokens(" ".join(field for field in fields if field)))

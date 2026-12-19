@@ -1,22 +1,38 @@
 import json
-from typing import List, Optional
+from typing import Annotated, List, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
 
-from assistant import booking, memory
-from assistant.agent import handle_chat, search_results, stream_chat
+from assistant import auth, booking, memory
+from assistant.agent import handle_chat, stream_chat
 from assistant.data import all_listings, get_listing
+from assistant.retrieval import search
 from assistant.schemas import (
     ChatRequest,
     ChatResponse,
+    Credentials,
     FilterQuery,
     LeadRequest,
     Listing,
+    TokenResponse,
     UserProfile,
 )
 
-app = FastAPI(title="Carma", version="0.1.0")
+app = FastAPI(title="Carma", version="0.2.0")
+
+
+def current_user(authorization: Annotated[Optional[str], Header()] = None) -> auth.Identity:
+    scheme, _, token = (authorization or "").partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        raise HTTPException(status_code=401, detail="sign in first", headers={"WWW-Authenticate": "Bearer"})
+    try:
+        return auth.read_token(token)
+    except auth.AuthError as exc:
+        raise HTTPException(status_code=401, detail=str(exc), headers={"WWW-Authenticate": "Bearer"}) from exc
+
+
+User = Annotated[auth.Identity, Depends(current_user)]
 
 
 @app.get("/health")
@@ -24,20 +40,45 @@ def health():
     return {"status": "ok", "listings": len(all_listings())}
 
 
+@app.post("/auth/guest", response_model=TokenResponse)
+def guest():
+    return TokenResponse(token=auth.issue_token(auth.new_guest()), guest=True)
+
+
+@app.post("/auth/register", response_model=TokenResponse, status_code=201)
+def register(credentials: Credentials):
+    try:
+        user_id = memory.create_account(credentials.name, auth.hash_passcode(credentials.passcode))
+    except memory.NameTaken as exc:
+        raise HTTPException(status_code=409, detail="that name is already registered; sign in instead") from exc
+    return TokenResponse(token=auth.issue_token(auth.Identity(user_id, guest=False)), name=credentials.name)
+
+
+@app.post("/auth/login", response_model=TokenResponse)
+def login(credentials: Credentials):
+    user_id, stored = memory.find_account(credentials.name)
+    if not auth.check_passcode(credentials.passcode, stored):
+        raise HTTPException(status_code=401, detail="name or passcode is wrong")
+    return TokenResponse(token=auth.issue_token(auth.Identity(user_id, guest=False)), name=credentials.name)
+
+
 @app.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest):
-    if not request.message.strip():
-        raise HTTPException(status_code=400, detail="message is empty")
-    return handle_chat(request.session_id, request.user_id, request.message)
+def chat(request: ChatRequest, user: User):
+    try:
+        return handle_chat(request.session_id, user.user_id, request.message)
+    except memory.NotYours as exc:
+        raise HTTPException(status_code=404, detail="conversation not found") from exc
 
 
 @app.post("/chat/stream")
-def chat_stream(request: ChatRequest):
-    if not request.message.strip():
-        raise HTTPException(status_code=400, detail="message is empty")
+def chat_stream(request: ChatRequest, user: User):
+    try:
+        memory.load_session(request.session_id, user.user_id)
+    except memory.NotYours as exc:
+        raise HTTPException(status_code=404, detail="conversation not found") from exc
 
     def events():
-        for event in stream_chat(request.session_id, request.user_id, request.message):
+        for event in stream_chat(request.session_id, user.user_id, request.message):
             yield json.dumps(event) + "\n"
 
     return StreamingResponse(events(), media_type="application/x-ndjson")
@@ -45,29 +86,27 @@ def chat_stream(request: ChatRequest):
 
 @app.get("/inventory", response_model=List[Listing])
 def inventory(
-    make: Optional[str] = None,
-    model: Optional[str] = None,
+    make: Annotated[Optional[List[str]], Query()] = None,
+    model: Annotated[Optional[List[str]], Query()] = None,
+    color: Annotated[Optional[List[str]], Query()] = None,
+    body_type: Annotated[Optional[List[str]], Query()] = None,
     year_min: Optional[int] = None,
     year_max: Optional[int] = None,
     mileage_max: Optional[int] = None,
-    color: Optional[str] = None,
-    body_type: Optional[str] = None,
     q: Optional[str] = None,
-    limit: int = 20,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ):
     query = FilterQuery(
-        make=make,
-        model=model,
+        make=make or [],
+        model=model or [],
+        color=color or [],
+        body_type=body_type or [],
         year_min=year_min,
         year_max=year_max,
         mileage_max=mileage_max,
-        color=color,
-        body_type=body_type,
         keywords=[q] if q else [],
     )
-    return search_results(query)[:limit] if any(
-        [make, model, year_min, year_max, mileage_max, color, body_type, q]
-    ) else all_listings()[:limit]
+    return search(query, limit=limit)
 
 
 @app.get("/inventory/{listing_id}", response_model=Listing)
@@ -78,24 +117,32 @@ def inventory_item(listing_id: int):
     return listing
 
 
-@app.post("/leads")
-def create_lead(lead: LeadRequest):
-    valid, issue = booking.slot_is_valid(lead.day, lead.time)
-    if not valid:
-        raise HTTPException(status_code=400, detail=issue)
-    booking.record_lead(
-        lead.user_id, lead.listing_id, lead.budget_aed, lead.requirements, lead.day, lead.time
-    )
+@app.post("/leads", status_code=201)
+def create_lead(lead: LeadRequest, user: User):
+    if get_listing(lead.listing_id) is None:
+        raise HTTPException(status_code=404, detail="listing not found")
+    try:
+        start = booking.resolve(lead.date, lead.time)
+        booking_id = memory.create_booking(
+            user.user_id, lead.listing_id, start, lead.budget_aed, lead.requirements
+        )
+    except booking.SlotError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except memory.SlotTaken as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     if lead.budget_aed:
-        memory.upsert_user(lead.user_id, budget_aed=lead.budget_aed)
-    if lead.listing_id is not None:
-        memory.add_liked(lead.user_id, lead.listing_id)
-    return {"status": "recorded"}
+        memory.update_user(user.user_id, budget_aed=lead.budget_aed)
+    memory.add_liked(user.user_id, lead.listing_id)
+    return {"status": "recorded", "id": booking_id}
 
 
-@app.get("/users/{user_id}", response_model=UserProfile)
-def user_profile(user_id: str):
-    profile = memory.get_profile(user_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="user not found")
-    return profile
+@app.get("/leads.csv")
+def export_leads(x_staff_key: Annotated[Optional[str], Header()] = None):
+    if not auth.is_staff(x_staff_key):
+        raise HTTPException(status_code=403, detail="staff only")
+    return StreamingResponse(booking.export_csv(), media_type="text/csv")
+
+
+@app.get("/users/me", response_model=UserProfile)
+def user_profile(user: User):
+    return memory.get_profile(user.user_id)

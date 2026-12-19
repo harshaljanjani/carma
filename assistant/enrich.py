@@ -6,6 +6,7 @@ import time
 import pandas as pd
 
 from .config import CLEANED_CSV, ENRICHED_JSON, HAS_LLM
+from .privacy import mask_phones
 from .schemas import EnrichedListing
 from .vocab import find_body, find_color, find_spec
 
@@ -20,7 +21,7 @@ def _to_int(token):
 
 
 def _regex_enrich(row):
-    text = f"{row['title']} {row['description']}"
+    text = mask_phones(f"{row['title']} {row['description']}")
     color = find_color(text)
     body = find_body(text)
     spec = find_spec(text)
@@ -50,7 +51,7 @@ def _regex_enrich(row):
         color=color,
         body_type=body,
         spec=spec,
-        en_summary=str(row["description"]).strip()[:600],
+        en_summary=mask_phones(str(row["description"])).strip()[:600],
     )
 
 
@@ -75,7 +76,9 @@ ENRICH_SYSTEM = (
 def _llm_enrich(row):
     from .llm import LLMUnavailable, structured
 
-    text = f"Listing_ID: {row['Listing_ID']}\nTitle: {row['title']}\nDescription: {row['description']}"
+    text = mask_phones(
+        f"Listing_ID: {row['Listing_ID']}\nTitle: {row['title']}\nDescription: {row['description']}"
+    )
     for attempt in range(3):
         try:
             result = structured(EnrichedListing, ENRICH_SYSTEM, text)
@@ -91,7 +94,7 @@ def _llm_enrich(row):
         result.body_type = result.body_type.lower() if result.body_type else None
         result.spec = result.spec.lower() if result.spec else None
         if not result.en_summary:
-            result.en_summary = str(row["description"]).strip()[:600]
+            result.en_summary = mask_phones(str(row["description"])).strip()[:600]
         return result, "llm"
     return _regex_enrich(row), "error_fallback"
 
@@ -116,9 +119,9 @@ def build(use_llm=None):
     return records
 
 
-def load():
+def read_enriched():
     if not ENRICHED_JSON.exists():
-        build()
+        build(use_llm=False)
     return json.loads(ENRICHED_JSON.read_text())
 
 

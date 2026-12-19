@@ -50,24 +50,38 @@ def canonical_model(query, known_models):
     return None
 
 
+def _find_all(text, phrases):
+    found = []
+    for phrase in sorted(phrases, key=len, reverse=True):
+        pattern = rf"(?<!\w){re.escape(phrase)}s?(?!\w)"
+        match = re.search(pattern, text)
+        if match:
+            found.append((match.start(), phrases[phrase]))
+            text = re.sub(pattern, lambda m: " " * len(m.group(0)), text)
+    return list(dict.fromkeys(value for _, value in sorted(found)))
+
+
+def detect_makes(text, known_makes):
+    phrases = {make: make for make in known_makes}
+    for alias, canonical in MAKE_ALIASES.items():
+        if canonical in known_makes:
+            phrases.setdefault(alias, canonical)
+    return _find_all(_norm(text), phrases)
+
+
+def detect_models(text, known_models):
+    phrases = {}
+    for model in known_models:
+        if len(model) < 2 or model == "other":
+            continue
+        for variant in (model, model.replace("-", " "), model.replace(" ", "-")):
+            phrases.setdefault(variant, model)
+    return _find_all(_norm(text), phrases)
+
+
 def detect_make(text, known_makes):
-    t = _norm(text)
-    mapping = {m: m for m in known_makes}
-    for alias, canon in MAKE_ALIASES.items():
-        if canon in known_makes:
-            mapping.setdefault(alias, canon)
-    for phrase in sorted(mapping, key=len, reverse=True):
-        if re.search(r"\b" + re.escape(phrase) + r"\b", t):
-            return mapping[phrase]
-    return None
+    return next(iter(detect_makes(text, known_makes)), None)
 
 
 def detect_model(text, known_models):
-    t = _norm(text)
-    for model in sorted(known_models, key=len, reverse=True):
-        if len(model) < 2:
-            continue
-        variants = {model, model.replace("-", " "), model.replace(" ", "-")}
-        if any(re.search(r"\b" + re.escape(v) + r"\b", t) for v in variants):
-            return model
-    return None
+    return next(iter(detect_models(text, known_models)), None)

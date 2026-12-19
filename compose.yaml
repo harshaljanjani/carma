@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: carma
+      POSTGRES_PASSWORD: carma
+      POSTGRES_DB: carma
+    ports:
+      - "127.0.0.1:5432:5432"
+    shm_size: 6gb
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carma"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  db:

@@ -5,6 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from assistant.agent import _classify
 from assistant.config import HAS_LLM
+from assistant.memory import Session
 
 CASES = [
     ("hi there", "chitchat"),
@@ -32,7 +33,7 @@ def evaluate():
     per_class = {l: [0, 0] for l in labels}
     confusion = []
     for message, expected in CASES:
-        got = _classify("evalsession", message).intent
+        got = _classify(Session("eval", "eval"), message).intent
         per_class[expected][1] += 1
         if got == expected:
             correct += 1

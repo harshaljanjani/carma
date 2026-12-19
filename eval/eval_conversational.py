@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from assistant import memory
 from assistant.agent import _classify, handle_chat
+from assistant.slots import ZONE
 
 RESULTS = []
 
@@ -19,7 +20,13 @@ def sid():
 
 
 def uid():
-    return "CEval" + uuid.uuid4().hex[:8]
+    user_id = "CEval" + uuid.uuid4().hex[:8]
+    memory.update_user(user_id, name=user_id)
+    return user_id
+
+
+def booked_on(leads, day):
+    return any(f"{l['starts_at'].astimezone(ZONE):%A}" == day for l in leads)
 
 
 INTENT_CASES = [
@@ -103,7 +110,7 @@ INTENT_CASES = [
 
 def run_intent():
     for category, message, expected in INTENT_CASES:
-        got = _classify(sid(), message).intent
+        got = _classify(memory.Session(sid(), uid()), message).intent
         check("intent:" + category, f"{message!r} -> {expected}", got == expected, f"got {got}")
 
 
@@ -148,8 +155,8 @@ def run_booking_flows():
     handle_chat(s, u, "show me a toyota")
     handle_chat(s, u, "book the first one for monday at 2pm, budget 40k")
     handle_chat(s, u, "yes")
-    leads = memory.get_leads(u)
-    check("booking", "multi-turn book records a lead", any(l["day"] == "Monday" for l in leads), f"leads={len(leads)}")
+    leads = memory.list_bookings(u)
+    check("booking", "multi-turn book records a lead", booked_on(leads, "Monday"), f"leads={len(leads)}")
 
     u, s = uid(), sid()
     handle_chat(s, u, "show me a bmw")
@@ -158,20 +165,20 @@ def run_booking_flows():
     handle_chat(s, u, "the first one, wednesday 5pm, budget 30k")
     r2 = handle_chat(s, u, "yep this is the one")
     check("booking", "'yep this is the one' confirms + records",
-          any(l["day"] == "Wednesday" for l in memory.get_leads(u)), r2.reply[:50])
+          booked_on(memory.list_bookings(u), "Wednesday"), r2.reply[:50])
 
     u, s = uid(), sid()
     handle_chat(s, u, "show me a bentley")
     handle_chat(s, u, "book the first one for friday at 10am, budget 200k")
     r = handle_chat(s, u, "no thanks")
     check("booking", "'no thanks' at confirm does NOT record",
-          not memory.get_leads(u) and "won't book" in r.reply.lower(), r.reply[:50])
+          not memory.list_bookings(u) and "won't book" in r.reply.lower(), r.reply[:50])
 
     u, s = uid(), sid()
     handle_chat(s, u, "show me a toyota")
     handle_chat(s, u, "book the first one for tomorrow at 11am, budget 50k")
     handle_chat(s, u, "go for it")
-    check("booking", "relative date 'tomorrow' books", len(memory.get_leads(u)) == 1, f"leads={memory.get_leads(u)}")
+    check("booking", "relative date 'tomorrow' books", len(memory.list_bookings(u)) == 1, f"leads={memory.list_bookings(u)}")
 
     u, s = uid(), sid()
     handle_chat(s, u, "show me a toyota")
@@ -189,7 +196,7 @@ def run_booking_flows():
           "budget" in q.reply.lower() or "requirement" in q.reply.lower(), q.reply[:50])
     handle_chat(s, u, "budget 45k, must have a sunroof")
     handle_chat(s, u, "yes")
-    check("booking", "qualify captures budget+requirements into lead", len(memory.get_leads(u)) == 1, f"leads={memory.get_leads(u)}")
+    check("booking", "qualify captures budget+requirements into lead", len(memory.list_bookings(u)) == 1, f"leads={memory.list_bookings(u)}")
 
 
 def run_manage():
@@ -200,7 +207,7 @@ def run_manage():
     r = handle_chat(s, u, "show my bookings")
     check("manage", "view returns booking rows", len(r.bookings) >= 1, f"n={len(r.bookings)}")
     r2 = handle_chat(s, u, "cancel my toyota booking")
-    check("manage", "cancel removes the booking", len(memory.get_leads(u)) == 0, f"remaining={len(r2.bookings)}")
+    check("manage", "cancel removes the booking", len(memory.list_bookings(u)) == 0, f"remaining={len(r2.bookings)}")
 
 
 def run_reference():
@@ -251,7 +258,7 @@ def run_edge():
     handle_chat(s, u, "skip")
     handle_chat(s, u, "yes")
     handle_chat(s, u, "cancel it")
-    check("edge", "book then cancel leaves no bookings", len(memory.get_leads(u)) == 0, f"leads={len(memory.get_leads(u))}")
+    check("edge", "book then cancel leaves no bookings", len(memory.list_bookings(u)) == 0, f"leads={len(memory.list_bookings(u))}")
 
     u, s = uid(), sid()
     r = handle_chat(s, u, "umm i dunno, just show me whatever you got")
