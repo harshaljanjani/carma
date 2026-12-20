@@ -8,7 +8,7 @@ design is data-driven.
 
 ### Quick start
 
-Requires [uv](https://docs.astral.sh/uv/) and a [Google AI Studio](https://aistudio.google.com/) API key.
+Requires [uv](https://docs.astral.sh/uv/), Docker, and a [Google AI Studio](https://aistudio.google.com/) API key.
 Commands below assume a Linux/WSL shell (bash).
 
 ```bash
@@ -20,6 +20,8 @@ cp .env.example .env
 # then edit .env and replace GEMINI_API_KEY with your key; it is auto-loaded (python-dotenv)
 # on every run, so this persists across sessions. Alternatively, for the current shell only:
 export GEMINI_API_KEY="your_google_ai_studio_key_here"
+# start Postgres (accounts, sessions, bookings); the schema is created on first use
+docker compose up -d --wait db
 # one-time: build the enriched catalog (data/enriched.json)
 uv run python -m assistant.enrich
 ```
@@ -39,9 +41,10 @@ uv run uvicorn main:app --reload --port 8000
 uv run streamlit run app.py
 ```
 
-Open the Streamlit URL, optionally enter your name in the header field (this is your user ID), and chat.
-To prove cross-session recall, chat with a name, refresh the page for a fresh session, and greet the
-assistant again, you should see that your name, budget, and preferences persist.
+Open the Streamlit URL and chat as a guest, or create an account from the header to be remembered.
+To prove cross-session recall, chat while signed in, refresh the page for a fresh session, sign in again,
+and greet the assistant; you should see that your name, budget, and preferences persist. Set `CARMA_SECRET`
+to keep sign-ins valid across backend restarts.
 
 ### Demo
 
@@ -58,7 +61,7 @@ multi-turn conversation and cross-session recall. Streamlit's `st.session_state`
 short-term memory model. The client is a thin `httpx` transport with no LLM keys or business logic; 
 swap it for a notebook without touching `main.py`.
 
-**Agent framework (LiteLLM to `gemini/gemini-2.5-pro`):** One provider-agnostic interface for
+**Agent framework (LiteLLM to `gemini/gemini-3.8-flash`):** One provider-agnostic interface for
 tool-calling and Pydantic-structured output. A heavier agent framework would be over-engineering for a
 single tool-routing loop over 100 rows.
 
@@ -68,10 +71,19 @@ range, `make`, `model`) drive deterministic filtering; a lexical keyword score (
 terms) over an LLM-normalised English summary handles soft attributes like colour and body type. The LLM
 extracts a typed `FilterQuery`, <ins>never free-form SQL</ins>, so numeric constraints can't silently fail.
 
-**Memory (SQLite for long-term) and in-process session state (for short-term).** Short-term memory keeps an
-ordered list of the last shown `Listing_ID`s, so "the mileage on the first one" resolves to a concrete
-row rather than fuzzy text. Long-term memory uses SQLite (relational, zero-infra) to join users,
-preferences, liked listings, and leads by the stable `Listing_ID`.
+**Memory (Postgres for long-term and session state).** Short-term memory keeps an ordered list of the last
+shown `Listing_ID`s, so "the mileage on the first one" resolves to a concrete row rather than fuzzy text; it
+is stored per conversation, so a restart loses nothing. Long-term memory joins users, preferences, liked
+listings, and bookings by the stable `Listing_ID`. The move away from SQLite was decided by measurement; see
+[the store decision](docs/decisions/store.md).
+
+**Identity (Signed tokens, guest by default).** A typed name is a label and never proof: every request acts
+as the user in its signed token, and each read or cancellation is scoped to that user in the SQL itself. A
+name given in conversation changes how the assistant addresses someone, not whose bookings it can see.
+
+**Bookings (Real dates, uniqueness in the schema).** "Tomorrow at 3pm" resolves to one date and hour in
+Dubai time and is read back in full before anything is written. A unique index allows one viewing per car and
+slot, so two people confirming at the same moment cannot both succeed.
 
 **Intent & guardrails (Two-stage, routing decoupled from execution):** A cheap Pydantic-constrained
 classifier labels each message; the backend then dispatches in Python. Out-of-scope requests (non-
@@ -118,6 +130,13 @@ uv run python eval/eval_intent.py
 uv run python eval/eval_conversational.py
 ```
 
+The scores above describe the original system on `gemini-2.5-pro`, which Google retired on 1 December 2026,
+and they flatter it: the expected answers come from the same enriched fields the search filters on, eight of
+the 37 queries match no car and scored 1.00 for returning nothing, and "after 2020" was counted as including
+2020 on both sides. The scripts now use strict bounds, report empty queries separately, and cover exclusions
+("not black") and alternatives ("bmw or audi"), which the original answered wrongly. Without a model, the
+behavioural harness passes 74 of 118 assertions, against 72 for the original.
+
 The two retrieval evals use the deterministic heuristic extractor by default; set `EVAL_LLM=1` to
 route filter extraction through the LLM instead.
 
@@ -129,8 +148,10 @@ route filter extraction through the LLM instead.
 | POST | `/chat/stream` | Same, streamed as NDJSON token events plus a final event (listings, bookings) |
 | GET | `/inventory` | Structured inventory retrieval (`make`, `model`, `year_min/max`, `mileage_max`, `color`, `body_type`, `q`) |
 | GET | `/inventory/{id}` | Single listing |
-| POST | `/leads` | Persist a qualified lead (also appended to `data/leads.csv`) |
-| GET | `/users/{id}` | Long-term profile rehydration |
+| POST | `/auth/guest`, `/auth/register`, `/auth/login` | Issue a signed token, sent as `Authorization: Bearer` |
+| POST | `/leads` | Persist a qualified lead for the signed-in user |
+| GET | `/leads.csv` | Export leads (staff key) |
+| GET | `/users/me` | Long-term profile rehydration |
 | GET | `/health` | Liveness + listing count |
 
 ### Out of scope / future work
@@ -152,9 +173,14 @@ assistant/
   agent.py             two-stage router + dispatch (orchestration)
   llm.py               LiteLLM wrapper (completion + structured output)
   enrich.py            one-time LLM/regex enrichment pass
+  query.py             rule-based query parsing (negation, alternatives, year bounds)
   retrieval.py         hybrid structured + lexical search
-  memory.py            SQLite long-term + in-session short-term memory
-  booking.py           slot validation + lead capture to CSV
+  auth.py              signed tokens + passcodes
+  memory.py            users, sessions, and bookings in Postgres
+  slots.py, booking.py date resolution + lead export
+  privacy.py           phone number masking
   guardrails.py        out-of-scope decline messages
-  data.py, schemas.py, config.py, text.py
+  db.py, data.py, schemas.py, config.py, text.py
+experiments/           benchmarks behind each decision, with raw results
+docs/decisions/        what was chosen, against what, and why
 ```
