@@ -33,7 +33,7 @@ class FilterQuery(BaseModel):
 
 
 class EnrichedListing(BaseModel):
-    listing_id: int
+    listing_id: int = 0
     price_aed: Optional[int] = None
     price_is_estimate: bool = False
     mileage_km: Optional[int] = None

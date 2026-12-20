@@ -1,0 +1,52 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T12:22:36+00:00",
+    "code_version": "7cb9edb",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "litellm": "1.90.2",
+      "openai": "2.44.0",
+      "httpx": "0.28.1"
+    },
+    "data": {},
+    "config": {
+      "calls": 600,
+      "threads": 16
+    }
+  },
+  "results": [
+    {
+      "client": "litellm",
+      "import_s": 4.82,
+      "peak_memory_mb": 230,
+      "p50_ms": 3.64,
+      "p95_ms": 4.0,
+      "calls_per_s_16_threads": 222,
+      "packages": 48,
+      "installed_mb": 122.5
+    },
+    {
+      "client": "openai",
+      "import_s": 0.59,
+      "peak_memory_mb": 75,
+      "p50_ms": 1.83,
+      "p95_ms": 2.07,
+      "calls_per_s_16_threads": 488,
+      "packages": 16,
+      "installed_mb": 15.6
+    },
+    {
+      "client": "httpx",
+      "import_s": 0.14,
+      "peak_memory_mb": 41,
+      "p50_ms": 0.84,
+      "p95_ms": 0.95,
+      "calls_per_s_16_threads": 1048,
+      "packages": 7,
+      "installed_mb": 1.9
+    }
+  ]
+}

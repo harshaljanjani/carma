@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from eval_retrieval import enr, evaluate, report
+from eval.eval_retrieval import enr, evaluate, report
 
 HELDOUT = [
     ("make", "any nissan please", lambda l: l.make == "nissan"),

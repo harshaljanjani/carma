@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 DOMAIN_STOPWORDS = {
     "car", "cars", "vehicle", "vehicles", "used", "sale", "sell", "selling", "buy",
@@ -10,37 +11,12 @@ DOMAIN_STOPWORDS = {
     "stuff", "thing", "things", "something", "anything", "list",
 }
 
-_STOPWORDS = None
-
-
-def _load_nltk_stopwords():
-    try:
-        import nltk
-        from nltk.corpus import stopwords
-
-        def collect():
-            return set(stopwords.words("english")) | set(stopwords.words("arabic"))
-
-        try:
-            return collect()
-        except LookupError:
-            nltk.download("stopwords", quiet=True)
-            return collect()
-    except Exception:
-        return set()
-
-
-def stopwords_set():
-    global _STOPWORDS
-    if _STOPWORDS is None:
-        _STOPWORDS = _load_nltk_stopwords() | DOMAIN_STOPWORDS
-    return _STOPWORDS
+STOPWORDS = DOMAIN_STOPWORDS | set(Path(__file__).with_name("stopwords.txt").read_text(encoding="utf-8").splitlines())
 
 
 def tokens(text):
-    stops = stopwords_set()
     return [
         t
         for t in re.findall(r"[^\W_]+", str(text).lower(), re.UNICODE)
-        if t not in stops and len(t) > 1
+        if t not in STOPWORDS and len(t) > 1
     ]

@@ -3,8 +3,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from eval.sandbox import use_throwaway_database
+
+use_throwaway_database()
+
 from assistant.agent import _classify
-from assistant.config import HAS_LLM
+from assistant.llm import LLMError, complete
 from assistant.memory import Session
 
 CASES = [
@@ -43,9 +47,16 @@ def evaluate():
     return correct, per_class, confusion
 
 
+def model_answers():
+    try:
+        return bool(complete("Reply with the word ok.", [{"role": "user", "content": "ready?"}]))
+    except LLMError:
+        return False
+
+
 def report():
     correct, per_class, confusion = evaluate()
-    mode = "LLM classifier" if HAS_LLM else "deterministic heuristic fallback (no GEMINI_API_KEY)"
+    mode = "LLM classifier" if model_answers() else "deterministic heuristic fallback (no model reachable)"
     print(f"intent classification metric | path: {mode}")
     print(f"accuracy: {correct}/{len(CASES)} = {correct/len(CASES):.1%}")
     print("per-intent recall:")

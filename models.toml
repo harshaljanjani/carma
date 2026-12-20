@@ -1,0 +1,13 @@
+[roles]
+chat = ["gpu", "cpu"]
+
+[providers.gpu]
+base_url = "http://localhost:8001/v1"
+model = "carma"
+thinking_switch = true
+
+[providers.cpu]
+base_url = "http://localhost:8002/v1"
+model = "carma"
+timeout_s = 120
+thinking_switch = true

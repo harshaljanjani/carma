@@ -1,65 +1,50 @@
 import json
+from functools import lru_cache
 from typing import List, Type, TypeVar
 
-import litellm
 from pydantic import BaseModel, ValidationError
 
-from .config import HAS_LLM, LLM_API_BASE, LLM_TIMEOUT_S, MODEL
+from .gateway import Gateway, LLMError, LLMUnavailable
 
-litellm.drop_params = True
+__all__ = ["LLMError", "LLMUnavailable", "complete", "gateway", "stream_complete", "structured"]
 
 T = TypeVar("T", bound=BaseModel)
 
 
-class LLMError(RuntimeError):
-    pass
+@lru_cache(maxsize=1)
+def gateway():
+    return Gateway.from_file()
 
 
-class LLMUnavailable(LLMError):
-    pass
+def _messages(system, messages):
+    return [{"role": "system", "content": system}, *messages]
 
 
-def _call(system, messages, **options):
-    if not HAS_LLM:
-        raise LLMUnavailable("No model is configured; set GEMINI_API_KEY or LLM_API_BASE.")
-    try:
-        return litellm.completion(
-            model=MODEL,
-            api_base=LLM_API_BASE,
-            timeout=LLM_TIMEOUT_S,
-            messages=[{"role": "system", "content": system}, *messages],
-            **options,
-        )
-    except Exception as exc:
-        raise LLMError(f"{type(exc).__name__}: {exc}") from exc
-
-
-def complete(system: str, messages: List[dict], temperature: float = 0.3) -> str:
-    content = _call(system, messages, temperature=temperature).choices[0].message.content
-    if not content:
+def complete(system: str, messages: List[dict], temperature: float = 0.3, step: str = "reply") -> str:
+    reply = gateway().chat(_messages(system, messages), step=step, temperature=temperature, max_tokens=600)
+    if not reply.content:
         raise LLMError("the model returned an empty reply")
-    return content
+    return reply.content
 
 
-def stream_complete(system: str, messages: List[dict], temperature: float = 0.3):
-    parts = _call(system, messages, temperature=temperature, stream=True)
-    try:
-        for part in parts:
-            delta = part.choices[0].delta.content
-            if delta:
-                yield delta
-    except Exception as exc:
-        raise LLMError(f"stream broke: {type(exc).__name__}: {exc}") from exc
+def stream_complete(system: str, messages: List[dict], temperature: float = 0.3, step: str = "reply"):
+    yield from gateway().stream(_messages(system, messages), step=step, temperature=temperature, max_tokens=600)
 
 
-def structured(schema: Type[T], system: str, user: str, temperature: float = 0.0) -> T:
-    response = _call(
-        system, [{"role": "user", "content": user}], temperature=temperature, response_format=schema
+def schema_format(schema: Type[BaseModel]) -> dict:
+    return {"type": "json_schema", "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema()}}
+
+
+def structured(schema: Type[T], system: str, user: str, temperature: float = 0.0, max_tokens: int = 200) -> T:
+    reply = gateway().chat(
+        _messages(system, [{"role": "user", "content": user}]),
+        step=schema.__name__, cache=temperature == 0, temperature=temperature, max_tokens=max_tokens,
+        response_format=schema_format(schema),
     )
-    return _parse(schema, response.choices[0].message.content or "")
+    return parse(schema, reply.content)
 
 
-def _parse(schema: Type[T], content: str) -> T:
+def parse(schema: Type[T], content: str) -> T:
     start, end = content.find("{"), content.rfind("}")
     try:
         return schema.model_validate(json.loads(content[start : end + 1]))

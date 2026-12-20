@@ -1,11 +1,10 @@
 import json
 import re
 import sys
-import time
 
 import pandas as pd
 
-from .config import CLEANED_CSV, ENRICHED_JSON, HAS_LLM
+from .config import CLEANED_CSV, ENRICHED_JSON
 from .privacy import mask_phones
 from .schemas import EnrichedListing
 from .vocab import find_body, find_color, find_spec
@@ -74,34 +73,25 @@ ENRICH_SYSTEM = (
 
 
 def _llm_enrich(row):
-    from .llm import LLMUnavailable, structured
+    from .llm import LLMError, LLMUnavailable, structured
 
-    text = mask_phones(
-        f"Listing_ID: {row['Listing_ID']}\nTitle: {row['title']}\nDescription: {row['description']}"
-    )
-    for attempt in range(3):
-        try:
-            result = structured(EnrichedListing, ENRICH_SYSTEM, text)
-        except LLMUnavailable:
-            return _regex_enrich(row), "no_key"
-        except Exception:
-            time.sleep(2 ** attempt)
-            continue
-        if result is None:
-            return _regex_enrich(row), "parse_fallback"
-        result.listing_id = int(row["Listing_ID"])
-        result.color = result.color.lower() if result.color else None
-        result.body_type = result.body_type.lower() if result.body_type else None
-        result.spec = result.spec.lower() if result.spec else None
-        if not result.en_summary:
-            result.en_summary = mask_phones(str(row["description"])).strip()[:600]
-        return result, "llm"
-    return _regex_enrich(row), "error_fallback"
+    text = mask_phones(f"Title: {row['title']}\nDescription: {row['description']}")
+    try:
+        result = structured(EnrichedListing, ENRICH_SYSTEM, text, max_tokens=500)
+    except LLMUnavailable:
+        return _regex_enrich(row), "no_model"
+    except LLMError:
+        return _regex_enrich(row), "error_fallback"
+    result.listing_id = int(row["Listing_ID"])
+    result.color = result.color.lower() if result.color else None
+    result.body_type = result.body_type.lower() if result.body_type else None
+    result.spec = result.spec.lower() if result.spec else None
+    if not result.en_summary:
+        result.en_summary = mask_phones(str(row["description"])).strip()[:600]
+    return result, "llm"
 
 
-def build(use_llm=None):
-    if use_llm is None:
-        use_llm = HAS_LLM
+def build(use_llm=True):
     df = pd.read_csv(CLEANED_CSV)
     records = {}
     counts = {}
@@ -126,10 +116,7 @@ def read_enriched():
 
 
 if __name__ == "__main__":
-    force_llm = "--llm" in sys.argv
-    force_regex = "--regex" in sys.argv
-    mode = True if force_llm else (False if force_regex else None)
-    built = build(use_llm=mode)
+    built = build(use_llm="--regex" not in sys.argv)
     priced = sum(1 for v in built.values() if v.get("price_aed"))
     print(f"enriched {len(built)} listings -> {ENRICHED_JSON}")
     print(f"price present: {priced} | mileage present: {sum(1 for v in built.values() if v.get('mileage_km'))}")

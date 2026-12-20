@@ -4,6 +4,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from eval.sandbox import use_throwaway_database
+
+use_throwaway_database()
+
 from assistant.agent import _extract_filter
 from assistant.data import all_listings
 from assistant.enrich import read_enriched

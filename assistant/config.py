@@ -13,10 +13,8 @@ CLEANED_CSV = BASE_DIR / "cleaned_dataset.csv"
 ENRICHED_JSON = DATA_DIR / "enriched.json"
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://carma:carma@localhost:5432/carma")
 
-MODEL = os.getenv("MODEL", "gemini/gemini-3.8-flash")
-LLM_API_BASE = os.getenv("LLM_API_BASE") or None
-LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "30"))
-HAS_LLM = bool(LLM_API_BASE or os.getenv("GEMINI_API_KEY"))
+MODELS_FILE = BASE_DIR / "models.toml"
+LLM_PROVIDERS = [p.strip() for p in os.environ["LLM_PROVIDERS"].split(",")] if "LLM_PROVIDERS" in os.environ else None
 
 BOOKING_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 ALL_DAYS = [d.lower() for d in BOOKING_DAYS] + ["sunday"]
