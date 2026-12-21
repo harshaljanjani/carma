@@ -1,9 +1,21 @@
+[server]
+enableStaticServing = true
+
 [theme]
+font = "Inter"
 base = "light"
 primaryColor = "#E4002B"
 backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f5f5f7"
 textColor = "#111114"
 
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/inter.woff2"
+weight = "100 900"
+
 [client]
 toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
