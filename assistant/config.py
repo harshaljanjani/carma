@@ -10,7 +10,7 @@ DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
 CLEANED_CSV = BASE_DIR / "cleaned_dataset.csv"
-ENRICHED_JSON = DATA_DIR / "enriched.json"
+ENRICHED_JSON = BASE_DIR / "enriched_dataset.json"
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://carma:carma@localhost:5432/carma")
 
 MODELS_FILE = BASE_DIR / "models.toml"

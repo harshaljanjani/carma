@@ -75,7 +75,7 @@ def render_cards(listings):
         chips = []
         if listing.get("color"):
             chips.append(listing["color"].title())
-        if listing.get("mileage_km"):
+        if listing.get("mileage_km") is not None:
             chips.append(f"{listing['mileage_km']:,} km")
         if listing.get("price_aed"):
             chips.append(f"{listing['price_aed']:,} AED")
@@ -92,7 +92,7 @@ def render_cards(listings):
                 details.append(f"**Colour:** {listing['color'].title()}")
             if listing.get("body_type"):
                 details.append(f"**Body type:** {listing['body_type'].upper()}")
-            if listing.get("mileage_km"):
+            if listing.get("mileage_km") is not None:
                 details.append(f"**Mileage:** {listing['mileage_km']:,} km")
             if listing.get("price_aed"):
                 details.append(f"**Price:** {listing['price_aed']:,} AED")

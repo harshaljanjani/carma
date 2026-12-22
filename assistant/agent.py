@@ -166,7 +166,7 @@ def _listing_facts(listing):
         parts.append(f"colour {listing.color}")
     if listing.body_type:
         parts.append(f"body {listing.body_type}")
-    if listing.mileage_km:
+    if listing.mileage_km is not None:
         parts.append(f"mileage {listing.mileage_km} km")
     if listing.price_aed:
         parts.append(f"stated price {listing.price_aed} {CURRENCY}")
@@ -680,12 +680,12 @@ def _describe(listing):
     bits = [f"The {listing.year} {listing.make.title()} {listing.model.title()} ({listing.trim})"]
     if listing.color:
         bits.append(f"is {listing.color}")
-    if listing.mileage_km:
+    if listing.mileage_km is not None:
         bits.append(f"has {listing.mileage_km:,} km")
     if listing.body_type:
         bits.append(f"is a {listing.body_type}")
     sentence = bits[0] + (" " + ", ".join(bits[1:]) if len(bits) > 1 else "") + "."
-    if not listing.mileage_km:
+    if listing.mileage_km is None:
         sentence += " I don't have the mileage listed for this one."
     return sentence
 
@@ -696,7 +696,7 @@ def _list_reply(results):
         extra = []
         if l.color:
             extra.append(l.color)
-        if l.mileage_km:
+        if l.mileage_km is not None:
             extra.append(f"{l.mileage_km:,} km")
         tail = f" ({', '.join(extra)})" if extra else ""
         lines.append(f"- {l.year} {l.make.title()} {l.model.title()} {l.trim}{tail}")

@@ -1,0 +1,343 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T15:11:04+00:00",
+    "code_version": "7aa198d",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "listings.json": "6c72a2b015a88dcb",
+      "cleaned_dataset.csv": "294a29189881a53a"
+    },
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16"
+    }
+  },
+  "results": [
+    {
+      "method": "rules",
+      "field": "color",
+      "right": 23,
+      "wrong": 0,
+      "invented": 15,
+      "missed": 1,
+      "precision": 0.605,
+      "recall": 0.958,
+      "errors": [
+        {
+          "listing_id": 3,
+          "expected": null,
+          "got": "beige"
+        },
+        {
+          "listing_id": 14,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 17,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 23,
+          "expected": "white",
+          "got": null
+        },
+        {
+          "listing_id": 42,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 50,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 51,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 52,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 53,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 55,
+          "expected": null,
+          "got": "beige"
+        },
+        {
+          "listing_id": 62,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 70,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 81,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 82,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 83,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 97,
+          "expected": null,
+          "got": "gold"
+        }
+      ]
+    },
+    {
+      "method": "rules",
+      "field": "mileage_km",
+      "right": 33,
+      "wrong": 2,
+      "invented": 3,
+      "missed": 4,
+      "precision": 0.868,
+      "recall": 0.846,
+      "errors": [
+        {
+          "listing_id": 15,
+          "expected": 18845,
+          "got": null
+        },
+        {
+          "listing_id": 17,
+          "expected": null,
+          "got": 318
+        },
+        {
+          "listing_id": 22,
+          "expected": null,
+          "got": 16000
+        },
+        {
+          "listing_id": 28,
+          "expected": 0,
+          "got": null
+        },
+        {
+          "listing_id": 38,
+          "expected": null,
+          "got": 100
+        },
+        {
+          "listing_id": 54,
+          "expected": 0,
+          "got": null
+        },
+        {
+          "listing_id": 66,
+          "expected": 0,
+          "got": null
+        },
+        {
+          "listing_id": 68,
+          "expected": 34927,
+          "got": 30000
+        },
+        {
+          "listing_id": 92,
+          "expected": 23900,
+          "got": 900
+        }
+      ]
+    },
+    {
+      "method": "rules",
+      "field": "price_aed",
+      "right": 6,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 8,
+      "precision": 1.0,
+      "recall": 0.429,
+      "errors": [
+        {
+          "listing_id": 3,
+          "expected": 119750,
+          "got": null
+        },
+        {
+          "listing_id": 6,
+          "expected": 30500,
+          "got": null
+        },
+        {
+          "listing_id": 15,
+          "expected": 1349999,
+          "got": null
+        },
+        {
+          "listing_id": 32,
+          "expected": 70000,
+          "got": null
+        },
+        {
+          "listing_id": 44,
+          "expected": 159750,
+          "got": null
+        },
+        {
+          "listing_id": 66,
+          "expected": 79999,
+          "got": null
+        },
+        {
+          "listing_id": 88,
+          "expected": 115000,
+          "got": null
+        },
+        {
+          "listing_id": 95,
+          "expected": 95000,
+          "got": null
+        }
+      ]
+    },
+    {
+      "method": "model",
+      "field": "color",
+      "right": 22,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 2,
+      "precision": 1.0,
+      "recall": 0.917,
+      "errors": [
+        {
+          "listing_id": 5,
+          "expected": "red",
+          "got": null
+        },
+        {
+          "listing_id": 72,
+          "expected": "white",
+          "got": null
+        }
+      ]
+    },
+    {
+      "method": "model",
+      "field": "mileage_km",
+      "right": 39,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "errors": []
+    },
+    {
+      "method": "model",
+      "field": "price_aed",
+      "right": 11,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 3,
+      "precision": 1.0,
+      "recall": 0.786,
+      "errors": [
+        {
+          "listing_id": 13,
+          "expected": 54500,
+          "got": null
+        },
+        {
+          "listing_id": 32,
+          "expected": 70000,
+          "got": null
+        },
+        {
+          "listing_id": 66,
+          "expected": 79999,
+          "got": null
+        }
+      ]
+    },
+    {
+      "method": "shipped catalog",
+      "field": "color",
+      "right": 22,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 2,
+      "precision": 1.0,
+      "recall": 0.917,
+      "errors": [
+        {
+          "listing_id": 5,
+          "expected": "red",
+          "got": null
+        },
+        {
+          "listing_id": 72,
+          "expected": "white",
+          "got": null
+        }
+      ]
+    },
+    {
+      "method": "shipped catalog",
+      "field": "mileage_km",
+      "right": 39,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "errors": []
+    },
+    {
+      "method": "shipped catalog",
+      "field": "price_aed",
+      "right": 11,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 3,
+      "precision": 1.0,
+      "recall": 0.786,
+      "errors": [
+        {
+          "listing_id": 13,
+          "expected": 54500,
+          "got": null
+        },
+        {
+          "listing_id": 32,
+          "expected": 70000,
+          "got": null
+        },
+        {
+          "listing_id": 66,
+          "expected": 79999,
+          "got": null
+        }
+      ]
+    }
+  ]
+}

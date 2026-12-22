@@ -9,6 +9,7 @@ from .privacy import mask_phones
 from .schemas import EnrichedListing
 from .vocab import find_body, find_color, find_spec
 
+LOWEST_PRICE_AED = 5000
 INSTALL = re.compile(r"month|/mo\b|per month|installment|instal|finance|emi|monthy|down\s*payment|deposit", re.I)
 CUR = re.compile(r"(?:aed|dhs?|درهم)\s*[:\-]?\s*(\d[\d,\.]{3,9})|(\d[\d,\.]{3,9})\s*(?:aed|dhs?)\b", re.I)
 MILE = re.compile(r"(\d[\d,\.]{1,9})\s*(?:km|kms|kilometer|kilometre|kilometers|kilometres)\b", re.I)
@@ -73,21 +74,21 @@ ENRICH_SYSTEM = (
 
 
 def _llm_enrich(row):
-    from .llm import LLMError, LLMUnavailable, structured
+    from .llm import LLMError, structured
 
-    text = mask_phones(f"Title: {row['title']}\nDescription: {row['description']}")
+    car = f"{row['year']} {row['make']} {row['model']}"
+    text = mask_phones(f"Car: {car}\nTitle: {row['title']}\nDescription: {row['description']}")
     try:
         result = structured(EnrichedListing, ENRICH_SYSTEM, text, max_tokens=500)
-    except LLMUnavailable:
-        return _regex_enrich(row), "no_model"
     except LLMError:
         return _regex_enrich(row), "error_fallback"
     result.listing_id = int(row["Listing_ID"])
-    result.color = result.color.lower() if result.color else None
+    if result.price_aed is not None and result.price_aed < LOWEST_PRICE_AED:
+        result.price_aed = None
+    result.color = find_color(result.color) or result.color.lower() if result.color else None
     result.body_type = result.body_type.lower() if result.body_type else None
     result.spec = result.spec.lower() if result.spec else None
-    if not result.en_summary:
-        result.en_summary = mask_phones(str(row["description"])).strip()[:600]
+    result.en_summary = mask_phones(result.en_summary or str(row["description"])).strip()[:600]
     return result, "llm"
 
 
@@ -104,14 +105,14 @@ def build(use_llm=True):
         records[str(item.listing_id)] = item.model_dump()
         counts[source] = counts.get(source, 0) + 1
         if i % 10 == 0 or i == total:
-            ENRICHED_JSON.write_text(json.dumps(records, ensure_ascii=False, indent=2))
             print(f"  enriched {i}/{total} | sources={counts}", flush=True)
+    if use_llm and set(counts) != {"llm"}:
+        raise SystemExit(f"the model did not answer for every listing ({counts}); kept the existing catalog")
+    ENRICHED_JSON.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n")
     return records
 
 
 def read_enriched():
-    if not ENRICHED_JSON.exists():
-        build(use_llm=False)
     return json.loads(ENRICHED_JSON.read_text())
 
 
@@ -119,4 +120,4 @@ if __name__ == "__main__":
     built = build(use_llm="--regex" not in sys.argv)
     priced = sum(1 for v in built.values() if v.get("price_aed"))
     print(f"enriched {len(built)} listings -> {ENRICHED_JSON}")
-    print(f"price present: {priced} | mileage present: {sum(1 for v in built.values() if v.get('mileage_km'))}")
+    print(f"price present: {priced} | mileage present: {sum(1 for v in built.values() if v.get('mileage_km') is not None)}")

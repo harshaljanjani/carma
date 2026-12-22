@@ -21,12 +21,10 @@ uv sync
 cp .env.example .env
 # start Postgres (accounts, sessions, bookings) and the model server; the first run downloads a 2.7 GB model
 docker compose up -d --wait db model
-# one-time: build the enriched catalog (data/enriched.json)
-uv run python -m assistant.enrich
 ```
 
-`enrich` uses the LLM to normalise each listing, and falls back to a regex extractor when no model is
-running. Pass `--regex` to skip the model. With an NVIDIA GPU of 24 GB, `serving/gpu.sh` serves a larger model
+The catalog of extracted facts ships ready-made in `enriched_dataset.json`; `uv run python -m assistant.enrich`
+rebuilds it with the running model. With an NVIDIA GPU of 24 GB, `serving/gpu.sh` serves a larger model
 on port 8001, which the app prefers whenever it is up; with neither server running, the app answers from fixed
 rules and says so.
 
@@ -140,6 +138,21 @@ the 37 queries match no car and scored 1.00 for returning nothing, and "after 20
 behavioural harness, the default CPU model passes 110 of 118 assertions, the larger GPU model 115, and the
 fixed rules alone 74, against 72 for the original without a model.
 
+**Extraction accuracy (`eval/eval_extraction.py`):** The facts shown for each car are scored against what its
+listing says. The original regex extractor invented 15 of the 38 colours it showed, mostly from a black interior
+or the "Black Badge" edition, and once read a Bentley's top speed as its mileage. The local 9B model invents
+nothing on these listings.
+
+| Field | Rules: shown correctly | Rules: found | Model: shown correctly | Model: found |
+|-------|------------------------|--------------|------------------------|--------------|
+| Colour | 23 of 38 | 23 of 24 | 22 of 22 | 22 of 24 |
+| Mileage | 33 of 38 | 33 of 39 | 39 of 39 | 39 of 39 |
+| Cash price | 6 of 6 | 6 of 14 | 11 of 11 | 11 of 14 |
+
+The prompt and a minimum price were adjusted after seeing these listings, so expect somewhat worse on new ones.
+The reference answers in `eval/gold/listings.json` were read from the text by a language model and still need a
+person's check.
+
 The two retrieval evals use the deterministic heuristic extractor by default; set `EVAL_LLM=1` to
 route filter extraction through the LLM instead.
 
@@ -187,7 +200,7 @@ assistant/
   agent.py             two-stage router + dispatch (orchestration)
   gateway.py           model routing, retries, fallback, caching, and usage
   llm.py               completion + structured output
-  enrich.py            one-time LLM/regex enrichment pass
+  enrich.py            LLM extraction that builds enriched_dataset.json
   query.py             rule-based query parsing (negation, alternatives, year bounds)
   retrieval.py         hybrid structured + lexical search
   auth.py              signed tokens + passcodes

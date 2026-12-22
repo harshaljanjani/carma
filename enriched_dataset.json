@@ -1,0 +1,1002 @@
+{
+  "1": {
+    "listing_id": 1,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "silver",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2013 Ford Explorer, GCC spec, silver color."
+  },
+  "2": {
+    "listing_id": 2,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "usa",
+    "en_summary": "2019 Mercedes-Benz C 300, AMG Spec, 2.0T, USA spec."
+  },
+  "3": {
+    "listing_id": 3,
+    "price_aed": 119750,
+    "price_is_estimate": false,
+    "mileage_km": 68000,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2018 Land Rover Range Rover Velar R-Dynamic SE, GCC spec, 68,000 km, 2.0L I4 engine, 250 hp, automatic AWD, 5 seats, beige interior, 16-inch rims, with GCC warranty."
+  },
+  "4": {
+    "listing_id": 4,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 56000,
+    "color": null,
+    "body_type": "coupe",
+    "spec": "japanese",
+    "en_summary": "2019 Mercedes-Benz E 450 Coupe, Japanese specs, 56,000 km, clean title, scratch less, fresh import, no paint, no accident, lane assist, radar, adaptive cruise control, heads up display, auto park, 360 camera, sunroof, AMG rims, Burmester surround sound system."
+  },
+  "5": {
+    "listing_id": 5,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 48000,
+    "color": null,
+    "body_type": "coupe",
+    "spec": "japanese",
+    "en_summary": "2017 Mercedes-Benz C 63 AMG Coupe, Japanese specs, 48,000 km, V8 4.0 biturbo engine, panoramic sunroof, red/black interior, lane assist, adaptive cruise control, radar, paddle shifter, ambient lighting, Burmester surround sound system."
+  },
+  "6": {
+    "listing_id": 6,
+    "price_aed": 30500,
+    "price_is_estimate": false,
+    "mileage_km": 120000,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2018 Mini Cooper, 1.5L engine, GCC spec, 120,000 km, good condition, keyless start, parking sensor, Bluetooth, panoramic roof."
+  },
+  "7": {
+    "listing_id": 7,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2024 Mercedes-Benz G-Class Brabus P900 Rocket, 1 of 10 units, last unit of production."
+  },
+  "8": {
+    "listing_id": 8,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2016 Porsche Cayenne GTS, fully loaded, second owner, mechanically in great condition."
+  },
+  "9": {
+    "listing_id": 9,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2022 Bentley Bentayga, full Mansory package, fully loaded, excellent condition."
+  },
+  "10": {
+    "listing_id": 10,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 42000,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2017 Rolls-Royce Dawn, GCC spec, 42,000 km."
+  },
+  "11": {
+    "listing_id": 11,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2016 Nissan Altima SV mid option, excellent condition, accident free, GCC spec, located in RAK."
+  },
+  "12": {
+    "listing_id": 12,
+    "price_aed": 35000,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2019 Mazda 3, GCC spec, excellent condition, single-hand used, 1.6L engine, scratchless exterior, accident-free, features include cruise control, Bluetooth, ABS, parking sensors, keyless entry, USB/Aux audio, power mirrors/windows/steering, central locking, and extra clean interior."
+  },
+  "13": {
+    "listing_id": 13,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 111000,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2020 Renault Megane RS, V4 1.8TC engine, 6-speed automatic transmission, 280hp, GCC spec, features include Xenon headlights, navigation, rear camera, electric sunroof, Alcantara Recaro seats, parking sensors, and Bose sound system."
+  },
+  "14": {
+    "listing_id": 14,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2020 Mercedes-Benz C 200, GCC spec, excellent condition, 19-inch black wheels, blind-spot monitoring, five surround cameras, self-parking system, panoramic roof, power-operated rear trunk, digital light projector, 64-color interactive lighting, electrically-controlled seats with memory, digital gauge with customizable display, various driving modes, heated front seats, navigation system, Apple CarPlay, Android Auto, wireless phone charger, steering wheel control, dedicated areas for child seat installation, smart entry."
+  },
+  "15": {
+    "listing_id": 15,
+    "price_aed": 1349999,
+    "price_is_estimate": false,
+    "mileage_km": 18845,
+    "color": "black",
+    "body_type": "suv",
+    "spec": null,
+    "en_summary": "2020 Rolls-Royce Cullinan, Black exterior, Black and orange interior, Mansory kit, W12 engine, 18,845 km."
+  },
+  "16": {
+    "listing_id": 16,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "red",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2009 Mitsubishi Pajero Sport, GCC spec, red color."
+  },
+  "17": {
+    "listing_id": 17,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "convertible",
+    "spec": "european",
+    "en_summary": "2020 Bentley Continental GTC, W12 engine, 4.0L V8 Twin Turbo, 542 hp, 8-speed dual-clutch transmission, active all-wheel drive, excellent condition, full option including Naim audio, LED matrix headlamps, night vision, head-up display, and Mulliner driving specification."
+  },
+  "18": {
+    "listing_id": 18,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2016 Infiniti Q50, New condition, Full Option, GCC spec, no accident, no paint, new tyres, no mechanical problems, recently serviced."
+  },
+  "19": {
+    "listing_id": 19,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 93000,
+    "color": null,
+    "body_type": "suv",
+    "spec": "korea",
+    "en_summary": "2018 BMW X1 xDrive 20d, 93,000 km, original paint, full option including panoramic roof, 4-cylinder 2.0L turbo engine, 178 hp, automatic transmission, LED headlights, wireless charger, Apple CarPlay/Android Auto, heated and cooled seats, blind spot monitoring, lane departure warning, and fingerprint entry."
+  },
+  "20": {
+    "listing_id": 20,
+    "price_aed": 21500,
+    "price_is_estimate": false,
+    "mileage_km": 164000,
+    "color": "silver",
+    "body_type": "convertible",
+    "spec": "american",
+    "en_summary": "2014 Ford Mustang, 3.7L 6-cylinder, American spec, soft top convertible, fabric interior, very excellent condition, features include climate control, cruise control, Bluetooth, tiptronic gears, keyless entry, rear parking sensors, fog lights, and dual exhaust."
+  },
+  "21": {
+    "listing_id": 21,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 142774,
+    "color": "black",
+    "body_type": "suv",
+    "spec": null,
+    "en_summary": "2011 Lincoln MKX, 3.7L Petrol engine, Japan import, Black exterior/interior, Fully Automatic Transmission, Climate Control, Fog Lamps, well-maintained, accident-free, clean title."
+  },
+  "22": {
+    "listing_id": 22,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2024 Aston Martin DBX, Timeless Certified pre-owned with 2-year warranty and service contract."
+  },
+  "23": {
+    "listing_id": 23,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "white",
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2017 Nissan X-Trail, AWD, 2.5 L, white, used."
+  },
+  "24": {
+    "listing_id": 24,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "coupe",
+    "spec": "gcc",
+    "en_summary": "2013 Bentley Flying Spur Speed, GCC spec, full option, single owner, original paint, perfect condition, no accidents, very low mileage."
+  },
+  "25": {
+    "listing_id": 25,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "suv",
+    "spec": null,
+    "en_summary": "2018 BMW X6M, 4.4L engine, 567 HP, original paint, accident free, fully loaded with CarPlay, touch screen, 5 cameras, lane departure assistant, radar, anti-collision system, and adaptive cruise control. Recently serviced at BMW AGMC with new shocks, brake discs, and brake pads."
+  },
+  "26": {
+    "listing_id": 26,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "suv",
+    "spec": "korea",
+    "en_summary": "2022 Lincoln Aviator, Korea specs, excellent condition, features include sunroof, radar, blind spot monitoring, heated and cooled massage seats, driver assist system, 360 camera, sensors, projector, and 64 interior colors."
+  },
+  "27": {
+    "listing_id": 27,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 75500,
+    "color": "silver",
+    "body_type": "coupe",
+    "spec": "gcc",
+    "en_summary": "2019 Mercedes-Benz GLC 250 Coupe, GCC spec, 75,500 km, 2.0T 4-cylinder engine, silver exterior with red leather interior, partial service history."
+  },
+  "28": {
+    "listing_id": 28,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 0,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2025 Hyundai Tucson, 0 km."
+  },
+  "29": {
+    "listing_id": 29,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": ": 2023 Peugeot Landtrek"
+  },
+  "30": {
+    "listing_id": 30,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2018 Rolls-Royce Phantom, Starlight two-tone interior, wood trim interior, low mileage."
+  },
+  "31": {
+    "listing_id": 31,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2016 Jaguar XE F Sport, excellent condition."
+  },
+  "32": {
+    "listing_id": 32,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 100271,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2019 Jaguar F-Pace 25T AWD, GCC spec, 100,271 km, 3rd party warranty till 2027."
+  },
+  "33": {
+    "listing_id": 33,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2020 Mercedes-Benz C-Class C300, Brandnew condition, Pre-Owned, Fully loaded."
+  },
+  "34": {
+    "listing_id": 34,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 4000,
+    "color": "silver",
+    "body_type": "station wagon",
+    "spec": "amg",
+    "en_summary": "2023 Mercedes-Benz C43 Station AMG, immaculate condition, 4,000 km, silver, fully automatic, climate control, fog lamps, clean title, no accident."
+  },
+  "35": {
+    "listing_id": 35,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2017 Mini Cooper S"
+  },
+  "36": {
+    "listing_id": 36,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2020 Mercedes-Benz G-Class G63 Urban, full options, excellent condition."
+  },
+  "37": {
+    "listing_id": 37,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2019 Chevrolet Camaro, V6 engine, original chassis, excellent condition, new tires, 2 keys."
+  },
+  "38": {
+    "listing_id": 38,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "yellow",
+    "body_type": "convertible",
+    "spec": null,
+    "en_summary": "2022 Ferrari SF90 Spider Assetto Fiorano Package, Giallo Triplo Strato (Triple Layer Yellow) with two-tone black upper body, carbon fibre exterior and interior details, Nero leather and Alcantara interior with yellow stitching, Fiorano Package, 4.0L V8 Twin-Turbocharged Engine + eMotor, 986 HP, 8-speed DCT, AWD."
+  },
+  "39": {
+    "listing_id": 39,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "blue",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2015 Maserati Ghibli SQ4 V6, GCC spec, single owner, highest category, recently serviced, mechanical issue free, 4 new condition tires, original keys, guaranteed accident free, clean and neat inside/outside."
+  },
+  "40": {
+    "listing_id": 40,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2024 Mercedes-Benz AMG GLS450 SUV, new facelift, GCC specs, 21\" alloy wheels, 3.0L turbocharged inline-6 engine with EQ Boost mild-hybrid, 4MATIC all-wheel drive, 9G-TRONIC automatic transmission, AIRMATIC air suspension, panoramic sunroof, LED Intelligent Light System, MBUX infotainment with dual 12.3-inch displays, Burmester surround sound, leather upholstery, heated and ventilated front seats, 7-seat configuration, adaptive cruise control, 360-degree camera, head-up display, keyless entry, and AMG body styling package."
+  },
+  "41": {
+    "listing_id": 41,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2021 Nissan Xterra, 4x4, GCC spec, Dubai registration, 1 owner, original paint, FSH, screen with reverse camera, 2 original keys."
+  },
+  "42": {
+    "listing_id": 42,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 23900,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2019 Rolls Royce Ghost Black Badge, GCC spec, 23,900 km, with service contract."
+  },
+  "43": {
+    "listing_id": 43,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2006 Hummer H3, GCC spec, full option, leather seats, electric seats, sunroof, excellent condition."
+  },
+  "44": {
+    "listing_id": 44,
+    "price_aed": 159750,
+    "price_is_estimate": false,
+    "mileage_km": 102000,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2019 Land Rover Range Rover Sport HSE, GCC spec, 102,000 km, Good condition, 3.0 L V6 petrol engine, 8-speed Automatic AWD, 5 seats, 16\" rims."
+  },
+  "45": {
+    "listing_id": 45,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2022 Mercedes-Benz E-Class E 350, very good condition, 1 year warranty, full options."
+  },
+  "46": {
+    "listing_id": 46,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 12000,
+    "color": null,
+    "body_type": "roadster",
+    "spec": "gcc",
+    "en_summary": "2009 Mercedes-Benz SLR McLaren Roadster, GCC spec, 12,000 km."
+  },
+  "47": {
+    "listing_id": 47,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 122090,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2017 Maserati Levante S, GCC spec, 122,090 km, serviced 22/08/2023."
+  },
+  "48": {
+    "listing_id": 48,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "white",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2010 Mitsubishi Pajero, GCC spec, white color."
+  },
+  "49": {
+    "listing_id": 49,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 500,
+    "color": null,
+    "body_type": "roadster",
+    "spec": "gcc",
+    "en_summary": "2022 Lamborghini Aventador Ultimae, GCC spec, 500 km."
+  },
+  "50": {
+    "listing_id": 50,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2003 Mercedes-Benz E-Class E240, V6 engine, Japan import, black interior, low mileage."
+  },
+  "51": {
+    "listing_id": 51,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2004 Mercedes-Benz E-Class E320, Japan import, black interior, low mileage."
+  },
+  "52": {
+    "listing_id": 52,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2014 Mercedes-Benz S63 AMG, Japan import, black interior, dynamic and cooling seats, low mileage."
+  },
+  "53": {
+    "listing_id": 53,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2014 Ford Explorer XLT, Japan import, black interior, low mileage."
+  },
+  "54": {
+    "listing_id": 54,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 0,
+    "color": "silver",
+    "body_type": "suv",
+    "spec": null,
+    "en_summary": "2025 Kaiyi X7, 1.6L engine, 7 seats, brand new, 0 km, 5 years or 150k km warranty."
+  },
+  "55": {
+    "listing_id": 55,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "japan",
+    "en_summary": "2012 Ford Explorer XLT, Japan import, beige interior, low mileage."
+  },
+  "56": {
+    "listing_id": 56,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 27000,
+    "color": null,
+    "body_type": null,
+    "spec": "korean",
+    "en_summary": "2022 BMW 320i, Korean specifications, 27,000 km, two agency keys, no paint/accident/scratch history."
+  },
+  "57": {
+    "listing_id": 57,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "yellow",
+    "body_type": "convertible",
+    "spec": null,
+    "en_summary": "2016 McLaren 675LT Spider, Solis Yellow exterior, black interior, full carbon fiber, excellent condition, carbon ceramic brakes, 20/21 inch wheels, keyless start, front lift system, PDC cameras, auto LED headlights, auto climate control, Alcantara sport seats, Meridian sound system, navigation, Apple Car Play/Android."
+  },
+  "58": {
+    "listing_id": 58,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 58465,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2009 Bentley Brooklands, perfect condition, 6.75L V8 engine, 58,465 km."
+  },
+  "59": {
+    "listing_id": 59,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2014 Mini Countryman S model, GCC spec, full option, panorama roof, very clean condition."
+  },
+  "60": {
+    "listing_id": 60,
+    "price_aed": 32000,
+    "price_is_estimate": false,
+    "mileage_km": 36000,
+    "color": null,
+    "body_type": "hatchback",
+    "spec": "american",
+    "en_summary": "2019 Volkswagen Beetle, American spec, 36,000 km, 2.0L 4-cylinder engine, excellent condition, well maintained."
+  },
+  "61": {
+    "listing_id": 61,
+    "price_aed": 36999,
+    "price_is_estimate": false,
+    "mileage_km": 169859,
+    "color": "blue",
+    "body_type": "sedan",
+    "spec": "usa",
+    "en_summary": "2018 Toyota Camry, USA spec, 169,859 km, 2500cc 4-cylinder engine."
+  },
+  "62": {
+    "listing_id": 62,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2010 Ford Explorer XLT, Japan import, black interior, low mileage."
+  },
+  "63": {
+    "listing_id": 63,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2017 Mini Countryman, GCC spec, accident free, single owner, panoramic roof, recently serviced, mechanical issue free, 4 new condition tires, original keys, full service history."
+  },
+  "64": {
+    "listing_id": 64,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "white",
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2014 Audi Q7, V6 Supercharged, 7 seats, S-Line, Quattro, panoramic roof, keyless start/entry, excellent condition, never resprayed, serviced recently."
+  },
+  "65": {
+    "listing_id": 65,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 71000,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2021 Dodge Challenger SXT, 71,000 km, with warranty."
+  },
+  "66": {
+    "listing_id": 66,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 0,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2024 Opel Grandland X Ultimate, Brand New, 0 km, GCC spec, V4 1.6L engine, under agency warranty 5 years."
+  },
+  "67": {
+    "listing_id": 67,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2022 Nissan Patrol Safari"
+  },
+  "68": {
+    "listing_id": 68,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 34927,
+    "color": null,
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2023 Lexus LX600, 3.5L T AT F Sport, Excellent Condition, GCC Specs."
+  },
+  "69": {
+    "listing_id": 69,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "white",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2008 Mitsubishi Pajero, GCC spec, white color."
+  },
+  "70": {
+    "listing_id": 70,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2013 Mercedes-Benz GLK350, Japan import, black interior, low mileage."
+  },
+  "71": {
+    "listing_id": 71,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 71000,
+    "color": "gray",
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2022 Lincoln Aviator Presidential, GCC spec, 71,000 km, 3.0L Turbocharged V6, Grey exterior with Tan leather interior, Agency warranty and service package until January 2027."
+  },
+  "72": {
+    "listing_id": 72,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 13000,
+    "color": null,
+    "body_type": null,
+    "spec": "japanese",
+    "en_summary": "2019 Mercedes-Benz C63s AMG, Japanese specs, 13,000 km, white/black interior, panoramic sunroof, V8 biturbo 4.0L engine, 503 HP, lane assist, radar, adaptive cruise control, ambient lights, Burmester surround sound system."
+  },
+  "73": {
+    "listing_id": 73,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 45000,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2017 Rolls-Royce Wraith, GCC spec, 45,000 km, Star Light roof, 3 buttons, recent service, 4 brand new tyres."
+  },
+  "74": {
+    "listing_id": 74,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "convertible",
+    "spec": null,
+    "en_summary": "2008 Rolls-Royce Phantom Drophead, two-tone exterior, low mileages, warranty until Dec 2026."
+  },
+  "75": {
+    "listing_id": 75,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2015 Jeep Wrangler Sahara, GCC spec."
+  },
+  "76": {
+    "listing_id": 76,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2021 Toyota Highlander Hybrid, full options, very clean condition."
+  },
+  "77": {
+    "listing_id": 77,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 98000,
+    "color": null,
+    "body_type": null,
+    "spec": "usa",
+    "en_summary": "2019 Audi A5, USA spec, 98,000 km, V4 engine, sunroof, digital odometer, reverse camera, parking sensor."
+  },
+  "78": {
+    "listing_id": 78,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2020 Nissan Versa SR"
+  },
+  "79": {
+    "listing_id": 79,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 73000,
+    "color": null,
+    "body_type": "coupe",
+    "spec": "gcc",
+    "en_summary": "2004 Bentley Continental GT, 6.0L W12, GCC specs, accident-free, pristine condition, full service history, new suspensions, brand new tyres."
+  },
+  "80": {
+    "listing_id": 80,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 11000,
+    "color": "gray",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2024 Volkswagen Golf GTI, gray color, 11,000 km, GCC warranty available."
+  },
+  "81": {
+    "listing_id": 81,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2006 Bentley Continental Flying Spur, Japan import, black interior, low mileage, clean condition."
+  },
+  "82": {
+    "listing_id": 82,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2019 Rolls-Royce Dawn Black Badge, GCC spec, dealer warranty, dealer full service history, excellent condition, special ordered."
+  },
+  "83": {
+    "listing_id": 83,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2018 Mercedes-Benz S63s AMG, Japan import, black interior, dynamic and cooling seats, low mileage."
+  },
+  "84": {
+    "listing_id": 84,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2024 Genesis G90, Brand New, Limited Edition (1 of 1), Long Wheelbase (LWB), GCC spec, with warranty and service."
+  },
+  "85": {
+    "listing_id": 85,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2021 Mercedes-Brabus Rocket 900, 1 of 10 units, low mileage, Burmester sound system."
+  },
+  "86": {
+    "listing_id": 86,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2024 Lamborghini Revuelto, brand new, free service contract included."
+  },
+  "87": {
+    "listing_id": 87,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2020 Kia Sportage, Full Option with leather seats, panoramic roof, rearview camera, excellent condition, original airbags, no chassis repairs."
+  },
+  "88": {
+    "listing_id": 88,
+    "price_aed": 115000,
+    "price_is_estimate": false,
+    "mileage_km": 15858,
+    "color": null,
+    "body_type": null,
+    "spec": "korean",
+    "en_summary": "2023 Hyundai Genesis G80, Korean spec, 15,858 km, V6 3.0L engine, 2 years 3rd party warranty."
+  },
+  "89": {
+    "listing_id": 89,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": "convertible",
+    "spec": null,
+    "en_summary": "2022 Mini Cooper JCW Convertible, single owner, recently serviced, mechanical issue free, 4 new condition tires, original keys, full service, guaranteed accident free, clean and neat inside and outside."
+  },
+  "90": {
+    "listing_id": 90,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "white",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2012 Mitsubishi Pajero, full option, white color, GCC spec."
+  },
+  "91": {
+    "listing_id": 91,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2009 Toyota Land Cruiser (facelifted 2025), V6 4.0L engine, GCC specification, excellent condition, features front TV, 360° camera, leather seats, electric seats/headrests, DVD, new rims and tires, push start, and cool box."
+  },
+  "92": {
+    "listing_id": 92,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 23900,
+    "color": "white",
+    "body_type": "suv",
+    "spec": "japanese",
+    "en_summary": "2021 Mercedes-Benz GLS 63 AMG, Japanese spec, 23,900 km, Diamond White exterior, Black interior."
+  },
+  "93": {
+    "listing_id": 93,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 271000,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2016 Land Rover LR4, 271,000 km, Abu Dhabi."
+  },
+  "94": {
+    "listing_id": 94,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": "gold",
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2013 Mitsubishi Pajero, GCC spec, gold color."
+  },
+  "95": {
+    "listing_id": 95,
+    "price_aed": 95000,
+    "price_is_estimate": false,
+    "mileage_km": 970,
+    "color": null,
+    "body_type": null,
+    "spec": "korea",
+    "en_summary": "2023 Toyota RAV4 Wildlander, 2.5L AWD, 970 km, almost new condition, 3rd party warranty (2 years), Korea spec."
+  },
+  "96": {
+    "listing_id": 96,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": 71000,
+    "color": "gray",
+    "body_type": "suv",
+    "spec": "gcc",
+    "en_summary": "2022 Volvo XC60 B5 FWD Momentum, GCC spec, 71,000 km, 2.0L Turbo 4 Cylinders, Grey exterior with Beige leather interior."
+  },
+  "97": {
+    "listing_id": 97,
+    "price_aed": 299000,
+    "price_is_estimate": false,
+    "mileage_km": 65699,
+    "color": null,
+    "body_type": "convertible",
+    "spec": "gcc",
+    "en_summary": "2015 Aston Martin Vanquish Volante, 6.0L V12 RWD, 568bhp, 8-speed automatic, excellent condition, GCC spec, low mileage."
+  },
+  "98": {
+    "listing_id": 98,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": null,
+    "en_summary": "2020 Toyota Hiace, excellent condition."
+  },
+  "99": {
+    "listing_id": 99,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2020 Mini Cooper S JCW, GCC spec, single owner, recently serviced, mechanical issue free, 4 new condition tires, original keys, panoramic roof, top of the range."
+  },
+  "100": {
+    "listing_id": 100,
+    "price_aed": null,
+    "price_is_estimate": false,
+    "mileage_km": null,
+    "color": null,
+    "body_type": null,
+    "spec": "gcc",
+    "en_summary": "2016 Bentley Continental GTC Speed, GCC spec, warranty available."
+  }
+}
