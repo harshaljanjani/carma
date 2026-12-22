@@ -1,0 +1,124 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T14:57:19+00:00",
+    "code_version": "1bdfe55",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {},
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16 on vLLM 0.35.0",
+      "temperature": 0
+    }
+  },
+  "results": [
+    {
+      "task": "intent",
+      "mode": "free text",
+      "cases": 91,
+      "valid": 91,
+      "correct": 89,
+      "p50_ms": 916,
+      "p95_ms": 1019,
+      "prompt_tokens": 788,
+      "completion_tokens": 25.1,
+      "workers": 1,
+      "seconds": 84.1
+    },
+    {
+      "task": "filters",
+      "mode": "free text",
+      "cases": 40,
+      "valid": 40,
+      "correct": 34,
+      "p50_ms": 539,
+      "p95_ms": 2660,
+      "prompt_tokens": 842,
+      "completion_tokens": 17.2,
+      "workers": 1,
+      "seconds": 27.4
+    },
+    {
+      "task": "intent",
+      "mode": "json mode",
+      "cases": 91,
+      "valid": 91,
+      "correct": 89,
+      "p50_ms": 915,
+      "p95_ms": 1018,
+      "prompt_tokens": 788,
+      "completion_tokens": 25.1,
+      "workers": 1,
+      "seconds": 83.9
+    },
+    {
+      "task": "filters",
+      "mode": "json mode",
+      "cases": 40,
+      "valid": 40,
+      "correct": 34,
+      "p50_ms": 540,
+      "p95_ms": 2660,
+      "prompt_tokens": 842,
+      "completion_tokens": 17.2,
+      "workers": 1,
+      "seconds": 27.3
+    },
+    {
+      "task": "intent",
+      "mode": "constrained",
+      "cases": 91,
+      "valid": 91,
+      "correct": 90,
+      "p50_ms": 1031,
+      "p95_ms": 1133,
+      "prompt_tokens": 571,
+      "completion_tokens": 25.1,
+      "workers": 1,
+      "seconds": 94.3
+    },
+    {
+      "task": "filters",
+      "mode": "constrained",
+      "cases": 40,
+      "valid": 40,
+      "correct": 37,
+      "p50_ms": 532,
+      "p95_ms": 997,
+      "prompt_tokens": 470,
+      "completion_tokens": 12.7,
+      "workers": 1,
+      "seconds": 23.5
+    },
+    {
+      "task": "intent",
+      "mode": "constrained, schema shown",
+      "cases": 91,
+      "valid": 91,
+      "correct": 89,
+      "p50_ms": 916,
+      "p95_ms": 1019,
+      "prompt_tokens": 788,
+      "completion_tokens": 25.1,
+      "workers": 1,
+      "seconds": 84.1
+    },
+    {
+      "task": "filters",
+      "mode": "constrained, schema shown",
+      "cases": 40,
+      "valid": 40,
+      "correct": 37,
+      "p50_ms": 491,
+      "p95_ms": 939,
+      "prompt_tokens": 842,
+      "completion_tokens": 13.7,
+      "workers": 1,
+      "seconds": 22.7
+    }
+  ]
+}

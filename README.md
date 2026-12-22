@@ -8,7 +8,9 @@ design is data-driven.
 
 ### Quick start
 
-Requires [uv](https://docs.astral.sh/uv/), Docker, and a [Google AI Studio](https://aistudio.google.com/) API key.
+Requires [uv](https://docs.astral.sh/uv/) and Docker. No API key or account is needed: the model runs on your
+own machine, which should have 4 CPU cores and 8 GB of free memory. Expect replies in seconds rather than
+instantly; the first car search can take a minute.
 Commands below assume a Linux/WSL shell (bash).
 
 ```bash
@@ -17,17 +19,16 @@ source .venv/bin/activate
 
 uv sync
 cp .env.example .env
-# then edit .env and replace GEMINI_API_KEY with your key; it is auto-loaded (python-dotenv)
-# on every run, so this persists across sessions. Alternatively, for the current shell only:
-export GEMINI_API_KEY="your_google_ai_studio_key_here"
-# start Postgres (accounts, sessions, bookings); the schema is created on first use
-docker compose up -d --wait db
+# start Postgres (accounts, sessions, bookings) and the model server; the first run downloads a 2.7 GB model
+docker compose up -d --wait db model
 # one-time: build the enriched catalog (data/enriched.json)
 uv run python -m assistant.enrich
 ```
 
-`enrich` uses the LLM to normalise each listing when `GEMINI_API_KEY` is set, and falls back to a
-regex extractor otherwise. Force a mode with `--llm` or `--regex`.
+`enrich` uses the LLM to normalise each listing, and falls back to a regex extractor when no model is
+running. Pass `--regex` to skip the model. With an NVIDIA GPU of 24 GB, `serving/gpu.sh` serves a larger model
+on port 8001, which the app prefers whenever it is up; with neither server running, the app answers from fixed
+rules and says so.
 
 **Terminal 1 (Backend):**
 
@@ -61,13 +62,14 @@ multi-turn conversation and cross-session recall. Streamlit's `st.session_state`
 short-term memory model. The client is a thin `httpx` transport with no LLM keys or business logic; 
 swap it for a notebook without touching `main.py`.
 
-**Agent framework (LiteLLM to `gemini/gemini-3.8-flash`):** One provider-agnostic interface for
-tool-calling and Pydantic-structured output. A heavier agent framework would be over-engineering for a
-single tool-routing loop over 100 rows.
+**Model access (OpenAI client to self-hosted servers):** vLLM and llama.cpp speak the same protocol, so one
+small gateway covers both, with timeouts, retries, a circuit breaker, fallback, a cache for repeatable calls,
+and token counts per step. It replaced LiteLLM; see [the model decision](docs/decisions/models.md).
+A heavier agent framework would be over-engineering for a single tool-routing loop over 100 rows.
 
 **Retrieval (Hybrid, structured-first (no vector DB)):** With only 100 clean rows, an in-memory pandas
 filter answers instantly; a vector database would be bloat. Reliable structured fields (`year` as exact +
-range, `make`, `model`) drive deterministic filtering; a lexical keyword score (NLTK stopwords + domain
+range, `make`, `model`) drive deterministic filtering; a lexical keyword score (NLTK's stopword list + domain
 terms) over an LLM-normalised English summary handles soft attributes like colour and body type. The LLM
 extracts a typed `FilterQuery`, <ins>never free-form SQL</ins>, so numeric constraints can't silently fail.
 
@@ -120,13 +122,13 @@ outcomes (intent, real listings/bookings, actually-recorded leads) rather than e
 Run from the repo root with `.venv` active:
 
 ```bash
-# deterministic retrieval metrics: precision / recall / F1 / exact-set-match (no API key)
+# deterministic retrieval metrics: precision / recall / F1 / exact-set-match
 uv run python eval/eval_retrieval.py
-# same metric on a disjoint held-out query set, guarding against overfitting (no API key)
+# same metric on a disjoint held-out query set, guarding against overfitting
 uv run python eval/eval_holdout.py
-# intent-classification accuracy (Gemini path; needs GEMINI_API_KEY)
+# intent-classification accuracy (uses the model server when one is running)
 uv run python eval/eval_intent.py
-# 118-assertion behavioural harness across every intent class (Gemini path; needs GEMINI_API_KEY)
+# 118-assertion behavioural harness across every intent class (same)
 uv run python eval/eval_conversational.py
 ```
 
@@ -134,11 +136,24 @@ The scores above describe the original system on `gemini-2.5-pro`, which Google 
 and they flatter it: the expected answers come from the same enriched fields the search filters on, eight of
 the 37 queries match no car and scored 1.00 for returning nothing, and "after 2020" was counted as including
 2020 on both sides. The scripts now use strict bounds, report empty queries separately, and cover exclusions
-("not black") and alternatives ("bmw or audi"), which the original answered wrongly. Without a model, the
-behavioural harness passes 74 of 118 assertions, against 72 for the original.
+("not black") and alternatives ("bmw or audi"), which the original answered wrongly. On the
+behavioural harness, the default CPU model passes 110 of 118 assertions, the larger GPU model 115, and the
+fixed rules alone 74, against 72 for the original without a model.
 
 The two retrieval evals use the deterministic heuristic extractor by default; set `EVAL_LLM=1` to
 route filter extraction through the LLM instead.
+
+### Cost and privacy
+
+**Cost (None, by construction):** Nothing in the app can be billed. There is no hosted model, no API key, and
+no account to configure; the gateway refuses to start with a model address outside the local machine or a
+private network, so a paid service cannot be added by mistake. Models are public Apache 2.0 downloads, fetched
+without a login and checked against a fixed hash.
+
+**Privacy (Conversations stay local):** Usage reporting is turned off in Streamlit and vLLM, and the interface
+font is served by the app. The one exception is images: logos and listing photos load from `dubizzle.com` and
+`logosandtypes.com`, so those hosts see the visitor's address. Dealer phone numbers are masked before any text
+reaches the model.
 
 ### Endpoints
 
@@ -161,8 +176,7 @@ warehouse (Postgres to BigQuery/Snowflake) behind the same retrieval contract; p
 managed vector store (pgvector/Chroma) with multilingual embeddings and reranking once the catalog is large;
 turn the one-off enrichment into a streaming pipeline that writes confidence-scored `price`/`mileage` columns
 (the point at which price could finally become a gated filter); move short-term memory to Redis and long-term
-memory to managed Postgres; and serve containerised FastAPI replicas behind a load balancer with a LiteLLM 
-Router for multi-key failover, cost tracking, and tracing.
+memory to managed Postgres; and serve containerised FastAPI replicas behind a load balancer.
 
 ### Layout
 
@@ -171,7 +185,8 @@ main.py                FastAPI backend
 app.py                 Streamlit client
 assistant/
   agent.py             two-stage router + dispatch (orchestration)
-  llm.py               LiteLLM wrapper (completion + structured output)
+  gateway.py           model routing, retries, fallback, caching, and usage
+  llm.py               completion + structured output
   enrich.py            one-time LLM/regex enrichment pass
   query.py             rule-based query parsing (negation, alternatives, year bounds)
   retrieval.py         hybrid structured + lexical search
@@ -181,6 +196,8 @@ assistant/
   privacy.py           phone number masking
   guardrails.py        out-of-scope decline messages
   db.py, data.py, schemas.py, config.py, text.py
+models.toml            which model servers to use, in order
+serving/               model download and GPU server
 experiments/           benchmarks behind each decision, with raw results
 docs/decisions/        what was chosen, against what, and why
 ```

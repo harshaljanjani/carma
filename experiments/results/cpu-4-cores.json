@@ -1,0 +1,490 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T14:06:38+00:00",
+    "code_version": "1bdfe55",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {},
+    "config": {
+      "image": "ghcr.io/ggml-org/llama.cpp@sha256:7a29ee87450829dc927eca94657029b1a62c951acadc4587c91a786b6e7a2c5a",
+      "mode": "constrained",
+      "context": 16384,
+      "slots": 4
+    }
+  },
+  "results": [
+    {
+      "model": "Qwen3.5-0.8B-Q4_K_M",
+      "cores": 4,
+      "ready_s": 2.1,
+      "cold_turns": [
+        {
+          "message": "hello there",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 3.93,
+          "done_s": 4.92
+        },
+        {
+          "message": "show me a toyota or a lexus",
+          "intent": "inventory_query",
+          "degraded": true,
+          "first_text_s": 21.24,
+          "done_s": 25.55
+        },
+        {
+          "message": "what's the mileage on the first one?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 2.29,
+          "done_s": 3.98
+        },
+        {
+          "message": "do you have any white suvs after 2018?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 2.63,
+          "done_s": 2.63
+        },
+        {
+          "message": "who won the 2010 world cup?",
+          "intent": "out_of_scope",
+          "degraded": false,
+          "first_text_s": 0.91,
+          "done_s": 0.92
+        },
+        {
+          "message": "book the first one for friday at 2pm, my budget is 40k",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 4.19,
+          "done_s": 4.19
+        },
+        {
+          "message": "yes",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 1.97,
+          "done_s": 1.97
+        },
+        {
+          "message": "what have i booked so far?",
+          "intent": "manage_bookings",
+          "degraded": false,
+          "first_text_s": 0.72,
+          "done_s": 0.72
+        }
+      ],
+      "cold_median_first_text_s": 2.46,
+      "cold_median_turn_s": 3.3049999999999997,
+      "cold_slowest_turn_s": 25.55,
+      "warm_turns": [
+        {
+          "message": "hello there",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 0.62,
+          "done_s": 1.22
+        },
+        {
+          "message": "show me a toyota or a lexus",
+          "intent": "inventory_query",
+          "degraded": true,
+          "first_text_s": 18.09,
+          "done_s": 25.11
+        },
+        {
+          "message": "what's the mileage on the first one?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 2.55,
+          "done_s": 3.19
+        },
+        {
+          "message": "do you have any white suvs after 2018?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 2.36,
+          "done_s": 2.37
+        },
+        {
+          "message": "who won the 2010 world cup?",
+          "intent": "out_of_scope",
+          "degraded": false,
+          "first_text_s": 0.92,
+          "done_s": 0.93
+        },
+        {
+          "message": "book the first one for friday at 2pm, my budget is 40k",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 3.03,
+          "done_s": 3.04
+        },
+        {
+          "message": "yes",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 1.82,
+          "done_s": 1.83
+        },
+        {
+          "message": "what have i booked so far?",
+          "intent": "manage_bookings",
+          "degraded": false,
+          "first_text_s": 0.61,
+          "done_s": 0.61
+        }
+      ],
+      "warm_median_first_text_s": 2.09,
+      "warm_median_turn_s": 2.1,
+      "warm_slowest_turn_s": 25.11,
+      "tasks": [
+        {
+          "task": "intent",
+          "mode": "constrained",
+          "cases": 91,
+          "valid": 91,
+          "correct": 64,
+          "p50_ms": 761,
+          "p95_ms": 900,
+          "prompt_tokens": 571,
+          "completion_tokens": 20.6,
+          "workers": 1,
+          "seconds": 68.3
+        },
+        {
+          "task": "filters",
+          "mode": "constrained",
+          "cases": 40,
+          "valid": 33,
+          "correct": 10,
+          "p50_ms": 1215,
+          "p95_ms": 11831,
+          "prompt_tokens": 470,
+          "completion_tokens": 97.6,
+          "workers": 1,
+          "seconds": 120.3
+        }
+      ],
+      "peak_memory_gb": 2.08
+    },
+    {
+      "model": "Qwen3.5-2B-Q4_K_M",
+      "cores": 4,
+      "ready_s": 2.0,
+      "cold_turns": [
+        {
+          "message": "hello there",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 8.65,
+          "done_s": 9.95
+        },
+        {
+          "message": "show me a toyota or a lexus",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 14.32,
+          "done_s": 18.25
+        },
+        {
+          "message": "what's the mileage on the first one?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 4.37,
+          "done_s": 7.52
+        },
+        {
+          "message": "do you have any white suvs after 2018?",
+          "intent": "inventory_query",
+          "degraded": true,
+          "first_text_s": 30.05,
+          "done_s": 30.06
+        },
+        {
+          "message": "who won the 2010 world cup?",
+          "intent": "out_of_scope",
+          "degraded": false,
+          "first_text_s": 1.75,
+          "done_s": 1.76
+        },
+        {
+          "message": "book the first one for friday at 2pm, my budget is 40k",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 9.27,
+          "done_s": 9.28
+        },
+        {
+          "message": "yes",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 4.31,
+          "done_s": 7.04
+        },
+        {
+          "message": "what have i booked so far?",
+          "intent": "manage_bookings",
+          "degraded": false,
+          "first_text_s": 1.72,
+          "done_s": 1.72
+        }
+      ],
+      "cold_median_first_text_s": 6.51,
+      "cold_median_turn_s": 8.399999999999999,
+      "cold_slowest_turn_s": 30.06,
+      "warm_turns": [
+        {
+          "message": "hello there",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 1.64,
+          "done_s": 2.93
+        },
+        {
+          "message": "show me a toyota or a lexus",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 4.86,
+          "done_s": 10.26
+        },
+        {
+          "message": "what's the mileage on the first one?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 4.33,
+          "done_s": 7.78
+        },
+        {
+          "message": "do you have any white suvs after 2018?",
+          "intent": "inventory_query",
+          "degraded": true,
+          "first_text_s": 29.59,
+          "done_s": 29.59
+        },
+        {
+          "message": "who won the 2010 world cup?",
+          "intent": "out_of_scope",
+          "degraded": false,
+          "first_text_s": 1.73,
+          "done_s": 1.73
+        },
+        {
+          "message": "book the first one for friday at 2pm, my budget is 40k",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 6.7,
+          "done_s": 6.71
+        },
+        {
+          "message": "yes",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 1.6,
+          "done_s": 4.59
+        },
+        {
+          "message": "what have i booked so far?",
+          "intent": "manage_bookings",
+          "degraded": false,
+          "first_text_s": 1.47,
+          "done_s": 1.48
+        }
+      ],
+      "warm_median_first_text_s": 3.0300000000000002,
+      "warm_median_turn_s": 5.65,
+      "warm_slowest_turn_s": 29.59,
+      "tasks": [
+        {
+          "task": "intent",
+          "mode": "constrained",
+          "cases": 91,
+          "valid": 91,
+          "correct": 86,
+          "p50_ms": 1629,
+          "p95_ms": 1821,
+          "prompt_tokens": 571,
+          "completion_tokens": 25.1,
+          "workers": 1,
+          "seconds": 150.2
+        },
+        {
+          "task": "filters",
+          "mode": "constrained",
+          "cases": 40,
+          "valid": 40,
+          "correct": 32,
+          "p50_ms": 1076,
+          "p95_ms": 2983,
+          "prompt_tokens": 470,
+          "completion_tokens": 18.9,
+          "workers": 1,
+          "seconds": 53.2
+        }
+      ],
+      "peak_memory_gb": 2.32
+    },
+    {
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "cores": 4,
+      "ready_s": 4.0,
+      "cold_turns": [
+        {
+          "message": "hello there",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 21.48,
+          "done_s": 24.31
+        },
+        {
+          "message": "show me a toyota or a lexus",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 29.4,
+          "done_s": 61.57
+        },
+        {
+          "message": "what's the mileage on the first one?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 12.93,
+          "done_s": 17.13
+        },
+        {
+          "message": "do you have any white suvs after 2018?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 8.52,
+          "done_s": 8.52
+        },
+        {
+          "message": "who won the 2010 world cup?",
+          "intent": "out_of_scope",
+          "degraded": false,
+          "first_text_s": 3.89,
+          "done_s": 3.89
+        },
+        {
+          "message": "book the first one for friday at 2pm, my budget is 40k",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 16.3,
+          "done_s": 16.3
+        },
+        {
+          "message": "yes",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 10.53,
+          "done_s": 15.16
+        },
+        {
+          "message": "what have i booked so far?",
+          "intent": "manage_bookings",
+          "degraded": false,
+          "first_text_s": 3.78,
+          "done_s": 3.78
+        }
+      ],
+      "cold_median_first_text_s": 11.73,
+      "cold_median_turn_s": 15.73,
+      "cold_slowest_turn_s": 61.57,
+      "warm_turns": [
+        {
+          "message": "hello there",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 3.54,
+          "done_s": 6.35
+        },
+        {
+          "message": "show me a toyota or a lexus",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 19.06,
+          "done_s": 42.69
+        },
+        {
+          "message": "what's the mileage on the first one?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 10.86,
+          "done_s": 15.34
+        },
+        {
+          "message": "do you have any white suvs after 2018?",
+          "intent": "inventory_query",
+          "degraded": false,
+          "first_text_s": 7.7,
+          "done_s": 7.7
+        },
+        {
+          "message": "who won the 2010 world cup?",
+          "intent": "out_of_scope",
+          "degraded": false,
+          "first_text_s": 3.83,
+          "done_s": 3.83
+        },
+        {
+          "message": "book the first one for friday at 2pm, my budget is 40k",
+          "intent": "booking_lead",
+          "degraded": false,
+          "first_text_s": 9.58,
+          "done_s": 9.58
+        },
+        {
+          "message": "yes",
+          "intent": "chitchat",
+          "degraded": false,
+          "first_text_s": 3.56,
+          "done_s": 8.55
+        },
+        {
+          "message": "what have i booked so far?",
+          "intent": "manage_bookings",
+          "degraded": false,
+          "first_text_s": 3.2,
+          "done_s": 3.2
+        }
+      ],
+      "warm_median_first_text_s": 5.765000000000001,
+      "warm_median_turn_s": 8.125,
+      "warm_slowest_turn_s": 42.69,
+      "tasks": [
+        {
+          "task": "intent",
+          "mode": "constrained",
+          "cases": 91,
+          "valid": 91,
+          "correct": 88,
+          "p50_ms": 3676,
+          "p95_ms": 4053,
+          "prompt_tokens": 571,
+          "completion_tokens": 25.2,
+          "workers": 1,
+          "seconds": 339.2
+        },
+        {
+          "task": "filters",
+          "mode": "constrained",
+          "cases": 40,
+          "valid": 40,
+          "correct": 36,
+          "p50_ms": 1950,
+          "p95_ms": 3521,
+          "prompt_tokens": 470,
+          "completion_tokens": 12.2,
+          "workers": 1,
+          "seconds": 86.7
+        }
+      ],
+      "peak_memory_gb": 6.11
+    }
+  ]
+}
