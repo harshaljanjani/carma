@@ -15,5 +15,35 @@ services:
       interval: 3s
       retries: 20
 
+  model-files:
+    image: curlimages/curl:8.17.0
+    user: root
+    entrypoint: ["sh", "/download.sh"]
+    environment:
+      MODEL_REPO: ${CPU_MODEL_REPO:-unsloth/Qwen3.5-4B-GGUF}
+      MODEL_REVISION: ${CPU_MODEL_REVISION:-e87f176479d0855a907a41277aca2f8ee7a09523}
+      MODEL_FILE: ${CPU_MODEL_FILE:-Qwen3.5-4B-Q4_K_M.gguf}
+      MODEL_SHA256: ${CPU_MODEL_SHA256:-00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4}
+    volumes:
+      - ./serving/download.sh:/download.sh:ro
+      - ./data/models:/models
+
+  model:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:7a29ee87450829dc927eca94657029b1a62c951acadc4587c91a786b6e7a2c5a
+    command: >-
+      -m /models/${CPU_MODEL_FILE:-Qwen3.5-4B-Q4_K_M.gguf} --host 0.0.0.0 --port 8002
+      --ctx-size 16384 --parallel 4 --jinja
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - ./data/models:/models:ro
+    depends_on:
+      model-files:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8002/health"]
+      interval: 5s
+      retries: 60
+
 volumes:
   db:
