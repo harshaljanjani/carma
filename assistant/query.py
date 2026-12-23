@@ -8,14 +8,16 @@ from .vocab import find_bodies, find_colors
 
 NEGATION = re.compile(
     r"\b(?:(?:anything|everything|any\s+\w+|all)\s+(?:but|except)|except(?:\s+for)?|excluding|other\s+than|"
-    r"apart\s+from|besides|without|don'?t\s+want|do\s+not\s+want|not|"
+    r"apart\s+from|besides|without|neither|nor|don'?t\s+want|(?:is|are|was|were)n'?t|do\s+not\s+want|not|"
     r"no(?!\s+(?:more|less|later|earlier|older|newer)\b))\b",
     re.I,
 )
 CLAUSE_END = re.compile(r"[,;.!?]|\b(?:but|show|give|find|instead|only|just|under|over|after|before|with|from)\b", re.I)
 
 YEAR = r"(19[5-9]\d|20[0-4]\d)"
-KM = r"(\d[\d,]*(?:\.\d+)?)\s*(k)?\s*(?:kms?|kilomet\w*)\b"
+KM = r"(\d[\d,]*(?:\.\d+)?)\s*(k|thousand)?\s*(?:kms?|kilomet\w*)\b"
+NOT_ENGLISH = re.compile(r"[\u0600-\u06ff]")
+ZERO_KM = re.compile(r"\b(?:zero|0)\s*(?:kms?|kilomet\w*)\b", re.I)
 
 BETWEEN = re.compile(rf"\b(?:between|from)?\s*{YEAR}\s*(?:and|to|-|–|until|till)\s*{YEAR}\b", re.I)
 YEAR_RULES = [
@@ -82,6 +84,8 @@ def parse_years(text):
 
 
 def parse_mileage(text):
+    if ZERO_KM.search(text):
+        return 0
     match = MILEAGE_MAX.search(text)
     if not match:
         return None
@@ -89,9 +93,41 @@ def parse_mileage(text):
     return int(value * 1000 if match.group(2) else value)
 
 
+def _without_amounts(text):
+    return re.sub(KM, " ", MONEY.sub(" ", text), flags=re.I)
+
+
+def _merge(first, second):
+    return list(dict.fromkeys([*first, *second]))
+
+
+def with_rules(query, message):
+    if NOT_ENGLISH.search(message):
+        return query
+    rules = parse_query(message)
+    changes = {}
+    phrase = rules.year_min != rules.year_max
+    silent = query.year_min is None and query.year_max is None
+    if phrase or (silent and rules.year_min is not None):
+        changes.update(year_min=rules.year_min, year_max=rules.year_max)
+    if rules.mileage_max is not None:
+        changes["mileage_max"] = rules.mileage_max
+    for field in ("make", "model", "color", "body_type"):
+        wanted, unwanted = getattr(rules, field), getattr(rules, f"exclude_{field}")
+        if not wanted and not unwanted:
+            continue
+        guessed = [value for value in getattr(query, field) if not any(name in value.lower() for name in unwanted)]
+        avoided = [value for value in getattr(query, f"exclude_{field}") if value.lower() not in wanted]
+        changes[field] = [value for value in _merge(wanted, guessed) if value not in avoided]
+        changes[f"exclude_{field}"] = _merge(unwanted, avoided)
+    if rules.model:
+        changes.update(make=rules.make, model=rules.model)
+    return query.model_copy(update=changes)
+
+
 def parse_query(message):
     wanted, unwanted = split_negation(message)
-    numeric = re.sub(KM, " ", MONEY.sub(" ", wanted), flags=re.I)
+    numeric = _without_amounts(wanted)
     year_min, year_max = parse_years(numeric)
     makes, models = known_makes(), known_models()
     return FilterQuery(

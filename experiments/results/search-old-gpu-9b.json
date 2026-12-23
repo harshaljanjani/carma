@@ -1,0 +1,290 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T15:45:30+00:00",
+    "code_version": "26f3075",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "listings.json": "6c72a2b015a88dcb"
+    },
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "sets": [
+        "fresh"
+      ]
+    }
+  },
+  "results": {
+    "fresh": [
+      {
+        "kind": "plain",
+        "query": "can i see the levante",
+        "wanted": 1,
+        "returned": 0,
+        "precision": null,
+        "recall": 0.0,
+        "exact": false,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "plain",
+        "query": "flying spur",
+        "wanted": 1,
+        "returned": 0,
+        "precision": null,
+        "recall": 0.0,
+        "exact": false,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "plain",
+        "query": "which cars are gray",
+        "wanted": 3,
+        "returned": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "plain",
+        "query": "do you stock any tesla",
+        "wanted": 0,
+        "returned": 0,
+        "precision": null,
+        "recall": null,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "plain",
+        "query": "e class from 2003 or 2004",
+        "wanted": 2,
+        "returned": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "either",
+        "query": "a cayenne or a wrangler",
+        "wanted": 2,
+        "returned": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "either",
+        "query": "volkswagen or volvo or opel",
+        "wanted": 4,
+        "returned": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "either",
+        "query": "subaru or peugeot",
+        "wanted": 1,
+        "returned": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "exclude",
+        "query": "a bentley that is not a continental",
+        "wanted": 3,
+        "returned": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "exclude",
+        "query": "2018 models, no mini and no bmw",
+        "wanted": 4,
+        "returned": 7,
+        "precision": 0.571,
+        "recall": 1.0,
+        "exact": false,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "exclude",
+        "query": "white car, anything except mitsubishi",
+        "wanted": 4,
+        "returned": 3,
+        "precision": 1.0,
+        "recall": 0.75,
+        "exact": false,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "mileage",
+        "query": "a 2022 with under 30,000 km",
+        "wanted": 2,
+        "returned": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "mileage",
+        "query": "less than 1000 km on the clock",
+        "wanted": 5,
+        "returned": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "mileage",
+        "query": "rolls royce below 45000 km since 2018",
+        "wanted": 2,
+        "returned": 4,
+        "precision": 0.5,
+        "recall": 1.0,
+        "exact": false,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "typo",
+        "query": "porshe cayene",
+        "wanted": 1,
+        "returned": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "typo",
+        "query": "mazarati",
+        "wanted": 2,
+        "returned": 0,
+        "precision": null,
+        "recall": 0.0,
+        "exact": false,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "typo",
+        "query": "chevrolay camero",
+        "wanted": 1,
+        "returned": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "typo",
+        "query": "red mitsibushi",
+        "wanted": 1,
+        "returned": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "arabic",
+        "query": "كيا سبورتاج",
+        "wanted": 1,
+        "returned": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "arabic",
+        "query": "سيارة حمراء",
+        "wanted": 2,
+        "returned": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "exact": false,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "arabic",
+        "query": "بورش أو جيب",
+        "wanted": 2,
+        "returned": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "arabic",
+        "query": "هل عندكم هوندا",
+        "wanted": 0,
+        "returned": 0,
+        "precision": null,
+        "recall": null,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "arabic",
+        "query": "نيسان قبل 2020",
+        "wanted": 2,
+        "returned": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      },
+      {
+        "kind": "arabic",
+        "query": "تويوتا كامري",
+        "wanted": 1,
+        "returned": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
+        "used_rules": false,
+        "misled": false
+      }
+    ]
+  }
+}

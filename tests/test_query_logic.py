@@ -1,7 +1,8 @@
 import pytest
 
-from assistant.query import parse_query
+from assistant.query import parse_query, with_rules
 from assistant.retrieval import search
+from assistant.schemas import FilterQuery
 
 
 def makes(message):
@@ -68,3 +69,49 @@ def test_mileage_limits(message, limit):
 def test_a_budget_is_not_a_mileage_or_a_year():
     query = parse_query("toyota under 2000 aed a month")
     assert query.mileage_max is None and query.year_max is None
+
+
+def test_a_model_family_is_found_even_when_filed_as_a_make():
+    for query in (FilterQuery(model=["pajero"]), FilterQuery(make=["pajero"]), FilterQuery(make=["mitsubishi"], model=["pajero"])):
+        assert {listing.model for listing in search(query, limit=100)} == {"pajero", "pajero sport"}
+
+
+def test_an_unstocked_make_still_finds_nothing():
+    assert search(FilterQuery(make=["honda"])) == []
+
+
+def test_clear_rules_correct_the_model():
+    misread = FilterQuery(exclude_make=["mitsubishi"], year_min=2011, year_max=2025)
+    fixed = with_rules(misread, "older than 2010 but not a mitsubishi")
+    assert (fixed.year_min, fixed.year_max, fixed.exclude_make) == (None, 2009, ["mitsubishi"])
+    assert with_rules(FilterQuery(year_min=2021), "مرسيدس حديثة").year_min == 2021
+    assert with_rules(FilterQuery(), "brand new with zero km").mileage_max == 0
+    assert with_rules(FilterQuery(), "under 60 thousand kilometers").mileage_max == 60000
+    assert with_rules(FilterQuery(make=["bmw"]), "anything but a bmw").exclude_make == ["bmw"]
+    assert with_rules(FilterQuery(make=["bmw"]), "anything but a bmw").make == []
+
+
+def test_english_rules_leave_arabic_messages_alone():
+    query = FilterQuery(make=["mercedes-benz"], year_min=2021)
+    assert with_rules(query, "مرسيدس بعد 2020") == query
+
+
+def test_a_stock_name_in_the_message_beats_the_model():
+    fixed = with_rules(FilterQuery(make=["porsche"]), "any pajero")
+    assert (fixed.make, fixed.model) == ([], ["pajero"])
+    assert with_rules(FilterQuery(make=["bmw"]), "a bmw or a tyota").make == ["bmw"]
+
+
+def test_another_makes_model_is_not_offered_instead():
+    assert search(with_rules(FilterQuery(make=["bmw"], model=["x7"]), "bmw x7")) == []
+
+
+def test_contractions_count_as_negation():
+    assert parse_query("a silver car that isn't a mercedes").exclude_make == ["mercedes-benz"]
+
+
+def test_colors_and_body_types_in_the_message_beat_the_model():
+    assert with_rules(FilterQuery(exclude_color=["silver"]), "got anything in silver?").color == ["silver"]
+    assert with_rules(FilterQuery(exclude_color=["silver"]), "got anything in silver?").exclude_color == []
+    assert "convertible" in with_rules(FilterQuery(body_type=["convertibles"]), "convertibles").body_type
+    assert with_rules(FilterQuery(make=["not mitsubishi"]), "older than 2010 but not a mitsubishi").make == []

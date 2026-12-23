@@ -8,7 +8,7 @@ from .data import all_listings, get_listing, summary_text
 from .guardrails import decline_for
 from .llm import LLMError, complete, stream_complete, structured
 from .matching import detect_make, detect_model
-from .query import known_makes, known_models, parse_query
+from .query import known_makes, known_models, parse_query, with_rules
 from .retrieval import search as search_results
 from .schemas import (
     BookingDetails,
@@ -81,6 +81,8 @@ FILTER_SYSTEM = (
     "- Never fill a price field; price is not searchable, and a budget like 'under 20k' is not a filter.\n"
     "- make, model, color and body_type are lists: 'bmw or audi' gives two makes. Put anything the user rules "
     "out ('not black', 'anything but a toyota') in the matching exclude_ field, never in the positive one.\n"
+    "- Write makes and models in lowercase English as the dealer lists them, whatever the spelling or language of "
+    "the request; use 'not stocked' for one the dealer does not list, and leave the field empty when none is named.\n"
     "- Set color and body_type when the user names one; put any other soft attribute (condition, spec, "
     "features) into keywords, and do not put a year or a kilometre figure into keywords.\n"
     "- year_min/year_max are inclusive. 'after 2018' and 'newer than 2018' set year_min=2019; 'since 2018' and "
@@ -178,10 +180,11 @@ def _listing_facts(listing):
 
 def _classify(session, message):
     try:
-        return structured(IntentClassification, CLASSIFY_SYSTEM, message)
+        classification = structured(IntentClassification, CLASSIFY_SYSTEM, message)
     except LLMError as error:
         _fall_back(session, "intent", error)
         return _heuristic_intent(session, message)
+    return classification
 
 
 def _heuristic_intent(session, message):
@@ -207,7 +210,7 @@ def _heuristic_intent(session, message):
 
 def _extract_filter(session, message):
     try:
-        return structured(FilterQuery, FILTER_SYSTEM, message)
+        return with_rules(structured(FilterQuery, FILTER_SYSTEM, message), message)
     except LLMError as error:
         _fall_back(session, "filters", error)
         return parse_query(message)
