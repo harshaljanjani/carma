@@ -25,6 +25,8 @@ ORDINALS = {
     "fourth": 3, "4th": 3, "fifth": 4, "5th": 4, "last": -1,
 }
 
+MISTAKEN_REFUSALS = ("competitor", "non_automotive", None)
+
 PRICE_NOTE = (
     "Our current inventory catalog doesn't list exact prices, but I'll record your budget of "
     "{budget} {currency} in your profile so our sales team can follow up when we book your viewing."
@@ -184,6 +186,9 @@ def _classify(session, message):
     except LLMError as error:
         _fall_back(session, "intent", error)
         return _heuristic_intent(session, message)
+    mistaken = classification.intent == "out_of_scope" and classification.refusal_category in MISTAKEN_REFUSALS
+    if mistaken and (detect_make(message, known_makes()) or detect_model(message, known_models())):
+        return IntentClassification(intent="inventory_query")
     return classification
 
 

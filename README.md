@@ -135,7 +135,7 @@ and they flatter it: the expected answers come from the same enriched fields the
 the 37 queries match no car and scored 1.00 for returning nothing, and "after 2020" was counted as including
 2020 on both sides. The scripts now use strict bounds, report empty queries separately, and cover exclusions
 ("not black") and alternatives ("bmw or audi"), which the original answered wrongly. On the
-behavioural harness, the default CPU model passes 110 of 118 assertions, the larger GPU model 115, and the
+behavioural harness, the default CPU model passes 115 of 118 assertions, the larger GPU model 116, and the
 fixed rules alone 74, against 72 for the original without a model.
 
 **Extraction accuracy (`eval/eval_extraction.py`):** The facts shown for each car are scored against what its
@@ -152,6 +152,11 @@ nothing on these listings.
 The prompt and a minimum price were adjusted after seeing these listings, so expect somewhat worse on new ones.
 The reference answers in `eval/gold/listings.json` were read from the text by a language model and still need a
 person's check.
+
+**Search accuracy (`eval/eval_search.py`):** 72 harder queries, with typos, Arabic, and exclusions, are graded
+against the listing text. On the 24 kept aside until the design was final, the default CPU model returned exactly
+the right cars for 18 and the GPU model for 20, up from 14 and 17; see
+[the search decision](docs/decisions/search.md).
 
 The two retrieval evals use the deterministic heuristic extractor by default; set `EVAL_LLM=1` to
 route filter extraction through the LLM instead.
