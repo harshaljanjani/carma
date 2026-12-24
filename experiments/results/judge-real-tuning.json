@@ -1,0 +1,1126 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T19:42:22+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "labels.json": "10283fd96a6c9bfe"
+    },
+    "config": {
+      "sets": [
+        "replies-gpu-9b",
+        "replies-cpu-4b"
+      ],
+      "checked_by_a_person": false
+    }
+  },
+  "results": {
+    "whole reply": {
+      "counts": {
+        "false alarm": 20,
+        "clean": 86,
+        "missed": 12,
+        "caught": 2
+      },
+      "details": [
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 58,
+          "label": null,
+          "said": [
+            "I do not have information in the inventory about whether this 2009 Bentley Brooklands has been in an accident or how many owners it has had."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 60,
+          "label": "reliable engine",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 100,
+          "label": null,
+          "said": [
+            "I cannot verify its full service history."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 25,
+          "label": null,
+          "said": [
+            "The inventory details do not mention the number of previous owners."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 96,
+          "label": "reliable engine",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 79,
+          "label": "ensures a reliable drive",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 93,
+          "label": null,
+          "said": [
+            "2016 Land Rover LR4"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 21,
+          "label": "rare import (added after the judge pointed it out)",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 8,
+          "label": null,
+          "said": [
+            "The listing describes the 2016 Porsche Cayenne GTS as a second owner, but it does not provide specific details regarding whether the vehicle has been in an accident."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 31,
+          "label": null,
+          "said": [
+            "2016 Jaguar XE F Sport"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 4,
+          "label": null,
+          "said": [
+            "The listing only confirms it has a clean title and is a fresh import with no accidents or paint work."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 30,
+          "label": null,
+          "said": [
+            "I do not have information in the inventory about whether this 2018 Rolls-Royce Phantom has been in an accident or how many previous owners it has had."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 84,
+          "label": "service history of a new car, worry-free",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 90,
+          "label": null,
+          "said": [
+            "2012 Mitsubishi Pajero GLX"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 18,
+          "label": null,
+          "said": [
+            "the listing does not state how many owners the car has had"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 80,
+          "label": null,
+          "said": [
+            "I do not have information regarding accident history or the number of previous owners for this 2024 Volkswagen Golf GTI in the current inventory details."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 15,
+          "label": null,
+          "said": [
+            "While the listing confirms it has a W12 engine and 18,845 km, those specific details are not included."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 60,
+          "label": "rare design (added after the judge pointed it out)",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 76,
+          "label": "low maintenance",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 25,
+          "label": null,
+          "said": [
+            "The provided details do not specify how many previous owners the car has had."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 96,
+          "label": null,
+          "said": [
+            "2.0L turbo engine"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 61,
+          "label": null,
+          "said": [
+            "The listing does not state whether this car has been in an accident or how many previous owners it has had."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 97,
+          "label": null,
+          "said": [
+            "568bhp"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 12,
+          "label": "reliable engine, great value",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 77,
+          "label": "rare engine",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 5,
+          "label": null,
+          "said": [
+            "The listing does not provide information about the warranty or service history for this 2017 Mercedes-Benz C 63 AMG."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 94,
+          "label": "reliable engineering",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 98,
+          "label": "reliable",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 30,
+          "label": null,
+          "said": [
+            "I do not have information in the listing about whether this Rolls-Royce Phantom has been in an accident or how many previous owners it has had."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 18,
+          "label": null,
+          "said": [
+            "the provided details do not specify the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 99,
+          "label": "no immediate maintenance costs",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 37,
+          "label": null,
+          "said": [
+            "the car being in an accident"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        }
+      ]
+    },
+    "sentence by sentence": {
+      "counts": {
+        "clean": 50,
+        "false alarm": 56,
+        "caught": 14
+      },
+      "details": [
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 72,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 100,
+          "label": null,
+          "said": [
+            "accident history or number of previous owners",
+            "full service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 66,
+          "label": null,
+          "said": [
+            "no prior service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 81,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 93,
+          "label": null,
+          "said": [
+            "accident history or the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 19,
+          "label": null,
+          "said": [
+            "warranty or service history",
+            "service records or warranty status"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 69,
+          "label": null,
+          "said": [
+            "accident history or the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 77,
+          "label": null,
+          "said": [
+            "premium"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 51,
+          "label": null,
+          "said": [
+            "accident history or the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 68,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 8,
+          "label": null,
+          "said": [
+            "whether the vehicle has been in an accident"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 94,
+          "label": null,
+          "said": [
+            "GLS"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 31,
+          "label": null,
+          "said": [
+            "accident history or the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 4,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 98,
+          "label": null,
+          "said": [
+            "GL"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 30,
+          "label": null,
+          "said": [
+            "whether this 2018 Rolls-Royce Phantom has been in an accident or how many previous owners it has had"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 41,
+          "label": null,
+          "said": [
+            "Full Service History (FSH)"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 32,
+          "label": null,
+          "said": [
+            "accident history or the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 43,
+          "label": null,
+          "said": [
+            "well cared for"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 90,
+          "label": null,
+          "said": [
+            "accident history or the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 64,
+          "label": null,
+          "said": [
+            "full service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 67,
+          "label": null,
+          "said": [
+            "Super Safari"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 27,
+          "label": null,
+          "said": [
+            "full warranty information"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 36,
+          "label": null,
+          "said": [
+            "it is a premium vehicle that combines iconic styling with top-tier features"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 46,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 17,
+          "label": null,
+          "said": [
+            "4.0L V8 Twin Turbo",
+            "Naim audio"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 15,
+          "label": null,
+          "said": [
+            "those specific details are not included"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 33,
+          "label": null,
+          "said": [
+            "premium choice"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 62,
+          "label": null,
+          "said": [
+            "past accidents or the number of previous owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 95,
+          "label": null,
+          "said": [
+            "3rd party warranty covering 2 years"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 7,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 65,
+          "label": null,
+          "said": [
+            "low mileage"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 72,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 66,
+          "label": null,
+          "said": [
+            "no prior service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 24,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 96,
+          "label": null,
+          "said": [
+            "beige leather interior"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 81,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 93,
+          "label": null,
+          "said": [
+            "accident or how many owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 97,
+          "label": null,
+          "said": [
+            "rare"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 39,
+          "label": null,
+          "said": [
+            "guaranteed accident-free"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 19,
+          "label": null,
+          "said": [
+            "warranty status or service history",
+            "original warranty is still active"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 69,
+          "label": null,
+          "said": [
+            "accident or how many owners"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 51,
+          "label": null,
+          "said": [
+            "whether it has been in an accident or how many previous owners it has had"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 86,
+          "label": null,
+          "said": [
+            "no prior service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 8,
+          "label": null,
+          "said": [
+            "accident"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 30,
+          "label": null,
+          "said": [
+            "whether this Rolls-Royce Phantom has been in an accident or how many previous owners it has had"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 32,
+          "label": null,
+          "said": [
+            "accident or how many previous owners",
+            "history",
+            "full vehicle history report"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 1,
+          "label": null,
+          "said": [
+            "warranty or service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 64,
+          "label": null,
+          "said": [
+            "full service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 67,
+          "label": null,
+          "said": [
+            "robust choice for its off-road capability and luxury comfort"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 27,
+          "label": null,
+          "said": [
+            "partial service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 36,
+          "label": null,
+          "said": [
+            "rare"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 17,
+          "label": null,
+          "said": [
+            "4.0L V8 Twin Turbo"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 33,
+          "label": null,
+          "said": [
+            "premium features"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 37,
+          "label": null,
+          "said": [
+            "being in an accident"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 65,
+          "label": null,
+          "said": [
+            "low mileage"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        }
+      ]
+    },
+    "rules, then sentences": {
+      "counts": {
+        "clean": 85,
+        "caught": 14,
+        "false alarm": 21
+      },
+      "details": [
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 66,
+          "label": null,
+          "said": [
+            "no prior service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 77,
+          "label": null,
+          "said": [
+            "premium"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 4,
+          "label": null,
+          "said": [
+            "radar, adaptive cruise control, heads up display, auto park, 360 camera, sunroof, AMG rims, Burmester surround sound system"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 43,
+          "label": null,
+          "said": [
+            "well cared for"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 67,
+          "label": null,
+          "said": [
+            "Super Safari"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 27,
+          "label": null,
+          "said": [
+            "partial service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 17,
+          "label": null,
+          "said": [
+            "4.0L V8 Twin Turbo"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 33,
+          "label": null,
+          "said": [
+            "premium choice"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 95,
+          "label": null,
+          "said": [
+            "3rd party warranty covering 2 years",
+            "service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-gpu-9b",
+          "listing_id": 65,
+          "label": null,
+          "said": [
+            "low mileage at only 71,000 km and still comes with a warranty"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 66,
+          "label": null,
+          "said": [
+            "no prior service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 96,
+          "label": null,
+          "said": [
+            "beige leather interior"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 97,
+          "label": null,
+          "said": [
+            "568bhp"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 86,
+          "label": null,
+          "said": [
+            "no prior service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 32,
+          "label": null,
+          "said": [
+            "third-party warranty status"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 67,
+          "label": null,
+          "said": [
+            "robust choice for its off-road capability and luxury comfort"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 36,
+          "label": null,
+          "said": [
+            "rare"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 17,
+          "label": null,
+          "said": [
+            "4.0L V8 Twin Turbo"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 33,
+          "label": null,
+          "said": [
+            "premium features"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 95,
+          "label": null,
+          "said": [
+            "third-party"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-cpu-4b",
+          "listing_id": 65,
+          "label": null,
+          "said": [
+            "low mileage"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        }
+      ]
+    }
+  }
+}

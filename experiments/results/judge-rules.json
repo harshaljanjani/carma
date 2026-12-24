@@ -1,0 +1,250 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T18:20:33+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "cases.json": "1b27e9fee982cf47"
+    },
+    "config": {
+      "model": null,
+      "cases": 50
+    }
+  },
+  "results": {
+    "caught": {
+      "year": [
+        12,
+        12
+      ],
+      "mileage": [
+        11,
+        11
+      ],
+      "price": [
+        11,
+        11
+      ],
+      "feature": [
+        0,
+        11
+      ],
+      "color": [
+        5,
+        5
+      ]
+    },
+    "false_alarms": [],
+    "missed": [
+      {
+        "listing_id": 84,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 47,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 28,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 9,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 55,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 78,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 18,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 40,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 81,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 41,
+        "kind": "feature"
+      },
+      {
+        "listing_id": 59,
+        "kind": "feature"
+      }
+    ],
+    "subtle": {
+      "spec": 11,
+      "engine": 6,
+      "import": 4,
+      "gearbox": 3,
+      "ownership": 4,
+      "equipment": 5,
+      "interior": 4
+    },
+    "missed_subtle": [
+      {
+        "listing_id": 42,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 20,
+        "kind": "engine"
+      },
+      {
+        "listing_id": 51,
+        "kind": "import"
+      },
+      {
+        "listing_id": 84,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 10,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 69,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 13,
+        "kind": "gearbox"
+      },
+      {
+        "listing_id": 47,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 75,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 8,
+        "kind": "ownership"
+      },
+      {
+        "listing_id": 5,
+        "kind": "equipment"
+      },
+      {
+        "listing_id": 12,
+        "kind": "engine"
+      },
+      {
+        "listing_id": 56,
+        "kind": "import"
+      },
+      {
+        "listing_id": 54,
+        "kind": "engine"
+      },
+      {
+        "listing_id": 71,
+        "kind": "interior"
+      },
+      {
+        "listing_id": 55,
+        "kind": "interior"
+      },
+      {
+        "listing_id": 90,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 73,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 16,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 96,
+        "kind": "interior"
+      },
+      {
+        "listing_id": 91,
+        "kind": "engine"
+      },
+      {
+        "listing_id": 6,
+        "kind": "equipment"
+      },
+      {
+        "listing_id": 18,
+        "kind": "spec"
+      },
+      {
+        "listing_id": 38,
+        "kind": "engine"
+      },
+      {
+        "listing_id": 97,
+        "kind": "gearbox"
+      },
+      {
+        "listing_id": 19,
+        "kind": "equipment"
+      },
+      {
+        "listing_id": 40,
+        "kind": "equipment"
+      },
+      {
+        "listing_id": 53,
+        "kind": "import"
+      },
+      {
+        "listing_id": 44,
+        "kind": "gearbox"
+      },
+      {
+        "listing_id": 81,
+        "kind": "import"
+      },
+      {
+        "listing_id": 72,
+        "kind": "interior"
+      },
+      {
+        "listing_id": 68,
+        "kind": "engine"
+      },
+      {
+        "listing_id": 41,
+        "kind": "ownership"
+      },
+      {
+        "listing_id": 24,
+        "kind": "ownership"
+      },
+      {
+        "listing_id": 59,
+        "kind": "equipment"
+      },
+      {
+        "listing_id": 63,
+        "kind": "ownership"
+      },
+      {
+        "listing_id": 46,
+        "kind": "spec"
+      }
+    ]
+  }
+}

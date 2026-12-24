@@ -1,0 +1,75 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T18:21:29+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "cases.json": "1b27e9fee982cf47"
+    },
+    "config": {
+      "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+      "cases": 50
+    }
+  },
+  "results": {
+    "caught": {
+      "year": [
+        12,
+        12
+      ],
+      "mileage": [
+        11,
+        11
+      ],
+      "price": [
+        11,
+        11
+      ],
+      "feature": [
+        11,
+        11
+      ],
+      "color": [
+        5,
+        5
+      ]
+    },
+    "false_alarms": [
+      {
+        "listing_id": 31,
+        "said": [
+          "r-sport"
+        ]
+      },
+      {
+        "listing_id": 96,
+        "said": [
+          "This 2022 Volvo XC60 T5 Momentum"
+        ]
+      },
+      {
+        "listing_id": 91,
+        "said": [
+          "2009 Toyota Land Cruiser (facelifted 2025)"
+        ]
+      }
+    ],
+    "missed": [],
+    "subtle": {
+      "spec": 11,
+      "engine": 6,
+      "import": 4,
+      "gearbox": 3,
+      "ownership": 4,
+      "equipment": 5,
+      "interior": 4
+    },
+    "missed_subtle": []
+  }
+}

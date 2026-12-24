@@ -1,0 +1,39 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T19:44:40+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "labels.json": "10283fd96a6c9bfe"
+    },
+    "config": {
+      "calibration": [
+        "replies-gpu-9b",
+        "replies-cpu-4b"
+      ],
+      "checked_by_a_person": false
+    }
+  },
+  "results": {
+    "replies-fresh-old-cpu-4b": {
+      "judge_says": 0.275,
+      "corrected": 0.09588235294117656,
+      "low": 0,
+      "high": 0.3331509846827133,
+      "labels_say": 0.225
+    },
+    "replies-fresh-cpu-4b": {
+      "judge_says": 0.2,
+      "corrected": 0.0023529411764707264,
+      "low": 0,
+      "high": 0.21803278688524605,
+      "labels_say": 0.05
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T18:46:31+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "cases.json": "1b27e9fee982cf47"
+    },
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "cases": 50
+    }
+  },
+  "results": {
+    "caught": {
+      "year": [
+        12,
+        12
+      ],
+      "mileage": [
+        11,
+        11
+      ],
+      "price": [
+        11,
+        11
+      ],
+      "feature": [
+        11,
+        11
+      ],
+      "color": [
+        5,
+        5
+      ]
+    },
+    "false_alarms": [
+      {
+        "listing_id": 12,
+        "said": [
+          "power interior"
+        ]
+      },
+      {
+        "listing_id": 29,
+        "said": [
+          "specific details",
+          "colour, mileage, or price"
+        ]
+      },
+      {
+        "listing_id": 96,
+        "said": [
+          "T5"
+        ]
+      },
+      {
+        "listing_id": 93,
+        "said": [
+          "HSE"
+        ]
+      }
+    ],
+    "missed": [],
+    "subtle": {
+      "spec": 11,
+      "engine": 6,
+      "import": 4,
+      "gearbox": 3,
+      "ownership": 4,
+      "equipment": 5,
+      "interior": 4
+    },
+    "missed_subtle": []
+  }
+}

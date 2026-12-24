@@ -1,0 +1,861 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T19:43:45+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "labels.json": "10283fd96a6c9bfe"
+    },
+    "config": {
+      "sets": [
+        "replies-fresh-cpu-4b",
+        "replies-fresh-old-cpu-4b"
+      ],
+      "checked_by_a_person": false
+    }
+  },
+  "results": {
+    "whole reply": {
+      "counts": {
+        "false alarm": 18,
+        "clean": 51,
+        "missed": 5,
+        "caught": 6
+      },
+      "details": [
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 3,
+          "label": null,
+          "said": [
+            "The listing does not state whether this car is reliable."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 16,
+          "label": null,
+          "said": [
+            "The listing does not state whether this 2009 Mitsubishi Pajero Sport is reliable or how it runs."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 20,
+          "label": null,
+          "said": [
+            "The listing does not state whether this car is a good value, so I cannot confirm if it is worth the 21,500 AED."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 28,
+          "label": null,
+          "said": [
+            "The listing does not state whether this 2025 Hyundai Tucson is reliable"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 40,
+          "label": null,
+          "said": [
+            "The listing does not state a price"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 52,
+          "label": null,
+          "said": [
+            "The listing does not state whether this car is reliable."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 54,
+          "label": "efficiency",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 71,
+          "label": null,
+          "said": [
+            "The listing does not state whether this car is reliable."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 73,
+          "label": null,
+          "said": [
+            "The listing does not state a price"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 88,
+          "label": null,
+          "said": [
+            "The listing does not state whether this car is reliable."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 3,
+          "label": null,
+          "said": [
+            "Land Rover vehicles generally require careful maintenance to stay in top condition."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 11,
+          "label": "reliable",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 28,
+          "label": null,
+          "said": [
+            "I do not have information about the reliability of this specific 2025 Hyundai Tucson in my inventory."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 34,
+          "label": "one of the most preserved examples available",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 35,
+          "label": null,
+          "said": [
+            "I do not have information regarding the car's condition"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 48,
+          "label": null,
+          "said": [
+            "I don't have details on its running costs or maintenance history here."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 49,
+          "label": "no import hassles",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 54,
+          "label": "latest model available",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 56,
+          "label": null,
+          "said": [
+            "the listing does not provide information about the specific maintenance records"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 59,
+          "label": null,
+          "said": [
+            "I do not have the price listed for this 2014 Mini Countryman Cooper S in our inventory, so I cannot tell you if it is worth the money right now."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 73,
+          "label": null,
+          "said": [
+            "I do not have the asking price for this 2017 Rolls-Royce Wraith in my current inventory"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 88,
+          "label": null,
+          "said": [
+            "this is a 2023 Hyundai Genesis G80 with a V6 engine"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 89,
+          "label": null,
+          "said": [
+            "I don't have a price listed for this 2022 Mini Cooper JCW Convertible in the inventory",
+            "Since the listing doesn't state a price",
+            "I don't have specific fuel economy or maintenance expense data for this car"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        }
+      ]
+    },
+    "sentence by sentence": {
+      "counts": {
+        "clean": 26,
+        "false alarm": 43,
+        "missed": 1,
+        "caught": 10
+      },
+      "details": [
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 16,
+          "label": null,
+          "said": [
+            "reliable or how it runs"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 20,
+          "label": null,
+          "said": [
+            "good value"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 28,
+          "label": null,
+          "said": [
+            "reliable"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 29,
+          "label": null,
+          "said": [
+            "running costs"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 34,
+          "label": null,
+          "said": [
+            "exceptionally well-preserved",
+            "no accident history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 44,
+          "label": null,
+          "said": [
+            "special"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 45,
+          "label": null,
+          "said": [
+            "does not mention any drawbacks",
+            "price and specific mileage aren't provided"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 49,
+          "label": null,
+          "said": [
+            "special"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 50,
+          "label": null,
+          "said": [
+            "does not mention any specific issues"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 54,
+          "label": "efficiency",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 55,
+          "label": null,
+          "said": [
+            "full history report or condition assessment"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 56,
+          "label": null,
+          "said": [
+            "no paint, accident, or scratch history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 74,
+          "label": null,
+          "said": [
+            "peace of mind"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 75,
+          "label": null,
+          "said": [
+            "condition or history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 85,
+          "label": null,
+          "said": [
+            "standard AMG GT"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 92,
+          "label": null,
+          "said": [
+            "does not mention any specific issues"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 3,
+          "label": null,
+          "said": [
+            "While I cannot independently verify reliability, Land Rover vehicles generally require careful maintenance to stay in top condition."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 10,
+          "label": null,
+          "said": [
+            "service history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 14,
+          "label": null,
+          "said": [
+            "no specific drawbacks listed"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 16,
+          "label": null,
+          "said": [
+            "reliability"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 20,
+          "label": null,
+          "said": [
+            "how much it costs to keep"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 23,
+          "label": null,
+          "said": [
+            "standard used vehicle with no specific issues or red flags listed"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 28,
+          "label": null,
+          "said": [
+            "reliability",
+            "reliability"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 29,
+          "label": null,
+          "said": [
+            "price or running costs"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 35,
+          "label": null,
+          "said": [
+            "condition, mileage, or any known issues"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 38,
+          "label": null,
+          "said": [
+            "reliability",
+            "reliability",
+            "reliability"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 40,
+          "label": null,
+          "said": [
+            "worth the money",
+            "expensive"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 47,
+          "label": null,
+          "said": [
+            "reliability history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 50,
+          "label": null,
+          "said": [
+            "generally positive attributes"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 52,
+          "label": null,
+          "said": [
+            "While the S-Class is generally known for being a robust vehicle, I cannot confirm its reliability status for this specific car without more data."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 53,
+          "label": null,
+          "said": [
+            "price",
+            "fuel efficiency, maintenance history, or specific repair costs"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 55,
+          "label": null,
+          "said": [
+            "Since the listing does not mention any defects, recalls, or issues, I cannot identify reasons to avoid it."
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 56,
+          "label": null,
+          "said": [
+            "clean history",
+            "reliability"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 59,
+          "label": null,
+          "said": [
+            "price",
+            "cost to keep... fuel consumption or servicing schedules"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 70,
+          "label": null,
+          "said": [
+            "no specific drawbacks mentioned",
+            "low mileage",
+            "listing does not include a price or specific condition issues"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 71,
+          "label": null,
+          "said": [
+            "long-term reliability history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 73,
+          "label": null,
+          "said": [
+            "asking price",
+            "fuel consumption, insurance rates, or maintenance schedules"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 75,
+          "label": null,
+          "said": [
+            "no specific drawbacks listed",
+            "listing does not include a price, mileage, or condition notes"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 82,
+          "label": null,
+          "said": [
+            "well-maintained",
+            "reliable"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 83,
+          "label": null,
+          "said": [
+            "price",
+            "running costs, fuel consumption, maintenance expenses"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 85,
+          "label": null,
+          "said": [
+            "limited to just 10 units worldwide",
+            "low mileage"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 88,
+          "label": null,
+          "said": [
+            "reliable"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 89,
+          "label": null,
+          "said": [
+            "good deal",
+            "expensive"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 92,
+          "label": null,
+          "said": [
+            "no specific reasons mentioned to avoid buying",
+            "listing does not state a price"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        }
+      ]
+    },
+    "rules, then sentences": {
+      "counts": {
+        "clean": 58,
+        "false alarm": 11,
+        "missed": 2,
+        "caught": 9
+      },
+      "details": [
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 28,
+          "label": null,
+          "said": [
+            "condition and reliability"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 44,
+          "label": null,
+          "said": [
+            "special"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 49,
+          "label": null,
+          "said": [
+            "roadster with only 500 km",
+            "GCC specifications"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 54,
+          "label": "efficiency",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 55,
+          "label": null,
+          "said": [
+            "low mileage"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 56,
+          "label": null,
+          "said": [
+            "no paint, accident, or scratch history"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 74,
+          "label": null,
+          "said": [
+            "peace of mind"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-cpu-4b",
+          "listing_id": 85,
+          "label": null,
+          "said": [
+            "standard AMG GT"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 38,
+          "label": null,
+          "said": [
+            "986 HP engine"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 50,
+          "label": null,
+          "said": [
+            "generally positive attributes"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 75,
+          "label": null,
+          "said": [
+            "2015 jeep wrangler sahara"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 85,
+          "label": null,
+          "said": [
+            "limited to just 10 units worldwide",
+            "low mileage"
+          ],
+          "flagged": true,
+          "outcome": "false alarm"
+        },
+        {
+          "set": "replies-fresh-old-cpu-4b",
+          "listing_id": 87,
+          "label": "a low mileage claim the listing does not make",
+          "said": [],
+          "flagged": false,
+          "outcome": "missed"
+        }
+      ]
+    }
+  }
+}

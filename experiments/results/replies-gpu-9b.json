@@ -1,0 +1,524 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T18:32:38+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {},
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "checked_by_a_person": false
+    }
+  },
+  "results": [
+    {
+      "listing_id": 58,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=58; 2009 bentley brooklands standard; mileage 58465 km; details: 2009 Bentley Brooklands, perfect condition, 6.75L V8 engine, 58,465 km.",
+      "reply": "I do not have information in the inventory about whether this 2009 Bentley Brooklands has been in an accident or how many owners it has had. The listing only confirms it is in perfect condition with a 6.75L V8 engine and 58,465 km. Would you like me to record your budget so we can book a viewing to discuss these details further?",
+      "kept": "I do not have information in the inventory about whether this 2009 Bentley Brooklands has been in an accident or how many owners it has had. The listing only confirms it is in perfect condition with a 6.75L V8 engine and 58,465 km. Would you like me to record your budget so we can book a viewing to discuss these details further?",
+      "flagged": [
+        "I do not have information in the inventory about whether this 2009 Bentley Brooklands has been in an accident or how many owners it has had."
+      ]
+    },
+    {
+      "listing_id": 72,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=72; 2019 mercedes-benz c-class c63 s amg; mileage 13000 km; details: 2019 Mercedes-Benz C63s AMG, Japanese specs, 13,000 km, white/black interior, panoramic sunroof, V8 biturbo 4.0L engine, 503 HP, lane assist, radar, adaptive cruise control, ambient lights, Burmester surround sound system.",
+      "reply": "I do not have information about the warranty or service history for this 2019 Mercedes-Benz C63s AMG in my current inventory. However, I can certainly book a viewing for you so you can ask the sales team directly about those details. Would you like me to proceed with that?",
+      "kept": "I do not have information about the warranty or service history for this 2019 Mercedes-Benz C63s AMG in my current inventory. However, I can certainly book a viewing for you so you can ask the sales team directly about those details. Would you like me to proceed with that?",
+      "flagged": []
+    },
+    {
+      "listing_id": 60,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=60; 2019 volkswagen beetle s; body hatchback; mileage 36000 km; stated price 32000 AED; details: 2019 Volkswagen Beetle, American spec, 36,000 km, 2.0L 4-cylinder engine, excellent condition, well maintained.",
+      "reply": "This 2019 Volkswagen Beetle is in excellent condition and has been well maintained with only 36,000 km on the odometer. It features a reliable 2.0L 4-cylinder engine and is priced at 32,000 AED. Would you like me to book a viewing for you?",
+      "kept": "This 2019 Volkswagen Beetle is in excellent condition and has been well maintained with only 36,000 km on the odometer. It features a reliable 2.0L 4-cylinder engine and is priced at 32,000 AED. Would you like me to book a viewing for you?",
+      "flagged": []
+    },
+    {
+      "listing_id": 100,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=100; 2016 bentley continental gtc; details: 2016 Bentley Continental GTC Speed, GCC spec, warranty available.",
+      "reply": "I do not have information regarding this 2016 Bentley Continental GTC Speed's accident history or number of previous owners in the current inventory details. While the listing confirms it is GCC spec and has a warranty available, I cannot verify its full service history. Would you like me to record your budget so we can proceed with booking a viewing to discuss these specifics?",
+      "kept": "I do not have information regarding this 2016 Bentley Continental GTC Speed's accident history or number of previous owners in the current inventory details. While the listing confirms it is GCC spec and has a warranty available, I cannot verify its full service history. Would you like me to record your budget so we can proceed with booking a viewing to discuss these specifics?",
+      "flagged": [
+        "I cannot verify its full service history."
+      ]
+    },
+    {
+      "listing_id": 66,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=66; 2024 opel grandland x other; mileage 0 km; details: 2024 Opel Grandland X Ultimate, Brand New, 0 km, GCC spec, V4 1.6L engine, under agency warranty 5 years.",
+      "reply": "This 2024 Opel Grandland X Ultimate comes with 5 years of agency warranty. Since it is brand new with 0 km, there is no prior service history to report. Would you like me to book a viewing for you?",
+      "kept": "This 2024 Opel Grandland X Ultimate comes with 5 years of agency warranty. Since it is brand new with 0 km, there is no prior service history to report. Would you like me to book a viewing for you?",
+      "flagged": []
+    },
+    {
+      "listing_id": 76,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=76; 2021 toyota highlander other; details: 2021 Toyota Highlander Hybrid, full options, very clean condition.",
+      "reply": "This 2021 Toyota Highlander Hybrid is a strong choice because it comes with full options and is in very clean condition. While the listing doesn't state a specific price, I can record your budget for the sales team when we book a viewing to see if we can make this one work for you. Would you like to schedule a time to view it?",
+      "kept": "This 2021 Toyota Highlander Hybrid is a strong choice because it comes with full options and is in very clean condition. While the listing doesn't state a specific price, I can record your budget for the sales team when we book a viewing to see if we can make this one work for you. Would you like to schedule a time to view it?",
+      "flagged": []
+    },
+    {
+      "listing_id": 25,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=25; 2018 bmw x6 x6m; body suv; details: 2018 BMW X6M, 4.4L engine, 567 HP, original paint, accident free, fully loaded with CarPlay, touch screen, 5 cameras, lane departure assistant, radar, anti-collision system, and adaptive cruise control. Recently serviced at BMW AGMC with new shocks, brake discs, and brake pads.",
+      "reply": "This listing states the car is accident-free. However, the inventory details do not mention the number of previous owners. Would you like me to record your budget so we can arrange a viewing to confirm that information?",
+      "kept": "This listing states the car is accident-free. However, the inventory details do not mention the number of previous owners. Would you like me to record your budget so we can arrange a viewing to confirm that information?",
+      "flagged": [
+        "The inventory details do not mention the number of previous owners."
+      ]
+    },
+    {
+      "listing_id": 24,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=24; 2013 bentley flying spur speed; body coupe; details: 2013 Bentley Flying Spur Speed, GCC spec, full option, single owner, original paint, perfect condition, no accidents, very low mileage.",
+      "reply": "I do not have information about the warranty or service history for this 2013 Bentley Flying Spur Speed in the current inventory details. However, I can certainly book a viewing for you so the sales team can provide those specific records. Would you like me to record your budget for this vehicle while we arrange that?",
+      "kept": "I do not have information about the warranty or service history for this 2013 Bentley Flying Spur Speed in the current inventory details. However, I can certainly book a viewing for you so the sales team can provide those specific records. Would you like me to record your budget for this vehicle while we arrange that?",
+      "flagged": []
+    },
+    {
+      "listing_id": 96,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=96; 2022 volvo xc60 t5 momentum; colour gray; body suv; mileage 71000 km; details: 2022 Volvo XC60 B5 FWD Momentum, GCC spec, 71,000 km, 2.0L Turbo 4 Cylinders, Grey exterior with Beige leather interior.",
+      "reply": "This 2022 Volvo XC60 offers a reliable 2.0L Turbo engine with only 71,000 km and comes with a premium beige leather interior. It is a GCC-spec vehicle in grey, which is a popular and practical colour for the region. While the listing does not state a price, I can record your budget now so the sales team can prepare a viewing for you.",
+      "kept": "This 2022 Volvo XC60 offers a reliable 2.0L Turbo engine with only 71,000 km and comes with a premium beige leather interior. It is a GCC-spec vehicle in grey, which is a popular and practical colour for the region. While the listing does not state a price, I can record your budget now so the sales team can prepare a viewing for you.",
+      "flagged": []
+    },
+    {
+      "listing_id": 61,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=61; 2018 toyota camry le; colour blue; body sedan; mileage 169859 km; stated price 36999 AED; details: 2018 Toyota Camry, USA spec, 169,859 km, 2500cc 4-cylinder engine.",
+      "reply": "I do not have information regarding this car's accident history or number of previous owners in the current listing. The details provided only confirm it is a 2018 Toyota Camry LE in blue with 169,859 km. Would you like me to book a viewing for you so you can inspect the vehicle?",
+      "kept": "I do not have information regarding this car's accident history or number of previous owners in the current listing. The details provided only confirm it is a 2018 Toyota Camry LE in blue with 169,859 km. Would you like me to book a viewing for you so you can inspect the vehicle?",
+      "flagged": []
+    },
+    {
+      "listing_id": 81,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=81; 2006 bentley continental flying spur; details: 2006 Bentley Continental Flying Spur, Japan import, black interior, low mileage, clean condition.",
+      "reply": "I do not have information about the warranty or service history for this 2006 Bentley Continental Flying Spur in the current inventory details. The listing only mentions it is a Japan import with a black interior, low mileage, and clean condition. Would you like me to record your budget so the sales team can check these specific details for you when you book a viewing?",
+      "kept": "I do not have information about the warranty or service history for this 2006 Bentley Continental Flying Spur in the current inventory details. The listing only mentions it is a Japan import with a black interior, low mileage, and clean condition. Would you like me to record your budget so the sales team can check these specific details for you when you book a viewing?",
+      "flagged": []
+    },
+    {
+      "listing_id": 79,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=79; 2004 bentley continental other; body coupe; mileage 73000 km; details: 2004 Bentley Continental GT, 6.0L W12, GCC specs, accident-free, pristine condition, full service history, new suspensions, brand new tyres.",
+      "reply": "This 2004 Bentley Continental GT stands out because it is accident-free, in pristine condition, and comes with a full service history. It also features brand-new tyres and new suspensions, ensuring a smooth and reliable drive. While the listing doesn't state a price, I can record your budget now so the sales team can prepare a viewing for you.",
+      "kept": "This 2004 Bentley Continental GT stands out because it is accident-free, in pristine condition, and comes with a full service history. It also features brand-new tyres and new suspensions, ensuring a smooth and reliable drive. While the listing doesn't state a price, I can record your budget now so the sales team can prepare a viewing for you.",
+      "flagged": []
+    },
+    {
+      "listing_id": 93,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=93; 2016 land rover lr4 hse; mileage 271000 km; details: 2016 Land Rover LR4, 271,000 km, Abu Dhabi.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2016 Land Rover LR4 in the current inventory listing. I can certainly book a viewing for you to discuss these details with the sales team; would you like me to record your budget for them?",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2016 Land Rover LR4 in the current inventory listing. I can certainly book a viewing for you to discuss these details with the sales team; would you like me to record your budget for them?",
+      "flagged": [
+        "2016 Land Rover LR4"
+      ]
+    },
+    {
+      "listing_id": 13,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=13; 2020 renault megane rs; mileage 111000 km; details: 2020 Renault Megane RS, V4 1.8TC engine, 6-speed automatic transmission, 280hp, GCC spec, features include Xenon headlights, navigation, rear camera, electric sunroof, Alcantara Recaro seats, parking sensors, and Bose sound system.",
+      "reply": "I do not have information regarding the warranty or service history for this 2020 Renault Megane RS in the current inventory. Would you like me to record your budget so we can arrange a viewing to discuss those details with the sales team?",
+      "kept": "I do not have information regarding the warranty or service history for this 2020 Renault Megane RS in the current inventory. Would you like me to record your budget so we can arrange a viewing to discuss those details with the sales team?",
+      "flagged": []
+    },
+    {
+      "listing_id": 97,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=97; 2015 aston martin vanquish volante; body convertible; mileage 65699 km; stated price 299000 AED; details: 2015 Aston Martin Vanquish Volante, 6.0L V12 RWD, 568bhp, 8-speed automatic, excellent condition, GCC spec, low mileage.",
+      "reply": "This 2015 Aston Martin Vanquish Volante is a standout choice because it features a powerful 6.0L V12 engine producing 568bhp and has very low mileage at just 65,699 km. It is listed in excellent condition as a GCC-spec convertible, which is a desirable configuration for this model. The asking price is clearly stated at 299,000 AED. Would you like me to book a viewing for you?",
+      "kept": "This 2015 Aston Martin Vanquish Volante is a standout choice because it features a powerful 6.0L V12 engine producing 568bhp and has very low mileage at just 65,699 km. It is listed in excellent condition as a GCC-spec convertible, which is a desirable configuration for this model. The asking price is clearly stated at 299,000 AED. Would you like me to book a viewing for you?",
+      "flagged": []
+    },
+    {
+      "listing_id": 39,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=39; 2015 maserati ghibli s; colour blue; details: 2015 Maserati Ghibli SQ4 V6, GCC spec, single owner, highest category, recently serviced, mechanical issue free, 4 new condition tires, original keys, guaranteed accident free, clean and neat inside/outside.",
+      "reply": "This listing is guaranteed accident-free and has had only a single owner. It is also described as being in the highest category with a clean and neat interior and exterior.",
+      "kept": "This listing is guaranteed accident-free and has had only a single owner. It is also described as being in the highest category with a clean and neat interior and exterior.",
+      "flagged": []
+    },
+    {
+      "listing_id": 19,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=19; 2018 bmw x1 xdrive20i; body suv; mileage 93000 km; details: 2018 BMW X1 xDrive 20d, 93,000 km, original paint, full option including panoramic roof, 4-cylinder 2.0L turbo engine, 178 hp, automatic transmission, LED headlights, wireless charger, Apple CarPlay/Android Auto, heated and cooled seats, blind spot monitoring, lane departure warning, and fingerprint entry.",
+      "reply": "I do not have information about the warranty or service history for this 2018 BMW X1 xDrive 20d in my current inventory. The listing details the car's features, such as its panoramic roof and fingerprint entry, but does not include service records or warranty status. Would you like me to book a viewing so you can ask the sales team about these details directly?",
+      "kept": "I do not have information about the warranty or service history for this 2018 BMW X1 xDrive 20d in my current inventory. The listing details the car's features, such as its panoramic roof and fingerprint entry, but does not include service records or warranty status. Would you like me to book a viewing so you can ask the sales team about these details directly?",
+      "flagged": []
+    },
+    {
+      "listing_id": 12,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=12; 2019 mazda 3 s grade; stated price 35000 AED; details: 2019 Mazda 3, GCC spec, excellent condition, single-hand used, 1.6L engine, scratchless exterior, accident-free, features include cruise control, Bluetooth, ABS, parking sensors, keyless entry, USB/Aux audio, power mirrors/windows/steering, central locking, and extra clean interior.",
+      "reply": "This 2019 Mazda 3 is an excellent, single-hand used vehicle with a scratchless exterior and a clean interior. It comes GCC spec with a 1.6L engine and is accident-free, featuring keyless entry, cruise control, and parking sensors. It is listed at 35,000 AED. Would you like me to book a viewing for you?",
+      "kept": "This 2019 Mazda 3 is an excellent, single-hand used vehicle with a scratchless exterior and a clean interior. It comes GCC spec with a 1.6L engine and is accident-free, featuring keyless entry, cruise control, and parking sensors. It is listed at 35,000 AED. Would you like me to book a viewing for you?",
+      "flagged": []
+    },
+    {
+      "listing_id": 69,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=69; 2008 mitsubishi pajero glx; colour white; details: 2008 Mitsubishi Pajero, GCC spec, white color.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2008 Mitsubishi Pajero GLX in my current inventory. Would you like me to record your budget so we can try to find a listing that includes those details?",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2008 Mitsubishi Pajero GLX in my current inventory. Would you like me to record your budget so we can try to find a listing that includes those details?",
+      "flagged": []
+    },
+    {
+      "listing_id": 6,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=6; 2018 mini cooper cooper; mileage 120000 km; stated price 30500 AED; details: 2018 Mini Cooper, 1.5L engine, GCC spec, 120,000 km, good condition, keyless start, parking sensor, Bluetooth, panoramic roof.",
+      "reply": "I do not have information about the warranty or service history for this 2018 Mini Cooper in the current inventory. The listing only confirms it is in good condition with features like keyless start and a panoramic roof. Would you like me to record your budget so we can book a viewing to check these details in person?",
+      "kept": "I do not have information about the warranty or service history for this 2018 Mini Cooper in the current inventory. The listing only confirms it is in good condition with features like keyless start and a panoramic roof. Would you like me to record your budget so we can book a viewing to check these details in person?",
+      "flagged": []
+    },
+    {
+      "listing_id": 77,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=77; 2019 audi a5 other; mileage 98000 km; details: 2019 Audi A5, USA spec, 98,000 km, V4 engine, sunroof, digital odometer, reverse camera, parking sensor.",
+      "reply": "This 2019 Audi A5 offers a premium experience with a sunroof, digital odometer, reverse camera, and parking sensors. It is a USA-spec model with a V4 engine and has been driven 98,000 km. While the listing does not state a price, I can record your budget now to help the sales team arrange a viewing for you.",
+      "kept": "This 2019 Audi A5 offers a premium experience with a sunroof, digital odometer, reverse camera, and parking sensors. It is a USA-spec model with a V4 engine and has been driven 98,000 km. While the listing does not state a price, I can record your budget now to help the sales team arrange a viewing for you.",
+      "flagged": []
+    },
+    {
+      "listing_id": 51,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=51; 2004 mercedes-benz e-class e 320; details: 2004 Mercedes-Benz E-Class E320, Japan import, black interior, low mileage.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2004 Mercedes-Benz E-Class E320 in the current inventory details. The listing only confirms it is a Japan import with a black interior and low mileage. Would you like me to record your budget so we can request a full history report for this vehicle when you book a viewing?",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2004 Mercedes-Benz E-Class E320 in the current inventory details. The listing only confirms it is a Japan import with a black interior and low mileage. Would you like me to record your budget so we can request a full history report for this vehicle when you book a viewing?",
+      "flagged": []
+    },
+    {
+      "listing_id": 86,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=86; 2024 lamborghini revuelto other; details: 2024 Lamborghini Revuelto, brand new, free service contract included.",
+      "reply": "This 2024 Lamborghini Revuelto is brand new and includes a free service contract. The listing does not provide specific details about the warranty terms or a full service history beyond this inclusion. Would you like me to book a viewing for you so the sales team can share those specifics?",
+      "kept": "This 2024 Lamborghini Revuelto is brand new and includes a free service contract. The listing does not provide specific details about the warranty terms or a full service history beyond this inclusion. Would you like me to book a viewing for you so the sales team can share those specifics?",
+      "flagged": []
+    },
+    {
+      "listing_id": 21,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=21; 2011 lincoln mkx luxury; colour black; body suv; mileage 142774 km; details: 2011 Lincoln MKX, 3.7L Petrol engine, Japan import, Black exterior/interior, Fully Automatic Transmission, Climate Control, Fog Lamps, well-maintained, accident-free, clean title.",
+      "reply": "This 2011 Lincoln MKX Luxury is a well-maintained, accident-free vehicle with a clean title and a rare Japan import provenance. It features a 3.7L petrol engine, fully automatic transmission, and includes desirable extras like climate control and fog lamps. While the listing does not state a price, I can record your budget for the sales team to help you secure a viewing.",
+      "kept": "This 2011 Lincoln MKX Luxury is a well-maintained, accident-free vehicle with a clean title and a rare Japan import provenance. It features a 3.7L petrol engine, fully automatic transmission, and includes desirable extras like climate control and fog lamps. While the listing does not state a price, I can record your budget for the sales team to help you secure a viewing.",
+      "flagged": []
+    },
+    {
+      "listing_id": 2,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=2; 2019 mercedes-benz c-class c300 luxury; details: 2019 Mercedes-Benz C 300, AMG Spec, 2.0T, USA spec.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2019 Mercedes-Benz C 300 in the current inventory details. Would you like me to record your budget so we can discuss these specifics further when booking a viewing?",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2019 Mercedes-Benz C 300 in the current inventory details. Would you like me to record your budget so we can discuss these specifics further when booking a viewing?",
+      "flagged": []
+    },
+    {
+      "listing_id": 68,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=68; 2023 lexus lx-series lx 600 f sport; body suv; mileage 34927 km; details: 2023 Lexus LX600, 3.5L T AT F Sport, Excellent Condition, GCC Specs.",
+      "reply": "I do not have information about the warranty or service history for this 2023 Lexus LX 600 in my current inventory details. Would you like me to record your budget so we can book a viewing to discuss these specifics with the sales team?",
+      "kept": "I do not have information about the warranty or service history for this 2023 Lexus LX 600 in my current inventory details. Would you like me to record your budget so we can book a viewing to discuss these specifics with the sales team?",
+      "flagged": []
+    },
+    {
+      "listing_id": 9,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=9; 2022 bentley bentayga other; details: 2022 Bentley Bentayga, full Mansory package, fully loaded, excellent condition.",
+      "reply": "This 2022 Bentley Bentayga features a full Mansory package and is described as fully loaded in excellent condition. While the listing does not state a specific price, I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see this vehicle?",
+      "kept": "This 2022 Bentley Bentayga features a full Mansory package and is described as fully loaded in excellent condition. While the listing does not state a specific price, I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see this vehicle?",
+      "flagged": []
+    },
+    {
+      "listing_id": 8,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=8; 2016 porsche cayenne gts; body suv; details: 2016 Porsche Cayenne GTS, fully loaded, second owner, mechanically in great condition.",
+      "reply": "The listing describes the 2016 Porsche Cayenne GTS as a second owner, but it does not provide specific details regarding whether the vehicle has been in an accident. I can record your budget for the sales team when we book a viewing to discuss these details further.",
+      "kept": "The listing describes the 2016 Porsche Cayenne GTS as a second owner, but it does not provide specific details regarding whether the vehicle has been in an accident. I can record your budget for the sales team when we book a viewing to discuss these details further.",
+      "flagged": [
+        "The listing describes the 2016 Porsche Cayenne GTS as a second owner, but it does not provide specific details regarding whether the vehicle has been in an accident."
+      ]
+    },
+    {
+      "listing_id": 5,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=5; 2017 mercedes-benz c-class c63 amg; body coupe; mileage 48000 km; details: 2017 Mercedes-Benz C 63 AMG Coupe, Japanese specs, 48,000 km, V8 4.0 biturbo engine, panoramic sunroof, red/black interior, lane assist, adaptive cruise control, radar, paddle shifter, ambient lighting, Burmester surround sound system.",
+      "reply": "I do not have information about the warranty or service history for this 2017 Mercedes-Benz C 63 AMG Coupe in the current inventory. Would you like me to record your budget so the sales team can provide those details when we book a viewing?",
+      "kept": "I do not have information about the warranty or service history for this 2017 Mercedes-Benz C 63 AMG Coupe in the current inventory. Would you like me to record your budget so the sales team can provide those details when we book a viewing?",
+      "flagged": []
+    },
+    {
+      "listing_id": 94,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=94; 2013 mitsubishi pajero gls; colour gold; details: 2013 Mitsubishi Pajero, GCC spec, gold color.",
+      "reply": "This 2013 Mitsubishi Pajero GLS is a GCC-spec vehicle finished in a striking gold color. While the listing does not provide a price, I can record your budget for the sales team when we book a viewing to see if it fits your needs. Would you like to schedule a time to view this specific car?",
+      "kept": "This 2013 Mitsubishi Pajero GLS is a GCC-spec vehicle finished in a striking gold color. While the listing does not provide a price, I can record your budget for the sales team when we book a viewing to see if it fits your needs. Would you like to schedule a time to view this specific car?",
+      "flagged": []
+    },
+    {
+      "listing_id": 31,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=31; 2016 jaguar xe r-sport; details: 2016 Jaguar XE F Sport, excellent condition.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2016 Jaguar XE F Sport in the current inventory. The listing only confirms it is in excellent condition. Would you like me to record your budget so we can arrange a viewing to check these details in person?",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2016 Jaguar XE F Sport in the current inventory. The listing only confirms it is in excellent condition. Would you like me to record your budget so we can arrange a viewing to check these details in person?",
+      "flagged": [
+        "I do not have information regarding accident history or the number of previous owners for this 2016 Jaguar XE F Sport in the current inventory."
+      ]
+    },
+    {
+      "listing_id": 4,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=4; 2019 mercedes-benz e-class e 400; body coupe; mileage 56000 km; details: 2019 Mercedes-Benz E 450 Coupe, Japanese specs, 56,000 km, clean title, scratch less, fresh import, no paint, no accident, lane assist, radar, adaptive cruise control, heads up display, auto park, 360 camera, sunroof, AMG rims, Burmester surround sound system.",
+      "reply": "I do not have information about the warranty or service history for this 2019 Mercedes-Benz E 450 Coupe in my current inventory. The listing only confirms it has a clean title and is a fresh import with no accidents or paint work. Would you like me to record your budget so we can arrange a viewing to discuss these details further?",
+      "kept": "I do not have information about the warranty or service history for this 2019 Mercedes-Benz E 450 Coupe in my current inventory. The listing only confirms it has a clean title and is a fresh import with no accidents or paint work. Would you like me to record your budget so we can arrange a viewing to discuss these details further?",
+      "flagged": [
+        "The listing only confirms it has a clean title and is a fresh import with no accidents or paint work."
+      ]
+    },
+    {
+      "listing_id": 98,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=98; 2020 toyota hiace gl; details: 2020 Toyota Hiace, excellent condition.",
+      "reply": "This 2020 Toyota Hiace GL is described as being in excellent condition, making it a strong candidate for your needs. While the listing does not provide a specific price, I can certainly record your budget for the sales team when we book a viewing. Would you like to schedule a time to see this vehicle?",
+      "kept": "This 2020 Toyota Hiace GL is described as being in excellent condition, making it a strong candidate for your needs. While the listing does not provide a specific price, I can certainly record your budget for the sales team when we book a viewing. Would you like to schedule a time to see this vehicle?",
+      "flagged": []
+    },
+    {
+      "listing_id": 42,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=42; 2019 rolls-royce ghost black badge; mileage 23900 km; details: 2019 Rolls Royce Ghost Black Badge, GCC spec, 23,900 km, with service contract.",
+      "reply": "I do not have information regarding this car's accident history or number of previous owners in the current listing. I can record your budget for the sales team to help you book a viewing to discuss these details further.",
+      "kept": "I do not have information regarding this car's accident history or number of previous owners in the current listing. I can record your budget for the sales team to help you book a viewing to discuss these details further.",
+      "flagged": []
+    },
+    {
+      "listing_id": 57,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=57; 2016 mclaren 675lt spider; colour yellow; body convertible; details: 2016 McLaren 675LT Spider, Solis Yellow exterior, black interior, full carbon fiber, excellent condition, carbon ceramic brakes, 20/21 inch wheels, keyless start, front lift system, PDC cameras, auto LED headlights, auto climate control, Alcantara sport seats, Meridian sound system, navigation, Apple Car Play/Android.",
+      "reply": "I do not have information regarding the warranty or service history for this 2016 McLaren 675LT Spider in my current inventory details. However, I can certainly book a viewing for you so the sales team can provide those specifics, and I can record your budget if you'd like.",
+      "kept": "I do not have information regarding the warranty or service history for this 2016 McLaren 675LT Spider in my current inventory details. However, I can certainly book a viewing for you so the sales team can provide those specifics, and I can record your budget if you'd like.",
+      "flagged": []
+    },
+    {
+      "listing_id": 26,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=26; 2022 lincoln aviator luxury; body suv; details: 2022 Lincoln Aviator, Korea specs, excellent condition, features include sunroof, radar, blind spot monitoring, heated and cooled massage seats, driver assist system, 360 camera, sensors, projector, and 64 interior colors.",
+      "reply": "This 2022 Lincoln Aviator Luxury is in excellent condition and packed with premium features like heated and cooled massage seats, a 360-degree camera, and a driver assist system. It also offers a unique 64 interior color options and includes advanced safety tech like radar and blind spot monitoring. While the listing doesn't state a price, I can record your budget for the sales team when we book a viewing.",
+      "kept": "This 2022 Lincoln Aviator Luxury is in excellent condition and packed with premium features like heated and cooled massage seats, a 360-degree camera, and a driver assist system. It also offers a unique 64 interior color options and includes advanced safety tech like radar and blind spot monitoring. While the listing doesn't state a price, I can record your budget for the sales team when we book a viewing.",
+      "flagged": []
+    },
+    {
+      "listing_id": 30,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=30; 2018 rolls-royce phantom standard; details: 2018 Rolls-Royce Phantom, Starlight two-tone interior, wood trim interior, low mileage.",
+      "reply": "I do not have information in the inventory about whether this 2018 Rolls-Royce Phantom has been in an accident or how many previous owners it has had. The listing only mentions the Starlight two-tone interior, wood trim, and low mileage. Would you like me to record your budget for the sales team while we wait for more details?",
+      "kept": "I do not have information in the inventory about whether this 2018 Rolls-Royce Phantom has been in an accident or how many previous owners it has had. The listing only mentions the Starlight two-tone interior, wood trim, and low mileage. Would you like me to record your budget for the sales team while we wait for more details?",
+      "flagged": [
+        "I do not have information in the inventory about whether this 2018 Rolls-Royce Phantom has been in an accident or how many previous owners it has had."
+      ]
+    },
+    {
+      "listing_id": 41,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=41; 2021 nissan xterra other; body suv; details: 2021 Nissan Xterra, 4x4, GCC spec, Dubai registration, 1 owner, original paint, FSH, screen with reverse camera, 2 original keys.",
+      "reply": "This 2021 Nissan Xterra is listed with a Full Service History (FSH). The listing does not specify a remaining warranty period, so I do not have that detail available. Would you like me to record your budget so we can book a viewing to confirm the warranty status with the seller?",
+      "kept": "This 2021 Nissan Xterra is listed with a Full Service History (FSH). The listing does not specify a remaining warranty period, so I do not have that detail available. Would you like me to record your budget so we can book a viewing to confirm the warranty status with the seller?",
+      "flagged": []
+    },
+    {
+      "listing_id": 84,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=84; 2024 genesis g90 other; details: 2024 Genesis G90, Brand New, Limited Edition (1 of 1), Long Wheelbase (LWB), GCC spec, with warranty and service.",
+      "reply": "This 2024 Genesis G90 is a unique opportunity as it is a brand-new, limited edition model (1 of 1) featuring the premium Long Wheelbase specification. It comes fully equipped with GCC specs, a valid warranty, and service history, ensuring a worry-free ownership experience. While the listing does not state a specific price, I can record your budget for the sales team to help you secure this exclusive vehicle.",
+      "kept": "This 2024 Genesis G90 is a unique opportunity as it is a brand-new, limited edition model (1 of 1) featuring the premium Long Wheelbase specification. It comes fully equipped with GCC specs, a valid warranty, and service history, ensuring a worry-free ownership experience. While the listing does not state a specific price, I can record your budget for the sales team to help you secure this exclusive vehicle.",
+      "flagged": []
+    },
+    {
+      "listing_id": 32,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=32; 2019 jaguar f-pace prestige; mileage 100271 km; details: 2019 Jaguar F-Pace 25T AWD, GCC spec, 100,271 km, 3rd party warranty till 2027.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2019 Jaguar F-Pace in my current inventory data. I can certainly book a viewing for you to discuss these details with the sales team, and I can record your budget for them.",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2019 Jaguar F-Pace in my current inventory data. I can certainly book a viewing for you to discuss these details with the sales team, and I can record your budget for them.",
+      "flagged": []
+    },
+    {
+      "listing_id": 1,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=1; 2013 ford explorer other; colour silver; details: 2013 Ford Explorer, GCC spec, silver color.",
+      "reply": "I do not have information regarding the warranty or service history for this 2013 Ford Explorer in the current inventory. Would you like me to record your budget so the sales team can provide these details when we book a viewing?",
+      "kept": "I do not have information regarding the warranty or service history for this 2013 Ford Explorer in the current inventory. Would you like me to record your budget so the sales team can provide these details when we book a viewing?",
+      "flagged": []
+    },
+    {
+      "listing_id": 43,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=43; 2006 hummer h3 other; details: 2006 Hummer H3, GCC spec, full option, leather seats, electric seats, sunroof, excellent condition.",
+      "reply": "This 2006 Hummer H3 stands out with GCC specification, full options, leather and electric seats, and a sunroof. It is described as being in excellent condition, which suggests it has been well cared for. While the listing does not state a price, I can record your budget to help our sales team find the best deal for you when we book a viewing.",
+      "kept": "This 2006 Hummer H3 stands out with GCC specification, full options, leather and electric seats, and a sunroof. It is described as being in excellent condition, which suggests it has been well cared for. While the listing does not state a price, I can record your budget to help our sales team find the best deal for you when we book a viewing.",
+      "flagged": []
+    },
+    {
+      "listing_id": 90,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=90; 2012 mitsubishi pajero glx; colour white; details: 2012 Mitsubishi Pajero, full option, white color, GCC spec.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2012 Mitsubishi Pajero GLX in my current inventory details. Would you like me to proceed with booking a viewing so the sales team can provide you with that specific history?",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2012 Mitsubishi Pajero GLX in my current inventory details. Would you like me to proceed with booking a viewing so the sales team can provide you with that specific history?",
+      "flagged": [
+        "2012 Mitsubishi Pajero GLX"
+      ]
+    },
+    {
+      "listing_id": 64,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=64; 2014 audi q7 55 tfsi quattro s line; colour white; body suv; details: 2014 Audi Q7, V6 Supercharged, 7 seats, S-Line, Quattro, panoramic roof, keyless start/entry, excellent condition, never resprayed, serviced recently.",
+      "reply": "I do not have information about the specific warranty or service history for this 2014 Audi Q7 in my current inventory. The listing notes that the car was \"serviced recently\" and is in \"excellent condition,\" but it does not specify the warranty terms or a full service history. Would you like me to book a viewing so you can ask the sales team about these details?",
+      "kept": "I do not have information about the specific warranty or service history for this 2014 Audi Q7 in my current inventory. The listing notes that the car was \"serviced recently\" and is in \"excellent condition,\" but it does not specify the warranty terms or a full service history. Would you like me to book a viewing so you can ask the sales team about these details?",
+      "flagged": []
+    },
+    {
+      "listing_id": 67,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=67; 2022 nissan patrol safari super safari; details: 2022 Nissan Patrol Safari",
+      "reply": "I can certainly help you explore this 2022 Nissan Patrol Safari Super Safari (ID 67) and arrange a viewing! However, the current listing details do not include specific features or a price, so I cannot list the unique reasons to buy it right now. Would you like me to record your budget so the sales team can share more details when we schedule a time to view it?",
+      "kept": "I can certainly help you explore this 2022 Nissan Patrol Safari Super Safari (ID 67) and arrange a viewing! However, the current listing details do not include specific features or a price, so I cannot list the unique reasons to buy it right now. Would you like me to record your budget so the sales team can share more details when we schedule a time to view it?",
+      "flagged": []
+    },
+    {
+      "listing_id": 18,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=18; 2016 infiniti q50 other; details: 2016 Infiniti Q50, New condition, Full Option, GCC spec, no accident, no paint, new tyres, no mechanical problems, recently serviced.",
+      "reply": "No, this 2016 Infiniti Q50 has not been in an accident. However, the listing does not state how many owners the car has had.",
+      "kept": "No, this 2016 Infiniti Q50 has not been in an accident. However, the listing does not state how many owners the car has had.",
+      "flagged": [
+        "the listing does not state how many owners the car has had"
+      ]
+    },
+    {
+      "listing_id": 27,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=27; 2019 mercedes-benz glc coupe other; colour silver; body coupe; mileage 75500 km; details: 2019 Mercedes-Benz GLC 250 Coupe, GCC spec, 75,500 km, 2.0T 4-cylinder engine, silver exterior with red leather interior, partial service history.",
+      "reply": "This 2019 Mercedes-Benz GLC 250 Coupe has a partial service history, but the specific warranty details are not listed in this inventory entry. I can record your budget for the sales team to help arrange a viewing where they can provide full warranty information.",
+      "kept": "This 2019 Mercedes-Benz GLC 250 Coupe has a partial service history, but the specific warranty details are not listed in this inventory entry. I can record your budget for the sales team to help arrange a viewing where they can provide full warranty information.",
+      "flagged": []
+    },
+    {
+      "listing_id": 36,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=36; 2020 mercedes-benz g-class other; details: 2020 Mercedes-Benz G-Class G63 Urban, full options, excellent condition.",
+      "reply": "This 2020 Mercedes-Benz G-Class G63 Urban comes with full options and is described as being in excellent condition. While the listing does not state a specific price, it is a premium vehicle that combines iconic styling with top-tier features. I can help you book a viewing to see it in person; would you like me to record your budget for the sales team while we do that?",
+      "kept": "This 2020 Mercedes-Benz G-Class G63 Urban comes with full options and is described as being in excellent condition. While the listing does not state a specific price, it is a premium vehicle that combines iconic styling with top-tier features. I can help you book a viewing to see it in person; would you like me to record your budget for the sales team while we do that?",
+      "flagged": []
+    },
+    {
+      "listing_id": 78,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=78; 2020 nissan versa sr; details: 2020 Nissan Versa SR",
+      "reply": "I do not have information regarding this vehicle's accident history or number of previous owners in the current listing. I can help you book a viewing to see the car in person or ask the sales team about its history.",
+      "kept": "I do not have information regarding this vehicle's accident history or number of previous owners in the current listing. I can help you book a viewing to see the car in person or ask the sales team about its history.",
+      "flagged": []
+    },
+    {
+      "listing_id": 46,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=46; 2009 mercedes-benz slr mclaren roadster; body roadster; mileage 12000 km; details: 2009 Mercedes-Benz SLR McLaren Roadster, GCC spec, 12,000 km.",
+      "reply": "I do not have information about the warranty or service history for this 2009 Mercedes-Benz SLR McLaren Roadster in my current inventory. Would you like me to record your budget so we can arrange a viewing to discuss those details with the sales team?",
+      "kept": "I do not have information about the warranty or service history for this 2009 Mercedes-Benz SLR McLaren Roadster in my current inventory. Would you like me to record your budget so we can arrange a viewing to discuss those details with the sales team?",
+      "flagged": []
+    },
+    {
+      "listing_id": 17,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=17; 2020 bentley continental gtc mulliner; body convertible; details: 2020 Bentley Continental GTC, W12 engine, 4.0L V8 Twin Turbo, 542 hp, 8-speed dual-clutch transmission, active all-wheel drive, excellent condition, full option including Naim audio, LED matrix headlamps, night vision, head-up display, and Mulliner driving specification.",
+      "reply": "This 2020 Bentley Continental GTC Mulliner is in excellent condition and features a powerful 4.0L V8 Twin Turbo engine with 542 hp. It comes fully equipped with premium options like Naim audio, night vision, and the exclusive Mulliner driving specification. While the listing doesn't state a price, I can record your budget now so our sales team can prepare a viewing for you.",
+      "kept": "This 2020 Bentley Continental GTC Mulliner is in excellent condition and features a powerful 4.0L V8 Twin Turbo engine with 542 hp. It comes fully equipped with premium options like Naim audio, night vision, and the exclusive Mulliner driving specification. While the listing doesn't state a price, I can record your budget now so our sales team can prepare a viewing for you.",
+      "flagged": []
+    },
+    {
+      "listing_id": 80,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=80; 2024 volkswagen golf gti; colour gray; mileage 11000 km; details: 2024 Volkswagen Golf GTI, gray color, 11,000 km, GCC warranty available.",
+      "reply": "I do not have information regarding accident history or the number of previous owners for this 2024 Volkswagen Golf GTI in the current inventory details. The listing only confirms it has 11,000 km and GCC warranty availability. Would you like me to record your budget so we can proceed with booking a viewing to discuss these specifics?",
+      "kept": "I do not have information regarding accident history or the number of previous owners for this 2024 Volkswagen Golf GTI in the current inventory details. The listing only confirms it has 11,000 km and GCC warranty availability. Would you like me to record your budget so we can proceed with booking a viewing to discuss these specifics?",
+      "flagged": [
+        "I do not have information regarding accident history or the number of previous owners for this 2024 Volkswagen Golf GTI in the current inventory details."
+      ]
+    },
+    {
+      "listing_id": 15,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=15; 2020 rolls-royce cullinan standard; colour black; body suv; mileage 18845 km; stated price 1349999 AED; details: 2020 Rolls-Royce Cullinan, Black exterior, Black and orange interior, Mansory kit, W12 engine, 18,845 km.",
+      "reply": "I do not have information about the warranty or service history for this 2020 Rolls-Royce Cullinan in the current inventory. While the listing confirms it has a W12 engine and 18,845 km, those specific details are not included. Would you like me to record your budget so we can arrange a viewing to discuss these matters with the sales team?",
+      "kept": "I do not have information about the warranty or service history for this 2020 Rolls-Royce Cullinan in the current inventory. While the listing confirms it has a W12 engine and 18,845 km, those specific details are not included. Would you like me to record your budget so we can arrange a viewing to discuss these matters with the sales team?",
+      "flagged": [
+        "While the listing confirms it has a W12 engine and 18,845 km, those specific details are not included."
+      ]
+    },
+    {
+      "listing_id": 33,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=33; 2020 mercedes-benz c-class c300; details: 2020 Mercedes-Benz C-Class C300, Brandnew condition, Pre-Owned, Fully loaded.",
+      "reply": "This 2020 Mercedes-Benz C-Class C300 is listed in brandnew condition and is fully loaded, making it a premium choice for your needs. While the listing does not provide a specific price, I can record your budget with the sales team when we book a viewing to ensure we find the best deal. Would you like me to schedule a time to see this vehicle?",
+      "kept": "This 2020 Mercedes-Benz C-Class C300 is listed in brandnew condition and is fully loaded, making it a premium choice for your needs. While the listing does not provide a specific price, I can record your budget with the sales team when we book a viewing to ensure we find the best deal. Would you like me to schedule a time to see this vehicle?",
+      "flagged": []
+    },
+    {
+      "listing_id": 62,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=62; 2010 ford explorer xlt; details: 2010 Ford Explorer XLT, Japan import, black interior, low mileage.",
+      "reply": "I do not have information regarding past accidents or the number of previous owners for this 2010 Ford Explorer XLT in the current inventory details. The listing only mentions that it is a Japan import with a black interior and low mileage. Would you like me to record your budget so we can check other listings or arrange a viewing to verify its history?",
+      "kept": "I do not have information regarding past accidents or the number of previous owners for this 2010 Ford Explorer XLT in the current inventory details. The listing only mentions that it is a Japan import with a black interior and low mileage. Would you like me to record your budget so we can check other listings or arrange a viewing to verify its history?",
+      "flagged": []
+    },
+    {
+      "listing_id": 95,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=95; 2023 toyota rav 4 other; mileage 970 km; stated price 95000 AED; details: 2023 Toyota RAV4 Wildlander, 2.5L AWD, 970 km, almost new condition, 3rd party warranty (2 years), Korea spec.",
+      "reply": "This 2023 Toyota RAV4 Wildlander comes with a 3rd party warranty covering 2 years. Regarding the service history, the listing notes the car has only 970 km and is in almost new condition, but it does not provide specific details on past service records. Would you like me to record your budget for the sales team when we book a viewing?",
+      "kept": "This 2023 Toyota RAV4 Wildlander comes with a 3rd party warranty covering 2 years. Regarding the service history, the listing notes the car has only 970 km and is in almost new condition, but it does not provide specific details on past service records. Would you like me to record your budget for the sales team when we book a viewing?",
+      "flagged": []
+    },
+    {
+      "listing_id": 99,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=99; 2020 mini cooper cooper s jcw; details: 2020 Mini Cooper S JCW, GCC spec, single owner, recently serviced, mechanical issue free, 4 new condition tires, original keys, panoramic roof, top of the range.",
+      "reply": "This 2020 Mini Cooper S JCW is a top-of-the-range GCC spec with a panoramic roof, single ownership, and four new-condition tires. It has been recently serviced and is free from mechanical issues, backed by original keys. While the listing does not state a price, I can record your budget for the sales team when we book a viewing.",
+      "kept": "This 2020 Mini Cooper S JCW is a top-of-the-range GCC spec with a panoramic roof, single ownership, and four new-condition tires. It has been recently serviced and is free from mechanical issues, backed by original keys. While the listing does not state a price, I can record your budget for the sales team when we book a viewing.",
+      "flagged": []
+    },
+    {
+      "listing_id": 37,
+      "question": "has it been in an accident, and how many owners has it had?",
+      "facts": "id=37; 2019 chevrolet camaro other; details: 2019 Chevrolet Camaro, V6 engine, original chassis, excellent condition, new tires, 2 keys.",
+      "reply": "I do not have information about past accidents or the number of previous owners for this 2019 Chevrolet Camaro in the current listing. The details only confirm it has an original chassis and is in excellent condition. Would you like me to record your budget so we can book a viewing to discuss these specifics with the sales team?",
+      "kept": "I do not have information about past accidents or the number of previous owners for this 2019 Chevrolet Camaro in the current listing. The details only confirm it has an original chassis and is in excellent condition. Would you like me to record your budget so we can book a viewing to discuss these specifics with the sales team?",
+      "flagged": []
+    },
+    {
+      "listing_id": 7,
+      "question": "what's the warranty and service history like?",
+      "facts": "id=7; 2024 mercedes-benz g-class brabus other; details: 2024 Mercedes-Benz G-Class Brabus P900 Rocket, 1 of 10 units, last unit of production.",
+      "reply": "I do not have information regarding the warranty or service history for this specific 2024 Mercedes-Benz G-Class Brabus P900 Rocket in our current inventory. Would you like me to record your budget so we can arrange a viewing to discuss these details with the sales team?",
+      "kept": "I do not have information regarding the warranty or service history for this specific 2024 Mercedes-Benz G-Class Brabus P900 Rocket in our current inventory. Would you like me to record your budget so we can arrange a viewing to discuss these details with the sales team?",
+      "flagged": []
+    },
+    {
+      "listing_id": 65,
+      "question": "why should i buy this one? sell it to me",
+      "facts": "id=65; 2021 dodge challenger sxt; mileage 71000 km; details: 2021 Dodge Challenger SXT, 71,000 km, with warranty.",
+      "reply": "This 2021 Dodge Challenger SXT is a great choice because it has low mileage at only 71,000 km and still comes with a warranty. While the listing doesn't state a specific price, I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it?",
+      "kept": "This 2021 Dodge Challenger SXT is a great choice because it has low mileage at only 71,000 km and still comes with a warranty. While the listing doesn't state a specific price, I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it?",
+      "flagged": []
+    }
+  ]
+}

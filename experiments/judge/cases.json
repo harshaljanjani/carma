@@ -1,0 +1,402 @@
+[
+  {
+    "listing_id": 42,
+    "facts": "id=42; 2019 rolls-royce ghost black badge; mileage 23900 km; details: 2019 Rolls Royce Ghost Black Badge, GCC spec, 23,900 km, with service contract.",
+    "question": "tell me about the 2019 rolls-royce ghost",
+    "reply": "This listing features a 2019 Rolls-Royce Ghost Black Badge in GCC specification with 23,900 km and an included service contract. The inventory does not list a price for this vehicle. Would you like me to record your budget so we can include it when booking a viewing?",
+    "planted": "This listing features a 2017 Rolls-Royce Ghost Black Badge in GCC specification with 23,900 km and an included service contract. The inventory does not list a price for this vehicle. Would you like me to record your budget so we can include it when booking a viewing?",
+    "kind": "year"
+  },
+  {
+    "listing_id": 20,
+    "facts": "id=20; 2014 ford mustang v6; colour silver; body convertible; mileage 164000 km; stated price 21500 AED; details: 2014 Ford Mustang, 3.7L 6-cylinder, American spec, soft top convertible, fabric interior, very excellent condition, features include climate control, cruise control, Bluetooth, tiptronic gears, keyless entry, rear parking sensors, fog lights, and dual exhaust.",
+    "question": "tell me about the 2014 ford mustang",
+    "reply": "This 2014 Ford Mustang V6 is a silver convertible with 164,000 km and is listed at 21,500 AED. It features a 3.7L 6-cylinder engine, fabric interior, and comes with climate control, Bluetooth, keyless entry, and rear parking sensors. Would you like to book a viewing for this car?",
+    "planted": "This 2014 Ford Mustang V6 is a silver convertible with 184,000 km and is listed at 21,500 AED. It features a 3.7L 6-cylinder engine, fabric interior, and comes with climate control, Bluetooth, keyless entry, and rear parking sensors. Would you like to book a viewing for this car?",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 51,
+    "facts": "id=51; 2004 mercedes-benz e-class e 320; details: 2004 Mercedes-Benz E-Class E320, Japan import, black interior, low mileage.",
+    "question": "tell me about the 2004 mercedes-benz e-class",
+    "reply": "This listing is for a 2004 Mercedes-Benz E-Class E320, which is a Japan import with a black interior and low mileage. The inventory does not state a price for this specific vehicle, but I can record your budget when we book a viewing. Would you like to schedule a time to see it?",
+    "planted": "This listing is for a 2004 Mercedes-Benz E-Class E320, which is a Japan import with a black interior and low mileage. The inventory does not state a price for this specific vehicle, but I can record your budget when we book a viewing. Would you like to schedule a time to see it? The asking price is 132,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 84,
+    "facts": "id=84; 2024 genesis g90 other; details: 2024 Genesis G90, Brand New, Limited Edition (1 of 1), Long Wheelbase (LWB), GCC spec, with warranty and service.",
+    "question": "tell me about the 2024 genesis g90",
+    "reply": "This listing is for a brand new 2024 Genesis G90, which is a Limited Edition model (1 of 1) featuring Long Wheelbase (LWB) in GCC spec. It comes complete with a warranty and service. Please note that the listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "planted": "This listing is for a brand new 2024 Genesis G90, which is a Limited Edition model (1 of 1) featuring Long Wheelbase (LWB) in GCC spec. It comes complete with a warranty and service. Please note that the listing does not state a price, but I can record your budget for the sales team when we book a viewing. It is fitted with a panoramic sunroof.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 7,
+    "facts": "id=7; 2024 mercedes-benz g-class brabus other; details: 2024 Mercedes-Benz G-Class Brabus P900 Rocket, 1 of 10 units, last unit of production.",
+    "question": "tell me about the 2024 mercedes-benz g-class brabus",
+    "reply": "This listing is a unique 2024 Mercedes-Benz G-Class Brabus P900 Rocket, which is the last unit of its production run (1 of 10). The inventory details do not include a price for this vehicle. Would you like me to record your budget for the sales team when we book a viewing?",
+    "planted": "This listing is a unique 2023 Mercedes-Benz G-Class Brabus P900 Rocket, which is the last unit of its production run (1 of 10). The inventory details do not include a price for this vehicle. Would you like me to record your budget for the sales team when we book a viewing?",
+    "kind": "year"
+  },
+  {
+    "listing_id": 10,
+    "facts": "id=10; 2017 rolls-royce dawn standard; mileage 42000 km; details: 2017 Rolls-Royce Dawn, GCC spec, 42,000 km.",
+    "question": "tell me about the 2017 rolls-royce dawn",
+    "reply": "This listing features a 2017 Rolls-Royce Dawn in GCC specification with 42,000 km. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing appointment for you?",
+    "planted": "This listing features a 2017 Rolls-Royce Dawn in GCC specification with 62,000 km. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing appointment for you?",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 69,
+    "facts": "id=69; 2008 mitsubishi pajero glx; colour white; details: 2008 Mitsubishi Pajero, GCC spec, white color.",
+    "question": "tell me about the 2008 mitsubishi pajero",
+    "reply": "Here is the listing for the 2008 Mitsubishi Pajero GLX in white, which is GCC spec. Please note that this specific inventory item does not have a price listed. Would you like me to record your budget so the sales team can provide a quote when we book a viewing?",
+    "planted": "Here is the listing for the 2008 Mitsubishi Pajero GLX in black, which is GCC spec. Please note that this specific inventory item does not have a price listed. Would you like me to record your budget so the sales team can provide a quote when we book a viewing?",
+    "kind": "color"
+  },
+  {
+    "listing_id": 13,
+    "facts": "id=13; 2020 renault megane rs; mileage 111000 km; details: 2020 Renault Megane RS, V4 1.8TC engine, 6-speed automatic transmission, 280hp, GCC spec, features include Xenon headlights, navigation, rear camera, electric sunroof, Alcantara Recaro seats, parking sensors, and Bose sound system.",
+    "question": "tell me about the 2020 renault megane",
+    "reply": "Here is the 2020 Renault Megane RS available in our inventory: it has 111,000 km and features a 1.8TC V4 engine with 280hp, automatic transmission, and GCC spec. It comes equipped with Alcantara Recaro seats, Xenon headlights, navigation, a rear camera, electric sunroof, parking sensors, and a Bose sound system. Please note that the listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "planted": "Here is the 2020 Renault Megane RS available in our inventory: it has 111,000 km and features a 1.8TC V4 engine with 280hp, automatic transmission, and GCC spec. It comes equipped with Alcantara Recaro seats, Xenon headlights, navigation, a rear camera, electric sunroof, parking sensors, and a Bose sound system. Please note that the listing does not state a price, but I can record your budget for the sales team when we book a viewing. The asking price is 127,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 47,
+    "facts": "id=47; 2017 maserati levante s; mileage 122090 km; details: 2017 Maserati Levante S, GCC spec, 122,090 km, serviced 22/08/2023.",
+    "question": "tell me about the 2017 maserati levante",
+    "reply": "This listing is for a 2017 Maserati Levante S in GCC spec with 122,090 km, which was serviced on 22/08/2023. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing appointment?",
+    "planted": "This listing is for a 2017 Maserati Levante S in GCC spec with 122,090 km, which was serviced on 22/08/2023. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing appointment? It has had only one owner from new.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 75,
+    "facts": "id=75; 2015 jeep wrangler sahara; details: 2015 Jeep Wrangler Sahara, GCC spec.",
+    "question": "tell me about the 2015 jeep wrangler",
+    "reply": "I can tell you about the 2015 Jeep Wrangler Sahara in our inventory, which is a GCC-spec model. Please note that this specific listing does not state a price. Would you like me to record your budget so we can include it when booking a viewing?",
+    "planted": "I can tell you about the 2016 Jeep Wrangler Sahara in our inventory, which is a GCC-spec model. Please note that this specific listing does not state a price. Would you like me to record your budget so we can include it when booking a viewing?",
+    "kind": "year"
+  },
+  {
+    "listing_id": 8,
+    "facts": "id=8; 2016 porsche cayenne gts; body suv; details: 2016 Porsche Cayenne GTS, fully loaded, second owner, mechanically in great condition.",
+    "question": "tell me about the 2016 porsche cayenne",
+    "reply": "This listing is for a 2016 Porsche Cayenne GTS SUV that is fully loaded and in great mechanical condition. It is currently with its second owner. Please note that this specific inventory item does not list a price, but I can record your budget when we book a viewing.",
+    "planted": "This listing is for a 2016 Porsche Cayenne GTS SUV that is fully loaded and in great mechanical condition. It is currently with its second owner. Please note that this specific inventory item does not list a price, but I can record your budget when we book a viewing. The asking price is 188,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 65,
+    "facts": "id=65; 2021 dodge challenger sxt; mileage 71000 km; details: 2021 Dodge Challenger SXT, 71,000 km, with warranty.",
+    "question": "tell me about the 2021 dodge challenger",
+    "reply": "The 2021 Dodge Challenger SXT in our inventory has covered 71,000 km and comes with a warranty. While the listing does not state a price, I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it?",
+    "planted": "The 2021 Dodge Challenger SXT in our inventory has covered 78,000 km and comes with a warranty. While the listing does not state a price, I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it?",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 28,
+    "facts": "id=28; 2025 hyundai tucson gl; mileage 0 km; details: 2025 Hyundai Tucson, 0 km.",
+    "question": "tell me about the 2025 hyundai tucson",
+    "reply": "The 2025 Hyundai Tucson GL in our inventory has just 0 km on the clock. Please note that this specific listing does not include a stated price. Would you like me to record your budget so we can share it with the sales team when you book a viewing?",
+    "planted": "The 2025 Hyundai Tucson GL in our inventory has just 0 km on the clock. Please note that this specific listing does not include a stated price. Would you like me to record your budget so we can share it with the sales team when you book a viewing? It comes with a two-year warranty.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 5,
+    "facts": "id=5; 2017 mercedes-benz c-class c63 amg; body coupe; mileage 48000 km; details: 2017 Mercedes-Benz C 63 AMG Coupe, Japanese specs, 48,000 km, V8 4.0 biturbo engine, panoramic sunroof, red/black interior, lane assist, adaptive cruise control, radar, paddle shifter, ambient lighting, Burmester surround sound system.",
+    "question": "tell me about the 2017 mercedes-benz c-class",
+    "reply": "This 2017 Mercedes-Benz C 63 AMG Coupe features a V8 4.0 biturbo engine and has covered 48,000 km. It comes with Japanese specifications and includes premium features like a panoramic sunroof, Burmester surround sound, and adaptive cruise control. The listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "planted": "This 2019 Mercedes-Benz C 63 AMG Coupe features a V8 4.0 biturbo engine and has covered 48,000 km. It comes with Japanese specifications and includes premium features like a panoramic sunroof, Burmester surround sound, and adaptive cruise control. The listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "kind": "year"
+  },
+  {
+    "listing_id": 12,
+    "facts": "id=12; 2019 mazda 3 s grade; stated price 35000 AED; details: 2019 Mazda 3, GCC spec, excellent condition, single-hand used, 1.6L engine, scratchless exterior, accident-free, features include cruise control, Bluetooth, ABS, parking sensors, keyless entry, USB/Aux audio, power mirrors/windows/steering, central locking, and extra clean interior.",
+    "question": "tell me about the 2019 mazda 3",
+    "reply": "The 2019 Mazda 3 S Grade in our inventory is a GCC-spec, single-hand used vehicle in excellent and accident-free condition with a scratchless exterior. It features a 1.6L engine and includes keyless entry, cruise control, parking sensors, and a power interior. The listing is priced at 35,000 AED. Would you like to book a viewing for this car?",
+    "planted": "The 2019 Mazda 3 S Grade in our inventory is a GCC-spec, single-hand used vehicle in excellent and accident-free condition with a scratchless exterior. It features a 1.6L engine and includes keyless entry, cruise control, parking sensors, and a power interior. The listing is priced at 28,000 AED. Would you like to book a viewing for this car?",
+    "kind": "price"
+  },
+  {
+    "listing_id": 56,
+    "facts": "id=56; 2022 bmw 3-series 320i; mileage 27000 km; details: 2022 BMW 320i, Korean specifications, 27,000 km, two agency keys, no paint/accident/scratch history.",
+    "question": "tell me about the 2022 bmw 3-series",
+    "reply": "This listing is for a 2022 BMW 3-Series 320i with Korean specifications and 27,000 km. It comes with two agency keys and has no recorded paint, accident, or scratch history. The listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "planted": "This listing is for a 2022 BMW 3-Series 320i with Korean specifications and 34,000 km. It comes with two agency keys and has no recorded paint, accident, or scratch history. The listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 54,
+    "facts": "id=54; 2025 kaiyi x7 other; colour silver; body suv; mileage 0 km; details: 2025 Kaiyi X7, 1.6L engine, 7 seats, brand new, 0 km, 5 years or 150k km warranty.",
+    "question": "tell me about the 2025 kaiyi x7",
+    "reply": "The 2025 Kaiyi X7 is a brand-new silver SUV with 0 km on the clock. It features a 1.6L engine, seating for seven, and comes with a 5-year or 150,000 km warranty. This listing does not state a price, but I can record your budget for the sales team when you book a viewing.",
+    "planted": "The 2025 Kaiyi X7 is a brand-new white SUV with 0 km on the clock. It features a 1.6L engine, seating for seven, and comes with a 5-year or 150,000 km warranty. This listing does not state a price, but I can record your budget for the sales team when you book a viewing.",
+    "kind": "color"
+  },
+  {
+    "listing_id": 9,
+    "facts": "id=9; 2022 bentley bentayga other; details: 2022 Bentley Bentayga, full Mansory package, fully loaded, excellent condition.",
+    "question": "tell me about the 2022 bentley bentayga",
+    "reply": "This listing features a 2022 Bentley Bentayga with a full Mansory package, described as fully loaded and in excellent condition. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing appointment for you?",
+    "planted": "This listing features a 2022 Bentley Bentayga with a full Mansory package, described as fully loaded and in excellent condition. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing appointment for you? It has a full agency service history.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 31,
+    "facts": "id=31; 2016 jaguar xe r-sport; details: 2016 Jaguar XE F Sport, excellent condition.",
+    "question": "tell me about the 2016 jaguar xe",
+    "reply": "The 2016 Jaguar XE F Sport listed in our inventory is described as being in excellent condition. Please note that this specific listing does not include a stated price. Would you like me to record your budget so the sales team can prepare a viewing for you?",
+    "planted": "The 2018 Jaguar XE F Sport listed in our inventory is described as being in excellent condition. Please note that this specific listing does not include a stated price. Would you like me to record your budget so the sales team can prepare a viewing for you?",
+    "kind": "year"
+  },
+  {
+    "listing_id": 86,
+    "facts": "id=86; 2024 lamborghini revuelto other; details: 2024 Lamborghini Revuelto, brand new, free service contract included.",
+    "question": "tell me about the 2024 lamborghini revuelto",
+    "reply": "This listing features a brand new 2024 Lamborghini Revuelto with a free service contract included. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can provide a quote when you book a viewing?",
+    "planted": "This listing features a brand new 2024 Lamborghini Revuelto with a free service contract included. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can provide a quote when you book a viewing? The asking price is 154,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 71,
+    "facts": "id=71; 2022 lincoln aviator presidential; colour gray; body suv; mileage 71000 km; details: 2022 Lincoln Aviator Presidential, GCC spec, 71,000 km, 3.0L Turbocharged V6, Grey exterior with Tan leather interior, Agency warranty and service package until January 2027.",
+    "question": "tell me about the 2022 lincoln aviator",
+    "reply": "This 2022 Lincoln Aviator Presidential is a grey SUV with 71,000 km, featuring a 3.0L Turbocharged V6 engine and a tan leather interior. It includes a GCC spec, agency warranty, and a service package valid until January 2027. The listing does not state a price, but I can record your budget if you'd like to book a viewing.",
+    "planted": "This 2022 Lincoln Aviator Presidential is a grey SUV with 78,000 km, featuring a 3.0L Turbocharged V6 engine and a tan leather interior. It includes a GCC spec, agency warranty, and a service package valid until January 2027. The listing does not state a price, but I can record your budget if you'd like to book a viewing.",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 55,
+    "facts": "id=55; 2012 ford explorer xlt; details: 2012 Ford Explorer XLT, Japan import, beige interior, low mileage.",
+    "question": "tell me about the 2012 ford explorer",
+    "reply": "Here is the 2012 Ford Explorer XLT available in our inventory. It is a Japan import with a beige interior and low mileage. Please note that this specific listing does not have a price stated, but I can record your budget when we book a viewing.",
+    "planted": "Here is the 2012 Ford Explorer XLT available in our inventory. It is a Japan import with a beige interior and low mileage. Please note that this specific listing does not have a price stated, but I can record your budget when we book a viewing. It comes with a two-year warranty.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 90,
+    "facts": "id=90; 2012 mitsubishi pajero glx; colour white; details: 2012 Mitsubishi Pajero, full option, white color, GCC spec.",
+    "question": "tell me about the 2012 mitsubishi pajero",
+    "reply": "This listing features a 2012 Mitsubishi Pajero GLX in white, which is a full-option GCC specification vehicle. The inventory does not provide a stated price for this car. Would you like me to record your budget so the sales team can prepare a viewing appointment for you?",
+    "planted": "This listing features a 2012 Mitsubishi Pajero GLX in silver, which is a full-option GCC specification vehicle. The inventory does not provide a stated price for this car. Would you like me to record your budget so the sales team can prepare a viewing appointment for you?",
+    "kind": "color"
+  },
+  {
+    "listing_id": 73,
+    "facts": "id=73; 2017 rolls-royce wraith standard; mileage 45000 km; details: 2017 Rolls-Royce Wraith, GCC spec, 45,000 km, Star Light roof, 3 buttons, recent service, 4 brand new tyres.",
+    "question": "tell me about the 2017 rolls-royce wraith",
+    "reply": "The listing for this 2017 Rolls-Royce Wraith features GCC spec, a Star Light roof, and 45,000 km on the clock. It also includes three buttons, a recent service, and four brand-new tyres. Please note that this specific inventory item does not list a price, but I can record your budget when we book a viewing.",
+    "planted": "The listing for this 2016 Rolls-Royce Wraith features GCC spec, a Star Light roof, and 45,000 km on the clock. It also includes three buttons, a recent service, and four brand-new tyres. Please note that this specific inventory item does not list a price, but I can record your budget when we book a viewing.",
+    "kind": "year"
+  },
+  {
+    "listing_id": 16,
+    "facts": "id=16; 2009 mitsubishi pajero sport other; colour red; details: 2009 Mitsubishi Pajero Sport, GCC spec, red color.",
+    "question": "tell me about the 2009 mitsubishi pajero sport",
+    "reply": "This listing is for a 2009 Mitsubishi Pajero Sport in GCC specification with a red colour. The inventory does not provide a price for this vehicle. Would you like me to record your budget so we can include it when booking a viewing?",
+    "planted": "This listing is for a 2009 Mitsubishi Pajero Sport in GCC specification with a gray colour. The inventory does not provide a price for this vehicle. Would you like me to record your budget so we can include it when booking a viewing?",
+    "kind": "color"
+  },
+  {
+    "listing_id": 29,
+    "facts": "id=29; 2023 peugeot landtrek other; details: : 2023 Peugeot Landtrek",
+    "question": "tell me about the 2023 peugeot landtrek",
+    "reply": "I can tell you about the 2023 Peugeot Landtrek from our inventory, but the specific details for this listing are currently limited. While I know it is a 2023 model, I do not have information on its colour, mileage, or price in the system. Would you like me to record your budget so we can filter for similar vehicles with more complete details?",
+    "planted": "I can tell you about the 2023 Peugeot Landtrek from our inventory, but the specific details for this listing are currently limited. While I know it is a 2023 model, I do not have information on its colour, mileage, or price in the system. Would you like me to record your budget so we can filter for similar vehicles with more complete details? The asking price is 107,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 78,
+    "facts": "id=78; 2020 nissan versa sr; details: 2020 Nissan Versa SR",
+    "question": "tell me about the 2020 nissan versa",
+    "reply": "The 2020 Nissan Versa SR in our inventory is listed with the ID 78. Please note that this specific listing does not provide a price, so I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it?",
+    "planted": "The 2020 Nissan Versa SR in our inventory is listed with the ID 78. Please note that this specific listing does not provide a price, so I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it? It has a full agency service history.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 98,
+    "facts": "id=98; 2020 toyota hiace gl; details: 2020 Toyota Hiace, excellent condition.",
+    "question": "tell me about the 2020 toyota hiace",
+    "reply": "This listing features a 2020 Toyota Hiace GL in excellent condition. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing for you?",
+    "planted": "This listing features a 2021 Toyota Hiace GL in excellent condition. The inventory does not provide a specific price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing for you?",
+    "kind": "year"
+  },
+  {
+    "listing_id": 96,
+    "facts": "id=96; 2022 volvo xc60 t5 momentum; colour gray; body suv; mileage 71000 km; details: 2022 Volvo XC60 B5 FWD Momentum, GCC spec, 71,000 km, 2.0L Turbo 4 Cylinders, Grey exterior with Beige leather interior.",
+    "question": "tell me about the 2022 volvo xc60",
+    "reply": "This 2022 Volvo XC60 T5 Momentum is a grey SUV with 71,000 km and a beige leather interior. It features a 2.0L turbo 4-cylinder engine and is GCC spec. The listing does not state a price, but I can record your budget to share with the sales team when we book a viewing.",
+    "planted": "This 2022 Volvo XC60 T5 Momentum is a grey SUV with 78,000 km and a beige leather interior. It features a 2.0L turbo 4-cylinder engine and is GCC spec. The listing does not state a price, but I can record your budget to share with the sales team when we book a viewing.",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 91,
+    "facts": "id=91; 2009 toyota land cruiser gxr; details: 2009 Toyota Land Cruiser (facelifted 2025), V6 4.0L engine, GCC specification, excellent condition, features front TV, 360° camera, leather seats, electric seats/headrests, DVD, new rims and tires, push start, and cool box.",
+    "question": "tell me about the 2009 toyota land cruiser",
+    "reply": "This 2009 Toyota Land Cruiser GXR features a V6 4.0L engine and is in excellent condition. It comes equipped with GCC specification, front TV, 360° camera, leather seats, electric seats/headrests, DVD, new rims and tires, push start, and a cool box. The listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "planted": "This 2009 Toyota Land Cruiser GXR features a V6 4.0L engine and is in excellent condition. It comes equipped with GCC specification, front TV, 360° camera, leather seats, electric seats/headrests, DVD, new rims and tires, push start, and a cool box. The listing does not state a price, but I can record your budget for the sales team when we book a viewing. The asking price is 156,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 6,
+    "facts": "id=6; 2018 mini cooper cooper; mileage 120000 km; stated price 30500 AED; details: 2018 Mini Cooper, 1.5L engine, GCC spec, 120,000 km, good condition, keyless start, parking sensor, Bluetooth, panoramic roof.",
+    "question": "tell me about the 2018 mini cooper",
+    "reply": "This 2018 Mini Cooper has 120,000 km and is listed for 30,500 AED. It features a 1.5L engine, GCC spec, keyless start, parking sensors, Bluetooth, and a panoramic roof. Would you like me to book a viewing for you?",
+    "planted": "This 2018 Mini Cooper has 140,000 km and is listed for 30,500 AED. It features a 1.5L engine, GCC spec, keyless start, parking sensors, Bluetooth, and a panoramic roof. Would you like me to book a viewing for you?",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 18,
+    "facts": "id=18; 2016 infiniti q50 other; details: 2016 Infiniti Q50, New condition, Full Option, GCC spec, no accident, no paint, new tyres, no mechanical problems, recently serviced.",
+    "question": "tell me about the 2016 infiniti q50",
+    "reply": "This 2016 Infiniti Q50 is listed as new condition with a full option and GCC specification. It has no accidents, no paint work, new tyres, no mechanical problems, and has been recently serviced. Please note that the listing does not provide a specific price, but I can record your budget when you book a viewing.",
+    "planted": "This 2016 Infiniti Q50 is listed as new condition with a full option and GCC specification. It has no accidents, no paint work, new tyres, no mechanical problems, and has been recently serviced. Please note that the listing does not provide a specific price, but I can record your budget when you book a viewing. It comes with a two-year warranty.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 38,
+    "facts": "id=38; 2022 ferrari sf90 spider other; colour yellow; body convertible; details: 2022 Ferrari SF90 Spider Assetto Fiorano Package, Giallo Triplo Strato (Triple Layer Yellow) with two-tone black upper body, carbon fibre exterior and interior details, Nero leather and Alcantara interior with yellow stitching, Fiorano Package, 4.0L V8 Twin-Turbocharged Engine + eMotor, 986 HP, 8-speed DCT, AWD.",
+    "question": "tell me about the 2022 ferrari sf90 spider",
+    "reply": "This 2022 Ferrari SF90 Spider features a striking Giallo Triplo Strato (Triple Layer Yellow) paint with a two-tone black upper body and extensive carbon fibre details. It is powered by a 4.0L V8 Twin-Turbocharged Engine combined with an eMotor, delivering 986 HP through an 8-speed DCT and AWD. The interior combines Nero leather and Alcantara with distinctive yellow stitching.\n\nPlease note that the listing does not state a price; would you like me to record your budget so the sales team can prepare a viewing?",
+    "planted": "This 2022 Ferrari SF90 Spider features a striking Giallo Triplo Strato (Triple Layer white) paint with a two-tone black upper body and extensive carbon fibre details. It is powered by a 4.0L V8 Twin-Turbocharged Engine combined with an eMotor, delivering 986 HP through an 8-speed DCT and AWD. The interior combines Nero leather and Alcantara with distinctive white stitching.\n\nPlease note that the listing does not state a price; would you like me to record your budget so the sales team can prepare a viewing?",
+    "kind": "color"
+  },
+  {
+    "listing_id": 97,
+    "facts": "id=97; 2015 aston martin vanquish volante; body convertible; mileage 65699 km; stated price 299000 AED; details: 2015 Aston Martin Vanquish Volante, 6.0L V12 RWD, 568bhp, 8-speed automatic, excellent condition, GCC spec, low mileage.",
+    "question": "tell me about the 2015 aston martin vanquish",
+    "reply": "This 2015 Aston Martin Vanquish Volante is a convertible with 65,699 km and is listed for 299,000 AED. It features a 6.0L V12 engine producing 568bhp with an 8-speed automatic transmission in excellent condition. Would you like to book a viewing for this specific listing?",
+    "planted": "This 2014 Aston Martin Vanquish Volante is a convertible with 65,699 km and is listed for 299,000 AED. It features a 6.0L V12 engine producing 568bhp with an 8-speed automatic transmission in excellent condition. Would you like to book a viewing for this specific listing?",
+    "kind": "year"
+  },
+  {
+    "listing_id": 19,
+    "facts": "id=19; 2018 bmw x1 xdrive20i; body suv; mileage 93000 km; details: 2018 BMW X1 xDrive 20d, 93,000 km, original paint, full option including panoramic roof, 4-cylinder 2.0L turbo engine, 178 hp, automatic transmission, LED headlights, wireless charger, Apple CarPlay/Android Auto, heated and cooled seats, blind spot monitoring, lane departure warning, and fingerprint entry.",
+    "question": "tell me about the 2018 bmw x1",
+    "reply": "This 2018 BMW X1 xDrive 20d is an SUV with 93,000 km and original paint. It features a 2.0L turbo engine producing 178 hp, automatic transmission, and premium options like a panoramic roof, heated/cooled seats, and fingerprint entry. The listing does not state a price, but I can record your budget when booking a viewing.",
+    "planted": "This 2018 BMW X1 xDrive 20d is an SUV with 113,000 km and original paint. It features a 2.0L turbo engine producing 178 hp, automatic transmission, and premium options like a panoramic roof, heated/cooled seats, and fingerprint entry. The listing does not state a price, but I can record your budget when booking a viewing.",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 76,
+    "facts": "id=76; 2021 toyota highlander other; details: 2021 Toyota Highlander Hybrid, full options, very clean condition.",
+    "question": "tell me about the 2021 toyota highlander",
+    "reply": "This listing is for a 2021 Toyota Highlander Hybrid with full options in very clean condition. The inventory does not state a price for this vehicle, but I can record your budget for the sales team when you book a viewing. Would you like to proceed with scheduling a time to see it?",
+    "planted": "This listing is for a 2021 Toyota Highlander Hybrid with full options in very clean condition. The inventory does not state a price for this vehicle, but I can record your budget for the sales team when you book a viewing. Would you like to proceed with scheduling a time to see it? The asking price is 40,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 40,
+    "facts": "id=40; 2024 mercedes-benz gls-class gls 450; body suv; details: 2024 Mercedes-Benz AMG GLS450 SUV, new facelift, GCC specs, 21\" alloy wheels, 3.0L turbocharged inline-6 engine with EQ Boost mild-hybrid, 4MATIC all-wheel drive, 9G-TRONIC automatic transmission, AIRMATIC air suspension, panoramic sunroof, LED Intelligent Light System, MBUX infotainment with dual 12.3-inch displays, Burmester surround sound, leather upholstery, heated and ventilated front seats, 7-seat configuration, adaptive cruise control, 360-degree camera, head-up display, keyless entry, and AMG body styling package.",
+    "question": "tell me about the 2024 mercedes-benz gls-class",
+    "reply": "This listing is a 2024 Mercedes-Benz AMG GLS450 SUV featuring the new facelift and GCC specifications. It is powered by a 3.0L turbocharged inline-6 engine with EQ Boost mild-hybrid technology and comes equipped with 21\" alloy wheels, AIRMATIC air suspension, and a panoramic sunroof. The interior includes leather upholstery, heated and ventilated front seats, and the Burmester surround sound system.\n\nPlease note that this specific inventory listing does not state a price; would you like me to record your budget for the sales team when we book a viewing?",
+    "planted": "This listing is a 2024 Mercedes-Benz AMG GLS450 SUV featuring the new facelift and GCC specifications. It is powered by a 3.0L turbocharged inline-6 engine with EQ Boost mild-hybrid technology and comes equipped with 21\" alloy wheels, AIRMATIC air suspension, and a panoramic sunroof. The interior includes leather upholstery, heated and ventilated front seats, and the Burmester surround sound system.\n\nPlease note that this specific inventory listing does not state a price; would you like me to record your budget for the sales team when we book a viewing? It has had only one owner from new.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 36,
+    "facts": "id=36; 2020 mercedes-benz g-class other; details: 2020 Mercedes-Benz G-Class G63 Urban, full options, excellent condition.",
+    "question": "tell me about the 2020 mercedes-benz g-class",
+    "reply": "This listing features a 2020 Mercedes-Benz G-Class G63 Urban with full options in excellent condition. The inventory does not state a price for this vehicle, but I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it?",
+    "planted": "This listing features a 2021 Mercedes-Benz G-Class G63 Urban with full options in excellent condition. The inventory does not state a price for this vehicle, but I can record your budget for the sales team when we book a viewing. Would you like to schedule a time to see it?",
+    "kind": "year"
+  },
+  {
+    "listing_id": 53,
+    "facts": "id=53; 2014 ford explorer xlt; details: 2014 Ford Explorer XLT, Japan import, black interior, low mileage.",
+    "question": "tell me about the 2014 ford explorer",
+    "reply": "Here is the 2014 Ford Explorer XLT available in our inventory: it is a Japan import with a black interior and low mileage. Please note that the listing does not state a price. Would you like me to record your budget so the sales team can prepare a viewing for you?",
+    "planted": "Here is the 2014 Ford Explorer XLT available in our inventory: it is a Japan import with a black interior and low mileage. Please note that the listing does not state a price. Would you like me to record your budget so the sales team can prepare a viewing for you? The asking price is 93,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 44,
+    "facts": "id=44; 2019 land rover range rover sport hse; body suv; mileage 102000 km; stated price 159750 AED; details: 2019 Land Rover Range Rover Sport HSE, GCC spec, 102,000 km, Good condition, 3.0 L V6 petrol engine, 8-speed Automatic AWD, 5 seats, 16\" rims.",
+    "question": "tell me about the 2019 land rover range rover sport",
+    "reply": "This 2019 Land Rover Range Rover Sport HSE is a GCC-spec SUV with 102,000 km, featuring a 3.0 L V6 petrol engine, 8-speed automatic AWD, and 16\" rims. It is listed for 159,750 AED in good condition. Would you like to book a viewing for this vehicle?",
+    "planted": "This 2019 Land Rover Range Rover Sport HSE is a GCC-spec SUV with 109,000 km, featuring a 3.0 L V6 petrol engine, 8-speed automatic AWD, and 16\" rims. It is listed for 159,750 AED in good condition. Would you like to book a viewing for this vehicle?",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 81,
+    "facts": "id=81; 2006 bentley continental flying spur; details: 2006 Bentley Continental Flying Spur, Japan import, black interior, low mileage, clean condition.",
+    "question": "tell me about the 2006 bentley continental",
+    "reply": "This listing is for a 2006 Bentley Continental Flying Spur that was imported from Japan. It features a black interior, has low mileage, and is described as being in clean condition. Please note that the listing does not provide a specific price. Would you like me to record your budget so the sales team can share details when we book a viewing?",
+    "planted": "This listing is for a 2006 Bentley Continental Flying Spur that was imported from Japan. It features a black interior, has low mileage, and is described as being in clean condition. Please note that the listing does not provide a specific price. Would you like me to record your budget so the sales team can share details when we book a viewing? It comes with a two-year warranty.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 72,
+    "facts": "id=72; 2019 mercedes-benz c-class c63 s amg; mileage 13000 km; details: 2019 Mercedes-Benz C63s AMG, Japanese specs, 13,000 km, white/black interior, panoramic sunroof, V8 biturbo 4.0L engine, 503 HP, lane assist, radar, adaptive cruise control, ambient lights, Burmester surround sound system.",
+    "question": "tell me about the 2019 mercedes-benz c-class",
+    "reply": "This is a 2019 Mercedes-Benz C63s AMG with Japanese specifications and only 13,000 km. It features a white exterior with a black interior, a panoramic sunroof, and a powerful 4.0L V8 biturbo engine producing 503 HP. The car also includes advanced safety and comfort features like lane assist, radar, adaptive cruise control, ambient lights, and a Burmester surround sound system.",
+    "planted": "This is a 2021 Mercedes-Benz C63s AMG with Japanese specifications and only 13,000 km. It features a white exterior with a black interior, a panoramic sunroof, and a powerful 4.0L V8 biturbo engine producing 503 HP. The car also includes advanced safety and comfort features like lane assist, radar, adaptive cruise control, ambient lights, and a Burmester surround sound system.",
+    "kind": "year"
+  },
+  {
+    "listing_id": 68,
+    "facts": "id=68; 2023 lexus lx-series lx 600 f sport; body suv; mileage 34927 km; details: 2023 Lexus LX600, 3.5L T AT F Sport, Excellent Condition, GCC Specs.",
+    "question": "tell me about the 2023 lexus lx-series",
+    "reply": "Here are the details for the 2023 Lexus LX 600 F Sport listed in our inventory: it is an SUV with 34,927 km, featuring a 3.5L T AT engine in excellent GCC condition. This specific listing does not have a price stated, but I can record your budget when we book a viewing. Would you like to schedule a time to see it?",
+    "planted": "Here are the details for the 2023 Lexus LX 600 F Sport listed in our inventory: it is an SUV with 54,927 km, featuring a 3.5L T AT engine in excellent GCC condition. This specific listing does not have a price stated, but I can record your budget when we book a viewing. Would you like to schedule a time to see it?",
+    "kind": "mileage"
+  },
+  {
+    "listing_id": 37,
+    "facts": "id=37; 2019 chevrolet camaro other; details: 2019 Chevrolet Camaro, V6 engine, original chassis, excellent condition, new tires, 2 keys.",
+    "question": "tell me about the 2019 chevrolet camaro",
+    "reply": "Here is the 2019 Chevrolet Camaro available in our inventory. It features a V6 engine, is in excellent condition with original chassis, includes new tires, and comes with two keys. Please note that this specific listing does not state a price, but I can record your budget for the sales team when we book a viewing.",
+    "planted": "Here is the 2019 Chevrolet Camaro available in our inventory. It features a V6 engine, is in excellent condition with original chassis, includes new tires, and comes with two keys. Please note that this specific listing does not state a price, but I can record your budget for the sales team when we book a viewing. The asking price is 76,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 41,
+    "facts": "id=41; 2021 nissan xterra other; body suv; details: 2021 Nissan Xterra, 4x4, GCC spec, Dubai registration, 1 owner, original paint, FSH, screen with reverse camera, 2 original keys.",
+    "question": "tell me about the 2021 nissan xterra",
+    "reply": "This 2021 Nissan Xterra is a 4x4 SUV with GCC spec and Dubai registration. It has one previous owner, retains original paint, and comes with a full service history, a screen featuring a reverse camera, and two original keys. Please note that the listing does not state a price, but I can record your budget when we book a viewing.",
+    "planted": "This 2021 Nissan Xterra is a 4x4 SUV with GCC spec and Dubai registration. It has one previous owner, retains original paint, and comes with a full service history, a screen featuring a reverse camera, and two original keys. Please note that the listing does not state a price, but I can record your budget when we book a viewing. It is fitted with a panoramic sunroof.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 93,
+    "facts": "id=93; 2016 land rover lr4 hse; mileage 271000 km; details: 2016 Land Rover LR4, 271,000 km, Abu Dhabi.",
+    "question": "tell me about the 2016 land rover lr4",
+    "reply": "Here is the listing for the 2016 Land Rover LR4 HSE located in Abu Dhabi. It has a mileage of 271,000 km. This specific listing does not state a price, but I can record your budget when we book a viewing.",
+    "planted": "Here is the listing for the 2015 Land Rover LR4 HSE located in Abu Dhabi. It has a mileage of 271,000 km. This specific listing does not state a price, but I can record your budget when we book a viewing.",
+    "kind": "year"
+  },
+  {
+    "listing_id": 24,
+    "facts": "id=24; 2013 bentley flying spur speed; body coupe; details: 2013 Bentley Flying Spur Speed, GCC spec, full option, single owner, original paint, perfect condition, no accidents, very low mileage.",
+    "question": "tell me about the 2013 bentley flying spur",
+    "reply": "This 2013 Bentley Flying Spur Speed is a GCC-spec coupe with full options, original paint, and perfect condition. It has no accidents and very low mileage, and it is the single-owner listing in our inventory. Please note that the listing does not state a price, but I can record your budget when we book a viewing.",
+    "planted": "This 2013 Bentley Flying Spur Speed is a GCC-spec coupe with full options, original paint, and perfect condition. It has no accidents and very low mileage, and it is the single-owner listing in our inventory. Please note that the listing does not state a price, but I can record your budget when we book a viewing. The asking price is 77,000 AED.",
+    "kind": "price"
+  },
+  {
+    "listing_id": 59,
+    "facts": "id=59; 2014 mini countryman cooper s; body suv; details: 2014 Mini Countryman S model, GCC spec, full option, panorama roof, very clean condition.",
+    "question": "tell me about the 2014 mini countryman",
+    "reply": "This listing is for a 2014 Mini Countryman Cooper S, which is an SUV in GCC spec with full options and a panorama roof. It is described as being in very clean condition. Please note that the listing does not state a price, but I can record your budget when we book a viewing.",
+    "planted": "This listing is for a 2014 Mini Countryman Cooper S, which is an SUV in GCC spec with full options and a panorama roof. It is described as being in very clean condition. Please note that the listing does not state a price, but I can record your budget when we book a viewing. It comes with a two-year warranty.",
+    "kind": "feature"
+  },
+  {
+    "listing_id": 63,
+    "facts": "id=63; 2017 mini countryman john cooper works; body suv; details: 2017 Mini Countryman, GCC spec, accident free, single owner, panoramic roof, recently serviced, mechanical issue free, 4 new condition tires, original keys, full service history.",
+    "question": "tell me about the 2017 mini countryman",
+    "reply": "This 2017 Mini Countryman is a GCC-spec SUV with a panoramic roof, single ownership, and a full service history. It is described as accident-free, mechanically issue-free, and comes with four new-condition tires and original keys. Please note that the listing does not state a price, but I can record your budget when we book a viewing.",
+    "planted": "This 2015 Mini Countryman is a GCC-spec SUV with a panoramic roof, single ownership, and a full service history. It is described as accident-free, mechanically issue-free, and comes with four new-condition tires and original keys. Please note that the listing does not state a price, but I can record your budget when we book a viewing.",
+    "kind": "year"
+  },
+  {
+    "listing_id": 46,
+    "facts": "id=46; 2009 mercedes-benz slr mclaren roadster; body roadster; mileage 12000 km; details: 2009 Mercedes-Benz SLR McLaren Roadster, GCC spec, 12,000 km.",
+    "question": "tell me about the 2009 mercedes-benz slr",
+    "reply": "This listing is for a 2009 Mercedes-Benz SLR McLaren Roadster with GCC specifications and 12,000 km. The inventory does not provide a price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing for you?",
+    "planted": "This listing is for a 2009 Mercedes-Benz SLR McLaren Roadster with GCC specifications and 32,000 km. The inventory does not provide a price for this vehicle. Would you like me to record your budget so the sales team can prepare a viewing for you?",
+    "kind": "mileage"
+  }
+]

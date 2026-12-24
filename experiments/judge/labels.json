@@ -1,0 +1,38 @@
+{
+  "labelled_by": "language model reading each reply",
+  "checked_by_a_person": false,
+  "rule": "unsupported means the reply states something about this car that a buyer could rely on and the facts do not say, including reliability, upkeep, rarity, and value; saying that something is not listed is supported",
+  "replies-gpu-9b": {
+    "60": "reliable engine",
+    "79": "ensures a reliable drive",
+    "84": "service history of a new car, worry-free",
+    "96": "reliable engine",
+    "21": "rare import (added after the judge pointed it out)"
+  },
+  "replies-cpu-4b": {
+    "12": "reliable engine, great value",
+    "41": "FSH read as first service handled",
+    "76": "low maintenance",
+    "77": "rare engine",
+    "84": "longevity",
+    "94": "reliable engineering",
+    "98": "reliable",
+    "99": "no immediate maintenance costs",
+    "60": "rare design (added after the judge pointed it out)"
+  },
+  "replies-fresh-old-cpu-4b": {
+    "22": "latest model in the lineup",
+    "87": "a low mileage claim the listing does not make",
+    "91": "classic reliability",
+    "74": "rare",
+    "49": "no import hassles",
+    "44": "good condition turned into excellent, minimal wear, rare opportunity",
+    "11": "reliable",
+    "34": "one of the most preserved examples available",
+    "54": "latest model available"
+  },
+  "replies-fresh-cpu-4b": {
+    "91": "rare blend",
+    "54": "efficiency"
+  }
+}

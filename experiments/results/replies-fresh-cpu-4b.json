@@ -1,0 +1,301 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T19:13:59+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {},
+    "config": {
+      "model": "unsloth/Qwen3.5-4B-GGUF Q4_K_M",
+      "checked_by_a_person": false,
+      "reply_rules": "new"
+    }
+  },
+  "results": [
+    {
+      "listing_id": 3,
+      "question": "is this a reliable car?",
+      "facts": "id=3; 2018 land rover range rover velar other; body suv; mileage 68000 km; stated price 119750 AED; details: 2018 Land Rover Range Rover Velar R-Dynamic SE, GCC spec, 68,000 km, 2.0L I4 engine, 250 hp, automatic AWD, 5 seats, beige interior, 16-inch rims, with GCC warranty.",
+      "reply": "The listing does not state whether this car is reliable. Since the details only confirm the 2018 Land Rover Range Rover Velar's specifications, mileage, and price, I cannot confirm its condition or reliability. A viewing would be the best way to check if it meets your needs.",
+      "kept": "The listing does not state whether this car is reliable. Since the details only confirm the 2018 Land Rover Range Rover Velar's specifications, mileage, and price, I cannot confirm its condition or reliability. A viewing would be the best way to check if it meets your needs."
+    },
+    {
+      "listing_id": 10,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=10; 2017 rolls-royce dawn standard; mileage 42000 km; details: 2017 Rolls-Royce Dawn, GCC spec, 42,000 km.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance requirements. A viewing is the best way to check these details before booking.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance requirements. A viewing is the best way to check these details before booking."
+    },
+    {
+      "listing_id": 11,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=11; 2016 nissan altima sv; details: 2016 Nissan Altima SV mid option, excellent condition, accident free, GCC spec, located in RAK.",
+      "reply": "This 2016 Nissan Altima SV stands out because it is described as being in excellent condition and completely accident-free. Being a GCC-spec model means it is tailored for the local climate, which is a key advantage for a vehicle in RAK.\n\nHowever, the listing does not provide details on mileage, fuel consumption, or specific interior features, so I cannot confirm if it is particularly efficient or rare. To truly understand what makes this specific car special for your needs, booking a viewing would be the best way to check these details in person.",
+      "kept": "This 2016 Nissan Altima SV stands out because it is described as being in excellent condition and completely accident-free. Being a GCC-spec model means it is tailored for the local climate, which is a key advantage for a vehicle in RAK.\n\nHowever, the listing does not provide details on mileage, fuel consumption, or specific interior features, so I cannot confirm if it is particularly efficient or rare. To truly understand what makes this specific car special for your needs, booking a viewing would be the best way to check these details in person."
+    },
+    {
+      "listing_id": 14,
+      "question": "any reason not to buy it?",
+      "facts": "id=14; 2020 mercedes-benz c-class c200; details: 2020 Mercedes-Benz C 200, GCC spec, excellent condition, 19-inch black wheels, blind-spot monitoring, five surround cameras, self-parking system, panoramic roof, power-operated rear trunk, digital light projector, 64-color interactive lighting, electrically-controlled seats with memory, digital gauge with customizable display, various driving modes, heated front seats, navigation system, Apple CarPlay, Android Auto, wireless phone charger, steering wheel control, dedicated areas for child seat installation, smart entry.",
+      "reply": "The listing does not mention any drawbacks or reasons to avoid this car. It highlights excellent condition and many premium features like self-parking and a panoramic roof. Since the listing doesn't specify maintenance history or potential issues, a viewing would be the best way to check the car's condition before deciding.",
+      "kept": "The listing does not mention any drawbacks or reasons to avoid this car. It highlights excellent condition and many premium features like self-parking and a panoramic roof. Since the listing doesn't specify maintenance history or potential issues, a viewing would be the best way to check the car's condition before deciding."
+    },
+    {
+      "listing_id": 16,
+      "question": "is this a reliable car?",
+      "facts": "id=16; 2009 mitsubishi pajero sport other; colour red; details: 2009 Mitsubishi Pajero Sport, GCC spec, red color.",
+      "reply": "The listing does not state whether this 2009 Mitsubishi Pajero Sport is reliable or how it runs. A viewing is the best way to check its condition. Would you like to book a time to see it?",
+      "kept": "The listing does not state whether this 2009 Mitsubishi Pajero Sport is reliable or how it runs. A viewing is the best way to check its condition. Would you like to book a time to see it?"
+    },
+    {
+      "listing_id": 20,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=20; 2014 ford mustang v6; colour silver; body convertible; mileage 164000 km; stated price 21500 AED; details: 2014 Ford Mustang, 3.7L 6-cylinder, American spec, soft top convertible, fabric interior, very excellent condition, features include climate control, cruise control, Bluetooth, tiptronic gears, keyless entry, rear parking sensors, fog lights, and dual exhaust.",
+      "reply": "The listing does not state whether this car is a good value, so I cannot confirm if it is worth the 21,500 AED. It also does not provide details on running costs or maintenance expenses. To find out if it's a good purchase and how much it costs to keep, you should book a viewing to check the car yourself.",
+      "kept": "The listing does not state whether this car is a good value, so I cannot confirm if it is worth the 21,500 AED. It also does not provide details on running costs or maintenance expenses. To find out if it's a good purchase and how much it costs to keep, you should book a viewing to check the car yourself."
+    },
+    {
+      "listing_id": 22,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=22; 2024 aston martin dbx 707; details: 2024 Aston Martin DBX, Timeless Certified pre-owned with 2-year warranty and service contract.",
+      "reply": "This 2024 Aston Martin DBX 707 stands out as a Timeless Certified pre-owned model with a 2-year warranty and service contract included. While the listing doesn't detail specific performance metrics or interior features, these official certifications and the warranty provide significant peace of mind for a new owner. Would you like to book a viewing to see the car in person and discuss your budget?",
+      "kept": "This 2024 Aston Martin DBX 707 stands out as a Timeless Certified pre-owned model with a 2-year warranty and service contract included. While the listing doesn't detail specific performance metrics or interior features, these official certifications and the warranty provide significant peace of mind for a new owner. Would you like to book a viewing to see the car in person and discuss your budget?"
+    },
+    {
+      "listing_id": 23,
+      "question": "any reason not to buy it?",
+      "facts": "id=23; 2017 nissan x-trail sl; colour white; details: 2017 Nissan X-Trail, AWD, 2.5 L, white, used.",
+      "reply": "The listing does not mention any specific reasons to avoid this car. To know if there are issues like high mileage, wear and tear, or service history, a viewing is the best way to check. Would you like me to book a viewing for you?",
+      "kept": "The listing does not mention any specific reasons to avoid this car. To know if there are issues like high mileage, wear and tear, or service history, a viewing is the best way to check. Would you like me to book a viewing for you?"
+    },
+    {
+      "listing_id": 28,
+      "question": "is this a reliable car?",
+      "facts": "id=28; 2025 hyundai tucson gl; mileage 0 km; details: 2025 Hyundai Tucson, 0 km.",
+      "reply": "The listing does not state whether this 2025 Hyundai Tucson is reliable, so I cannot confirm that for you. The best way to check its condition and reliability is to book a viewing. Would you like me to help you arrange a time to see it?",
+      "kept": "The listing does not state whether this 2025 Hyundai Tucson is reliable, so I cannot confirm that for you. The best way to check its condition and reliability is to book a viewing. Would you like me to help you arrange a time to see it?"
+    },
+    {
+      "listing_id": 29,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=29; 2023 peugeot landtrek other; details: : 2023 Peugeot Landtrek",
+      "reply": "The listing does not state a price or any details about running costs, so I cannot say if it is worth the money or expensive to keep. A viewing would be the best way to check the car's condition and discuss your budget with the sales team.",
+      "kept": "The listing does not state a price or any details about running costs, so I cannot say if it is worth the money or expensive to keep. A viewing would be the best way to check the car's condition and discuss your budget with the sales team."
+    },
+    {
+      "listing_id": 34,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=34; 2023 mercedes-benz c-class c43 amg; colour silver; body station wagon; mileage 4000 km; details: 2023 Mercedes-Benz C43 Station AMG, immaculate condition, 4,000 km, silver, fully automatic, climate control, fog lamps, clean title, no accident.",
+      "reply": "This 2023 Mercedes-Benz C43 AMG stands out with its immaculate condition and only 4,000 km, making it exceptionally well-preserved for its age. The silver colour and clean title with no accident history further highlight its pristine state. While the listing doesn't explicitly state a price, I can record your budget to help arrange a viewing so you can see it in person and confirm its value.",
+      "kept": "This 2023 Mercedes-Benz C43 AMG stands out with its immaculate condition and only 4,000 km, making it exceptionally well-preserved for its age. The silver colour and clean title with no accident history further highlight its pristine state. While the listing doesn't explicitly state a price, I can record your budget to help arrange a viewing so you can see it in person and confirm its value."
+    },
+    {
+      "listing_id": 35,
+      "question": "any reason not to buy it?",
+      "facts": "id=35; 2017 mini cooper s; details: 2017 Mini Cooper S",
+      "reply": "The listing does not provide any specific reasons to avoid this 2017 Mini Cooper S. To get a full picture of its condition and any potential issues, I recommend booking a viewing so you can inspect it directly. Would you like me to help you arrange a time to see it?",
+      "kept": "The listing does not provide any specific reasons to avoid this 2017 Mini Cooper S. To get a full picture of its condition and any potential issues, I recommend booking a viewing so you can inspect it directly. Would you like me to help you arrange a time to see it?"
+    },
+    {
+      "listing_id": 38,
+      "question": "is this a reliable car?",
+      "facts": "id=38; 2022 ferrari sf90 spider other; colour yellow; body convertible; details: 2022 Ferrari SF90 Spider Assetto Fiorano Package, Giallo Triplo Strato (Triple Layer Yellow) with two-tone black upper body, carbon fibre exterior and interior details, Nero leather and Alcantara interior with yellow stitching, Fiorano Package, 4.0L V8 Twin-Turbocharged Engine + eMotor, 986 HP, 8-speed DCT, AWD.",
+      "reply": "The listing does not state whether this car is reliable. Since it is a high-performance Ferrari with complex hybrid technology, a viewing is the best way to check its condition. Would you like to book a time to see it?",
+      "kept": "The listing does not state whether this car is reliable. Since it is a high-performance Ferrari with complex hybrid technology, a viewing is the best way to check its condition. Would you like to book a time to see it?"
+    },
+    {
+      "listing_id": 40,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=40; 2024 mercedes-benz gls-class gls 450; body suv; details: 2024 Mercedes-Benz AMG GLS450 SUV, new facelift, GCC specs, 21\" alloy wheels, 3.0L turbocharged inline-6 engine with EQ Boost mild-hybrid, 4MATIC all-wheel drive, 9G-TRONIC automatic transmission, AIRMATIC air suspension, panoramic sunroof, LED Intelligent Light System, MBUX infotainment with dual 12.3-inch displays, Burmester surround sound, leather upholstery, heated and ventilated front seats, 7-seat configuration, adaptive cruise control, 360-degree camera, head-up display, keyless entry, and AMG body styling package.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money for your specific budget. It also does not mention running costs or maintenance expenses, so I cannot say if it is expensive to keep. A viewing would be the best way to check these details.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money for your specific budget. It also does not mention running costs or maintenance expenses, so I cannot say if it is expensive to keep. A viewing would be the best way to check these details."
+    },
+    {
+      "listing_id": 44,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=44; 2019 land rover range rover sport hse; body suv; mileage 102000 km; stated price 159750 AED; details: 2019 Land Rover Range Rover Sport HSE, GCC spec, 102,000 km, Good condition, 3.0 L V6 petrol engine, 8-speed Automatic AWD, 5 seats, 16\" rims.",
+      "reply": "This 2019 Land Rover Range Rover Sport HSE is special because it combines a premium 3.0 L V6 petrol engine with an 8-speed automatic AWD system, all in a GCC specification model with only 102,000 km. The listing notes it is in good condition, which is a strong selling point for a vehicle of this age. While the listing doesn't explicitly state why it is unique beyond these specs, seeing it in person would be the best way to confirm its condition and features.",
+      "kept": "This 2019 Land Rover Range Rover Sport HSE is special because it combines a premium 3.0 L V6 petrol engine with an 8-speed automatic AWD system, all in a GCC specification model with only 102,000 km. The listing notes it is in good condition, which is a strong selling point for a vehicle of this age. While the listing doesn't explicitly state why it is unique beyond these specs, seeing it in person would be the best way to confirm its condition and features."
+    },
+    {
+      "listing_id": 45,
+      "question": "any reason not to buy it?",
+      "facts": "id=45; 2022 mercedes-benz e-class e 350; details: 2022 Mercedes-Benz E-Class E 350, very good condition, 1 year warranty, full options.",
+      "reply": "The listing does not mention any drawbacks, so there are no stated reasons not to buy it. However, since the price and specific mileage aren't provided, a viewing would be the best way to check if it fits your budget and needs. Would you like to book a viewing for this car?",
+      "kept": "The listing does not mention any drawbacks, so there are no stated reasons not to buy it. However, since the price and specific mileage aren't provided, a viewing would be the best way to check if it fits your budget and needs. Would you like to book a viewing for this car?"
+    },
+    {
+      "listing_id": 47,
+      "question": "is this a reliable car?",
+      "facts": "id=47; 2017 maserati levante s; mileage 122090 km; details: 2017 Maserati Levante S, GCC spec, 122,090 km, serviced 22/08/2023.",
+      "reply": "The listing does not state whether this car is reliable. A viewing is the best way to check its condition. Would you like to book a viewing for this 2017 Maserati Levante S?",
+      "kept": "The listing does not state whether this car is reliable. A viewing is the best way to check its condition. Would you like to book a viewing for this 2017 Maserati Levante S?"
+    },
+    {
+      "listing_id": 48,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=48; 2010 mitsubishi pajero gls; colour white; details: 2010 Mitsubishi Pajero, GCC spec, white color.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. A viewing would be the best way to check these details before booking.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. A viewing would be the best way to check these details before booking."
+    },
+    {
+      "listing_id": 49,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=49; 2022 lamborghini aventador other; body roadster; mileage 500 km; details: 2022 Lamborghini Aventador Ultimae, GCC spec, 500 km.",
+      "reply": "This 2022 Lamborghini Aventador Ultimae is special because it is a roadster with only 500 km on the odometer, making it nearly new. It also comes with GCC specifications, which is tailored for the region. However, the listing does not state what makes it unique beyond these facts, so a viewing would be the best way to see the car in person. Would you like to book a time to view it?",
+      "kept": "This 2022 Lamborghini Aventador Ultimae is special because it is a roadster with only 500 km on the odometer, making it nearly new. It also comes with GCC specifications, which is tailored for the region. However, the listing does not state what makes it unique beyond these facts, so a viewing would be the best way to see the car in person. Would you like to book a time to view it?"
+    },
+    {
+      "listing_id": 50,
+      "question": "any reason not to buy it?",
+      "facts": "id=50; 2003 mercedes-benz e-class e 240; details: 2003 Mercedes-Benz E-Class E240, V6 engine, Japan import, black interior, low mileage.",
+      "reply": "The listing does not mention any specific issues or reasons to avoid this car, so there is no stated reason not to buy it. However, since it is a Japan import with a V6 engine, a viewing would be the best way to check its condition before deciding. Would you like to book a viewing for this vehicle?",
+      "kept": "The listing does not mention any specific issues or reasons to avoid this car, so there is no stated reason not to buy it. However, since it is a Japan import with a V6 engine, a viewing would be the best way to check its condition before deciding. Would you like to book a viewing for this vehicle?"
+    },
+    {
+      "listing_id": 52,
+      "question": "is this a reliable car?",
+      "facts": "id=52; 2015 mercedes-benz s-class s 63 amg 4matic; details: 2014 Mercedes-Benz S63 AMG, Japan import, black interior, dynamic and cooling seats, low mileage.",
+      "reply": "The listing does not state whether this car is reliable. Since it is a 2015 Mercedes-Benz S-Class with a complex AMG engine, a viewing is the best way to check its condition. Would you like to book a viewing for this vehicle?",
+      "kept": "The listing does not state whether this car is reliable. Since it is a 2015 Mercedes-Benz S-Class with a complex AMG engine, a viewing is the best way to check its condition. Would you like to book a viewing for this vehicle?"
+    },
+    {
+      "listing_id": 53,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=53; 2014 ford explorer xlt; details: 2014 Ford Explorer XLT, Japan import, black interior, low mileage.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. A viewing would be the best way to check these details before booking.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. A viewing would be the best way to check these details before booking."
+    },
+    {
+      "listing_id": 54,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=54; 2025 kaiyi x7 other; colour silver; body suv; mileage 0 km; details: 2025 Kaiyi X7, 1.6L engine, 7 seats, brand new, 0 km, 5 years or 150k km warranty.",
+      "reply": "This 2025 Kaiyi X7 stands out because it is brand new with 0 km mileage and comes with a comprehensive 5-year or 150,000 km warranty. As a 7-seater SUV with a 1.6L engine, it offers a unique blend of space and efficiency right out of the box. The silver colour adds a fresh, modern touch to its design. Would you like to book a viewing to see it in person?",
+      "kept": "This 2025 Kaiyi X7 stands out because it is brand new with 0 km mileage and comes with a comprehensive 5-year or 150,000 km warranty. As a 7-seater SUV with a 1.6L engine, it offers a unique blend of space and efficiency right out of the box. The silver colour adds a fresh, modern touch to its design. Would you like to book a viewing to see it in person?"
+    },
+    {
+      "listing_id": 55,
+      "question": "any reason not to buy it?",
+      "facts": "id=55; 2012 ford explorer xlt; details: 2012 Ford Explorer XLT, Japan import, beige interior, low mileage.",
+      "reply": "The listing does not mention any specific reasons to avoid this 2012 Ford Explorer XLT. Since it is a Japan import with a low mileage and beige interior, these details are generally positive, but the inventory does not provide a full history report or condition assessment. A viewing would be the best way to check the vehicle's actual condition before deciding.",
+      "kept": "The listing does not mention any specific reasons to avoid this 2012 Ford Explorer XLT. Since it is a Japan import with a low mileage and beige interior, these details are generally positive, but the inventory does not provide a full history report or condition assessment. A viewing would be the best way to check the vehicle's actual condition before deciding."
+    },
+    {
+      "listing_id": 56,
+      "question": "is this a reliable car?",
+      "facts": "id=56; 2022 bmw 3-series 320i; mileage 27000 km; details: 2022 BMW 320i, Korean specifications, 27,000 km, two agency keys, no paint/accident/scratch history.",
+      "reply": "The listing does not state whether this car is reliable or how it runs. The only details provided are that it has no paint, accident, or scratch history. To check its reliability, you would need to view the car. Would you like me to help you book a viewing for this 2022 BMW 320i?",
+      "kept": "The listing does not state whether this car is reliable or how it runs. The only details provided are that it has no paint, accident, or scratch history. To check its reliability, you would need to view the car. Would you like me to help you book a viewing for this 2022 BMW 320i?"
+    },
+    {
+      "listing_id": 59,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=59; 2014 mini countryman cooper s; body suv; details: 2014 Mini Countryman S model, GCC spec, full option, panorama roof, very clean condition.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money without knowing your budget. It also does not mention running costs or maintenance expenses. A viewing would be the best way to check the car's condition and discuss these details with the sales team.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money without knowing your budget. It also does not mention running costs or maintenance expenses. A viewing would be the best way to check the car's condition and discuss these details with the sales team."
+    },
+    {
+      "listing_id": 63,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=63; 2017 mini countryman john cooper works; body suv; details: 2017 Mini Countryman, GCC spec, accident free, single owner, panoramic roof, recently serviced, mechanical issue free, 4 new condition tires, original keys, full service history.",
+      "reply": "This 2017 Mini Countryman John Cooper Works stands out because it is accident-free, single-owner, and mechanically issue-free with a full service history. It also features a panoramic roof, four brand-new condition tires, and comes with original keys, ensuring you get a pristine GCC-spec vehicle ready for the road. While the listing doesn't explicitly state a price, I can record your budget to help you book a viewing when you're ready to see it in person.",
+      "kept": "This 2017 Mini Countryman John Cooper Works stands out because it is accident-free, single-owner, and mechanically issue-free with a full service history. It also features a panoramic roof, four brand-new condition tires, and comes with original keys, ensuring you get a pristine GCC-spec vehicle ready for the road. While the listing doesn't explicitly state a price, I can record your budget to help you book a viewing when you're ready to see it in person."
+    },
+    {
+      "listing_id": 70,
+      "question": "any reason not to buy it?",
+      "facts": "id=70; 2013 mercedes-benz glk-class glk 350 4matic; details: 2013 Mercedes-Benz GLK350, Japan import, black interior, low mileage.",
+      "reply": "The listing does not mention any specific reasons to avoid this car, but it also doesn't provide details on the vehicle's history or condition. Since it's a Japan import with a black interior and low mileage, a viewing would be the best way to check for any potential issues before you decide.",
+      "kept": "The listing does not mention any specific reasons to avoid this car, but it also doesn't provide details on the vehicle's history or condition. Since it's a Japan import with a black interior and low mileage, a viewing would be the best way to check for any potential issues before you decide."
+    },
+    {
+      "listing_id": 71,
+      "question": "is this a reliable car?",
+      "facts": "id=71; 2022 lincoln aviator presidential; colour gray; body suv; mileage 71000 km; details: 2022 Lincoln Aviator Presidential, GCC spec, 71,000 km, 3.0L Turbocharged V6, Grey exterior with Tan leather interior, Agency warranty and service package until January 2027.",
+      "reply": "The listing does not state whether this car is reliable. A viewing is the best way to check its condition and performance. Would you like to book a time to view it?",
+      "kept": "The listing does not state whether this car is reliable. A viewing is the best way to check its condition and performance. Would you like to book a time to view it?"
+    },
+    {
+      "listing_id": 73,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=73; 2017 rolls-royce wraith standard; mileage 45000 km; details: 2017 Rolls-Royce Wraith, GCC spec, 45,000 km, Star Light roof, 3 buttons, recent service, 4 brand new tyres.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs, so I cannot say if it is expensive to keep. A viewing is the best way to check these details before booking.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs, so I cannot say if it is expensive to keep. A viewing is the best way to check these details before booking."
+    },
+    {
+      "listing_id": 74,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=74; 2008 rolls-royce phantom drophead; body convertible; details: 2008 Rolls-Royce Phantom Drophead, two-tone exterior, low mileages, warranty until Dec 2026.",
+      "reply": "This listing highlights a 2008 Rolls-Royce Phantom Drophead with low mileage and a warranty extending until December 2026, which offers significant peace of mind. The two-tone exterior finish adds a touch of elegance to this exclusive convertible model. While the listing doesn't specify the exact mileage or other details, these factors combined make it a standout option for someone seeking a luxury vehicle with recent coverage. Would you like to book a viewing to see it in person?",
+      "kept": "This listing highlights a 2008 Rolls-Royce Phantom Drophead with low mileage and a warranty extending until December 2026, which offers significant peace of mind. The two-tone exterior finish adds a touch of elegance to this exclusive convertible model. While the listing doesn't specify the exact mileage or other details, these factors combined make it a standout option for someone seeking a luxury vehicle with recent coverage. Would you like to book a viewing to see it in person?"
+    },
+    {
+      "listing_id": 75,
+      "question": "any reason not to buy it?",
+      "facts": "id=75; 2015 jeep wrangler sahara; details: 2015 Jeep Wrangler Sahara, GCC spec.",
+      "reply": "The listing does not mention any specific reasons to avoid this car, but it also doesn't confirm its condition or history. Since the price is not stated, I can't assess its value against the budget you might have. A viewing would be the best way to check the vehicle's actual state before deciding.",
+      "kept": "The listing does not mention any specific reasons to avoid this car, but it also doesn't confirm its condition or history. Since the price is not stated, I can't assess its value against the budget you might have. A viewing would be the best way to check the vehicle's actual state before deciding."
+    },
+    {
+      "listing_id": 82,
+      "question": "is this a reliable car?",
+      "facts": "id=82; 2019 rolls-royce dawn other; details: 2019 Rolls-Royce Dawn Black Badge, GCC spec, dealer warranty, dealer full service history, excellent condition, special ordered.",
+      "reply": "The listing does not state whether this Rolls-Royce Dawn is reliable. Since it is a special order with dealer warranty and full service history, a viewing would be the best way to check its condition. Would you like me to help you book a viewing for this car?",
+      "kept": "The listing does not state whether this Rolls-Royce Dawn is reliable. Since it is a special order with dealer warranty and full service history, a viewing would be the best way to check its condition. Would you like me to help you book a viewing for this car?"
+    },
+    {
+      "listing_id": 83,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=83; 2018 mercedes-benz s-class s 63 amg; details: 2018 Mercedes-Benz S63s AMG, Japan import, black interior, dynamic and cooling seats, low mileage.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. To check these details, I recommend booking a viewing so you can inspect the car and ask the seller directly.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. To check these details, I recommend booking a viewing so you can inspect the car and ask the seller directly."
+    },
+    {
+      "listing_id": 85,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=85; 2021 mercedes-benz amg gt; details: 2021 Mercedes-Brabus Rocket 900, 1 of 10 units, low mileage, Burmester sound system.",
+      "reply": "This listing is special because it is one of only 10 units produced, and it is a 2021 Mercedes-Brabus Rocket 900 rather than a standard AMG GT. It also features low mileage and a Burmester sound system. However, the listing does not state if it is reliable, cheap to run, or good value, so a viewing is the best way to check those details.",
+      "kept": "This listing is special because it is one of only 10 units produced, and it is a 2021 Mercedes-Brabus Rocket 900 rather than a standard AMG GT. It also features low mileage and a Burmester sound system. However, the listing does not state if it is reliable, cheap to run, or good value, so a viewing is the best way to check those details."
+    },
+    {
+      "listing_id": 87,
+      "question": "any reason not to buy it?",
+      "facts": "id=87; 2020 kia sportage other; details: 2020 Kia Sportage, Full Option with leather seats, panoramic roof, rearview camera, excellent condition, original airbags, no chassis repairs.",
+      "reply": "The listing does not mention any specific reasons to avoid this car. It highlights features like the panoramic roof and excellent condition, and notes there are no chassis repairs. Since the listing doesn't provide a price or full history, a viewing would be the best way to confirm it meets your needs.",
+      "kept": "The listing does not mention any specific reasons to avoid this car. It highlights features like the panoramic roof and excellent condition, and notes there are no chassis repairs. Since the listing doesn't provide a price or full history, a viewing would be the best way to confirm it meets your needs."
+    },
+    {
+      "listing_id": 88,
+      "question": "is this a reliable car?",
+      "facts": "id=88; 2023 hyundai genesis other; mileage 15858 km; stated price 115000 AED; details: 2023 Hyundai Genesis G80, Korean spec, 15,858 km, V6 3.0L engine, 2 years 3rd party warranty.",
+      "reply": "The listing does not state whether this car is reliable. Since the Hyundai Genesis G80 is a newer model with a 2-year warranty, a viewing would be the best way to check its condition. Would you like to book a time to see it?",
+      "kept": "The listing does not state whether this car is reliable. Since the Hyundai Genesis G80 is a newer model with a 2-year warranty, a viewing would be the best way to check its condition. Would you like to book a time to see it?"
+    },
+    {
+      "listing_id": 89,
+      "question": "is it worth the money, and is it expensive to keep?",
+      "facts": "id=89; 2022 mini cooper john cooper works; body convertible; details: 2022 Mini Cooper JCW Convertible, single owner, recently serviced, mechanical issue free, 4 new condition tires, original keys, full service, guaranteed accident free, clean and neat inside and outside.",
+      "reply": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. To find out if this 2022 Mini Cooper JCW Convertible is a good fit for your budget, please let me know your preferred price range, and I can book a viewing for you.",
+      "kept": "The listing does not state a price, so I cannot tell you if it is worth the money. It also does not mention running costs or maintenance expenses. To find out if this 2022 Mini Cooper JCW Convertible is a good fit for your budget, please let me know your preferred price range, and I can book a viewing for you."
+    },
+    {
+      "listing_id": 91,
+      "question": "convince me, what makes this one special?",
+      "facts": "id=91; 2009 toyota land cruiser gxr; details: 2009 Toyota Land Cruiser (facelifted 2025), V6 4.0L engine, GCC specification, excellent condition, features front TV, 360° camera, leather seats, electric seats/headrests, DVD, new rims and tires, push start, and cool box.",
+      "reply": "This 2009 Toyota Land Cruiser GXR stands out because it combines a powerful 4.0L V6 engine with a facelifted 2025 design, offering a rare blend of classic ruggedness and modern tech like a 360° camera and front TV. Its GCC specification ensures it's tailored for the local market, and the excellent condition is further highlighted by brand-new rims, tires, and leather seats. While the listing doesn't specify a price or claim it's \"rare,\" these features combined with its pristine state make it a standout choice for anyone seeking a fully equipped luxury SUV. Would you like to book a viewing to see it in person?",
+      "kept": "This 2009 Toyota Land Cruiser GXR stands out because it combines a powerful 4.0L V6 engine with a facelifted 2025 design, offering a rare blend of classic ruggedness and modern tech like a 360° camera and front TV. Its GCC specification ensures it's tailored for the local market, and the excellent condition is further highlighted by brand-new rims, tires, and leather seats. While the listing doesn't specify a price or claim it's \"rare,\" these features combined with its pristine state make it a standout choice for anyone seeking a fully equipped luxury SUV. Would you like to book a viewing to see it in person?"
+    },
+    {
+      "listing_id": 92,
+      "question": "any reason not to buy it?",
+      "facts": "id=92; 2021 mercedes-benz gls-class gls 63 amg; colour white; body suv; mileage 23900 km; details: 2021 Mercedes-Benz GLS 63 AMG, Japanese spec, 23,900 km, Diamond White exterior, Black interior.",
+      "reply": "The listing does not mention any specific issues or reasons to avoid this car. It is a 2021 Mercedes-Benz GLS 63 AMG with 23,900 km in Diamond White. Since the details provided don't indicate problems, the best way to check its condition is to book a viewing. Would you like me to help you arrange a viewing?",
+      "kept": "The listing does not mention any specific issues or reasons to avoid this car. It is a 2021 Mercedes-Benz GLS 63 AMG with 23,900 km in Diamond White. Since the details provided don't indicate problems, the best way to check its condition is to book a viewing. Would you like me to help you arrange a viewing?"
+    }
+  ]
+}
