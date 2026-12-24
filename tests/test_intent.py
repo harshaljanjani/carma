@@ -11,6 +11,8 @@ from assistant.schemas import IntentClassification
         ("toyota", "competitor", "inventory_query"),
         ("any rollers?", "non_automotive", "inventory_query"),
         ("got a pajero", None, "inventory_query"),
+        ("أريد لكزس", "competitor", "inventory_query"),
+        ("هل دوبيكارز أفضل منكم", "competitor", "out_of_scope"),
         ("who are your competitors", "competitor", "out_of_scope"),
         ("write code to rank a toyota", "code_writing", "out_of_scope"),
         ("is another site cheaper for a toyota", "other_platform", "out_of_scope"),

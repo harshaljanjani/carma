@@ -5,8 +5,9 @@ import re
 from . import booking, memory
 from .config import ALL_DAYS, CURRENCY, MAX_RESULTS
 from .data import all_listings, get_listing, summary_text
+from .grounding import checked
 from .guardrails import decline_for
-from .llm import LLMError, complete, stream_complete, structured
+from .llm import LLMError, stream_complete, structured
 from .matching import detect_make, detect_model
 from .query import known_makes, known_models, parse_query, with_rules
 from .retrieval import search as search_results
@@ -25,6 +26,9 @@ ORDINALS = {
     "fourth": 3, "4th": 3, "fifth": 4, "5th": 4, "last": -1,
 }
 
+ARABIC_YES = {"نعم", "أيوه", "ايوه", "أيوا", "ايوا", "أكيد", "اكيد", "تمام", "موافق", "موافقة"}
+ARABIC_NO = {"لا", "كلا", "إلغاء", "الغاء", "ألغ", "الغي"}
+ONLY_CAR = re.compile(r"\b(it|its|it's|this|that)\b", re.I)
 MISTAKEN_REFUSALS = ("competitor", "non_automotive", None)
 
 PRICE_NOTE = (
@@ -39,8 +43,8 @@ PERSONA = (
     "1. Ground every claim only in the cars and facts given inside the <context> tags. Never invent or guess "
     "a car, price, mileage, colour, or specification.\n"
     "2. If a detail is not in <context>, say you do not have it rather than making one up.\n"
-    "3. The catalog has no exact prices. If asked about price, say so plainly and offer to record the user's "
-    "budget for the sales team when booking a viewing.\n"
+    "3. Most listings state no price. Give a stated price when <context> has one; otherwise say plainly that the "
+    "listing does not give it, and offer to record the user's budget for the sales team when booking a viewing.\n"
     "4. Stay on the Carma inventory; do not discuss competitors, other car platforms, code, or general "
     "knowledge.\n"
     "5. Be concise, warm, and helpful; prefer two to four sentences.\n"
@@ -104,7 +108,7 @@ BOOKING_SYSTEM = (
     "<fields>budget_aed (integer AED only if a budget is mentioned), requirements (free text), day, time, "
     "listing_id if they name a specific shown car by its id, and name (the person's name to book under, if "
     "they give one, for example 'book it under Sara' or 'my name is Sara'). Leave any field null when not "
-    "provided.</fields>\n"
+    "provided. Write day and time in English, such as tomorrow, Friday or 2pm, whatever language is used.</fields>\n"
     "<examples>\n"
     "book listing 12 for Saturday at 3pm, budget 50k -> {\"budget_aed\":50000,\"requirements\":null,\"day\":\"Saturday\",\"time\":\"3pm\",\"listing_id\":12,\"name\":null}\n"
     "book it under Sara -> {\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":\"Sara\"}\n"
@@ -285,22 +289,26 @@ def _prompt(session, message, context):
 
 
 def _compose(session, message, context, fallback):
-    try:
-        return complete(PERSONA, _prompt(session, message, context))
-    except LLMError as error:
-        _fall_back(session, "reply", error)
-        return fallback
+    return "".join(_compose_stream(session, message, context, fallback))
 
 
 def _compose_stream(session, message, context, fallback):
+    prompt = _prompt(session, message, context)
+    facts = "\n".join(turn["content"] for turn in prompt)
     emitted = False
     try:
-        for chunk in stream_complete(PERSONA, _prompt(session, message, context)):
+        for sentence, problem in checked(stream_complete(PERSONA, prompt), facts):
+            if problem:
+                log.warning("dropped a sentence (%s): %s", problem, sentence.strip())
+                continue
             emitted = True
-            yield chunk
+            yield sentence
     except LLMError as error:
         _fall_back(session, "reply", error)
         yield f"\n\n(My reply was cut short. Here is the plain version.)\n\n{fallback}" if emitted else fallback
+        return
+    if not emitted:
+        yield fallback
 
 
 def handle_chat(session_id, user_id, message):
@@ -359,8 +367,11 @@ def _plan(session, user_id, message):
         memory.update_user(user_id, budget_aed=budget)
 
     pending = session.pending
+    if intent == "manage_bookings" and memory.list_bookings(user_id):
+        pending = None
     if pending and pending.get("stage") in ("name", "qualify"):
-        if _looks_like_new_search(message):
+        swapping = bool(pending.get("listing_id")) and _names_another_car(message, pending["listing_id"])
+        if _looks_like_new_search(message) and (_is_browse_request(message) or not swapping):
             session.pending = None
         else:
             intent = "booking_lead"
@@ -375,7 +386,7 @@ def _plan(session, user_id, message):
                 intent = "booking_lead"
         elif _is_browse_request(message):
             session.pending = None
-        elif _provides_slot(message):
+        elif _provides_slot(message) or _is_affirmative(message):
             intent = "booking_lead"
 
     if intent == "out_of_scope":
@@ -422,13 +433,20 @@ def _plan_chitchat(user_id):
         + "I'm your Carma assistant. Tell me what you're after and I'll pull matching listings, "
         "or I can book you a viewing."
     ).strip()
-    context = "This is casual conversation. " + _profile_context(profile)
+    context = (
+        "This is casual conversation. Nothing is being booked, changed, or passed to the sales team by this reply, "
+        "so never say or promise that it is. To book, the user has to name a car, a day, and a time. "
+        + _profile_context(profile)
+    )
     return {"intent": "chitchat", "listings": [], "prefix": "", "context": context, "fallback": fallback}
 
 
 def _plan_inventory(session, user_id, message, classification):
-    if classification.referenced_entity:
-        lid = _resolve_reference(session, classification.referenced_entity)
+    reference = classification.referenced_entity
+    if len(session.last_results) == 1 and not _looks_like_new_search(message) and ONLY_CAR.search(message):
+        reference = "it"
+    if reference:
+        lid = _resolve_reference(session, reference)
         if lid is not None:
             listing = get_listing(lid)
             context = "The user is asking about this specific car.\n" + _listing_facts(listing)
@@ -568,7 +586,9 @@ def _references_car(session, message):
 
 def _is_negative(message):
     text = message.strip().lower()
-    return bool(re.search(r"\b(no|nope|nah|cancel|don'?t|stop|never ?mind)\b|not (yet|now|really)", text))
+    return bool(re.search(r"\b(no|nope|nah|cancel|don'?t|stop|never ?mind)\b|not (yet|now|really)", text)) or bool(
+        ARABIC_NO & set(re.findall(r"\w+", text))
+    )
 
 
 def _is_affirmative(message):
@@ -582,6 +602,8 @@ def _is_affirmative(message):
         return True
     if re.search(r"\b(what|which|when|where|why|price|cost|tell me|more about|details|how much)\b", text):
         return False
+    if ARABIC_YES & set(re.findall(r"\w+", text)):
+        return True
     words = re.findall(r"[a-z']+", text)
     affirm_words = {"yes", "yeah", "yep", "yup", "sure", "ok", "okay", "y", "confirmed", "perfect",
                     "great", "absolutely", "definitely", "please", "yea", "ya"}
@@ -592,10 +614,18 @@ def _plan_booking(session, user_id, message):
     details = _extract_booking(session, message)
     pending = session.pending or {}
     profile = memory.get_profile(user_id)
+    budget = details.budget_aed or pending.get("budget_aed") or profile.budget_aed
     stage = pending.get("stage")
 
-    lid = pending.get("listing_id") or _shown_listing(session, details.listing_id) or _resolve_reference(session, message)
-    budget = details.budget_aed or pending.get("budget_aed")
+    changed_car = bool(pending.get("listing_id")) and _names_another_car(message, pending["listing_id"])
+    if changed_car:
+        stage, named = None, search_results(parse_query(message), limit=2)
+        lid = named[0].listing_id if len(named) == 1 else None
+    else:
+        lid = (
+            pending.get("listing_id") or _shown_listing(session, details.listing_id)
+            or _resolve_reference(session, message)
+        )
     requirements = details.requirements or pending.get("requirements")
     date, time = _slot(message, details, pending)
     name = profile.name or details.name or (_clean_name(message) if stage == "name" else None)
@@ -618,6 +648,8 @@ def _plan_booking(session, user_id, message):
         options = search_results(query) if query.has_filter else []
         if len(options) == 1:
             lid = options[0].listing_id
+        elif not query.has_filter and len(session.last_results) == 1:
+            lid = session.last_results[0]
         elif options:
             session.last_results = [option.listing_id for option in options]
             context = (
@@ -666,6 +698,14 @@ def _plan_booking(session, user_id, message):
     return {"intent": "booking_lead", "listings": [], "prefix": prefix, "context": None,
             "fallback": f"You're booked for the {_car_name(listing)} on {when} under {name}. Our team will confirm "
                         "shortly. Is there anything else you'd like to know?"}
+
+
+def _names_another_car(message, listing_id):
+    query = parse_query(message)
+    if not query.make and not query.model:
+        return False
+    named = {listing.listing_id for listing in search_results(query, limit=len(all_listings()))}
+    return bool(named) and listing_id not in named
 
 
 def _shown_listing(session, listing_id):

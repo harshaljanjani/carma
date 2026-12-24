@@ -17,6 +17,7 @@ CLAUSE_END = re.compile(r"[,;.!?]|\b(?:but|show|give|find|instead|only|just|unde
 YEAR = r"(19[5-9]\d|20[0-4]\d)"
 KM = r"(\d[\d,]*(?:\.\d+)?)\s*(k|thousand)?\s*(?:kms?|kilomet\w*)\b"
 NOT_ENGLISH = re.compile(r"[\u0600-\u06ff]")
+DISTANCE = re.compile(r"\d\s*kms?\b|\bkms?\b|kilomet|mile|driven|clock|odometer|\bdone\b", re.I)
 ZERO_KM = re.compile(r"\b(?:zero|0)\s*(?:kms?|kilomet\w*)\b", re.I)
 
 BETWEEN = re.compile(rf"\b(?:between|from)?\s*{YEAR}\s*(?:and|to|-|–|until|till)\s*{YEAR}\b", re.I)
@@ -110,7 +111,7 @@ def with_rules(query, message):
     silent = query.year_min is None and query.year_max is None
     if phrase or (silent and rules.year_min is not None):
         changes.update(year_min=rules.year_min, year_max=rules.year_max)
-    if rules.mileage_max is not None:
+    if rules.mileage_max is not None or not DISTANCE.search(message):
         changes["mileage_max"] = rules.mileage_max
     for field in ("make", "model", "color", "body_type"):
         wanted, unwanted = getattr(rules, field), getattr(rules, f"exclude_{field}")

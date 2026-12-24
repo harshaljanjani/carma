@@ -115,3 +115,8 @@ def test_colors_and_body_types_in_the_message_beat_the_model():
     assert with_rules(FilterQuery(exclude_color=["silver"]), "got anything in silver?").exclude_color == []
     assert "convertible" in with_rules(FilterQuery(body_type=["convertibles"]), "convertibles").body_type
     assert with_rules(FilterQuery(make=["not mitsubishi"]), "older than 2010 but not a mitsubishi").make == []
+
+
+def test_a_budget_is_not_read_as_mileage():
+    assert with_rules(FilterQuery(make=["jeep"], mileage_max=90000), "90k, but make it the jeep").mileage_max is None
+    assert with_rules(FilterQuery(mileage_max=50000), "driven under fifty thousand").mileage_max == 50000

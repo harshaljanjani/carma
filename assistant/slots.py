@@ -24,8 +24,26 @@ def now_local():
     return dt.datetime.now(ZONE)
 
 
+ARABIC_DATES = {
+    "بعد غد": "day after tomorrow", "غدا": "tomorrow", "غداً": "tomorrow", "بكرة": "tomorrow", "بكرا": "tomorrow",
+    "اليوم": "today", "الاثنين": "monday", "الإثنين": "monday", "الثلاثاء": "tuesday", "الأربعاء": "wednesday",
+    "الاربعاء": "wednesday", "الخميس": "thursday", "الجمعة": "friday", "السبت": "saturday", "الأحد": "sunday",
+    "الاحد": "sunday",
+}
+ARABIC_HALVES = {"صباح": "am", "ظهر": "pm", "عصر": "pm", "مساء": "pm", "ليل": "pm"}
+ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+_ARABIC_CLOCK = re.compile(rf"(\d{{1,2}}(?::\d{{2}})?)\s*(?:ال|بال)?({'|'.join(ARABIC_HALVES)})")
+
+
+def _in_english(text):
+    text = text.lower().translate(ARABIC_DIGITS)
+    for phrase, english in ARABIC_DATES.items():
+        text = re.sub(rf"(?<!\w){phrase}(?!\w)", english, text)
+    return _ARABIC_CLOCK.sub(lambda match: f"{match.group(1)} {ARABIC_HALVES[match.group(2)]} ", text)
+
+
 def find_date(text, today, earlier=None):
-    text = text.lower()
+    text = _in_english(text)
     match = re.search(r"\b(\d{4})-(\d{2})-(\d{2})\b", text)
     if match:
         return _date(*map(int, match.groups()))
@@ -59,7 +77,7 @@ def _date(year, month, day):
 
 
 def find_time(text):
-    text = text.lower()
+    text = _in_english(text)
     if re.search(r"\bnoon\b", text):
         return dt.time(12)
     match = _CLOCK.search(text)

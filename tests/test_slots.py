@@ -58,3 +58,19 @@ def test_unusable_slots_say_why(date, time, why):
 
 def test_a_usable_slot_is_described_in_full():
     assert describe(resolve(dt.date(2026, 12, 21), dt.time(14), NOW)) == "Monday 21 December at 2:00 PM"
+
+
+@pytest.mark.parametrize(
+    ("text", "days", "hour"),
+    [
+        ("احجزها غدا الساعة 2 مساء", 1, 14),
+        ("بكرة الساعة ١٠ صباحا", 1, 10),
+        ("بعد غد 5 عصرا", 2, 17),
+        ("الجمعة الساعة 11 صباحاً", 2, 11),
+        ("خليها الساعة 12 ظهرا", None, 12),
+    ],
+)
+def test_arabic_days_and_times(text, days, hour):
+    wednesday = dt.date(2026, 12, 16)
+    assert find_date(text, wednesday) == (wednesday + dt.timedelta(days=days) if days else None)
+    assert find_time(text) == dt.time(hour)

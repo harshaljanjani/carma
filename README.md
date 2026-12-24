@@ -153,6 +153,10 @@ The prompt and a minimum price were adjusted after seeing these listings, so exp
 The reference answers in `eval/gold/listings.json` were read from the text by a language model and still need a
 person's check.
 
+**Multi-turn bookings (`eval/eval_tasks.py`):** 33 scripted customers change their mind, interrupt, cancel, and
+write in Arabic, and are graded only on what ends up in the database. Both models complete all 33, three times out
+of three; see [the bookings decision](docs/decisions/bookings.md).
+
 **Search accuracy (`eval/eval_search.py`):** 72 harder queries, with typos, Arabic, and exclusions, are graded
 against the listing text. On the 24 kept aside until the design was final, the default CPU model returned exactly
 the right cars for 18 and the GPU model for 20, up from 14 and 17; see
@@ -212,6 +216,7 @@ assistant/
   memory.py            users, sessions, and bookings in Postgres
   slots.py, booking.py date resolution + lead export
   privacy.py           phone number masking
+  grounding.py         checks each sentence of a reply against the facts
   guardrails.py        out-of-scope decline messages
   db.py, data.py, schemas.py, config.py, text.py
 models.toml            which model servers to use, in order

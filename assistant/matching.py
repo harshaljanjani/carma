@@ -13,6 +13,14 @@ MAKE_ALIASES = {
     "rolls": "rolls-royce", "roller": "rolls-royce", "rolls royce": "rolls-royce",
     "aston": "aston martin", "lambo": "lamborghini", "mitsu": "mitsubishi",
     "mini cooper": "mini", "vette": "chevrolet", "landy": "land rover",
+    "أستون مارتن": "aston martin", "أودي": "audi", "اودي": "audi", "بنتلي": "bentley", "بي ام دبليو": "bmw",
+    "شيفروليه": "chevrolet", "شفروليه": "chevrolet", "دودج": "dodge", "فيراري": "ferrari", "فورد": "ford",
+    "جينيسيس": "genesis", "همر": "hummer", "هيونداي": "hyundai", "إنفينيتي": "infiniti", "انفينيتي": "infiniti",
+    "جاكوار": "jaguar", "جاغوار": "jaguar", "جيب": "jeep", "كيا": "kia", "لامبورغيني": "lamborghini",
+    "لاند روفر": "land rover", "رنج روفر": "land rover", "لكزس": "lexus", "لينكولن": "lincoln",
+    "مازيراتي": "maserati", "مازدا": "mazda", "ماكلارين": "mclaren", "مرسيدس": "mercedes-benz", "ميني": "mini",
+    "ميتسوبيشي": "mitsubishi", "نيسان": "nissan", "أوبل": "opel", "بيجو": "peugeot", "بورش": "porsche",
+    "رينو": "renault", "رولز رويس": "rolls-royce", "تويوتا": "toyota", "فولكس واجن": "volkswagen", "فولفو": "volvo",
 }
 
 MAKE_THRESHOLD = 82
