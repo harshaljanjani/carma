@@ -25,6 +25,7 @@ dev = [
     "mypy>=1.18",
 ]
 data = ["duckdb>=1.4", "pyarrow>=20"]
+train = ["lightgbm>=4.6", "scikit-learn>=1.7"]
 bench = [
     "psycopg[binary]>=3.2",
     "pgvector>=0.4",
