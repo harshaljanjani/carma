@@ -1,0 +1,113 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T19:49:15+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "lightgbm": "4.7.0",
+      "scikit-learn": "1.9.1"
+    },
+    "data": {
+      "us_listings.parquet": "145b765d6c4b6018"
+    },
+    "config": {
+      "settings": {
+        "num_leaves": 127,
+        "learning_rate": 0.08,
+        "n_estimators": 600,
+        "min_child_samples": 40,
+        "cat_smooth": 20,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "n_jobs": 6,
+        "verbose": -1,
+        "seed": 0
+      },
+      "split": "by seller, 70/15/15"
+    }
+  },
+  "results": {
+    "point": {
+      "median of similar cars": {
+        "median_error": 0.073561563163487,
+        "within_10_percent": 0.6135254529216637,
+        "within_20_percent": 0.8308959556009186,
+        "seconds": 0.4
+      },
+      "linear": {
+        "median_error": 0.08338468172315755,
+        "within_10_percent": 0.5769089691247767,
+        "within_20_percent": 0.849283937228885,
+        "seconds": 9.2
+      },
+      "gradient-boosted trees": {
+        "median_error": 0.050749377349695035,
+        "within_10_percent": 0.7551113166624139,
+        "within_20_percent": 0.9174693799438632,
+        "seconds": 33.1
+      }
+    },
+    "ranges": {
+      "asked_for": 0.8,
+      "before_calibration": 0.7723510461852513,
+      "after_calibration": 0.7964085225822914,
+      "median_width": 0.22249261439727952,
+      "extra": 0.005240032164592054,
+      "by_group": {
+        "under $10k": {
+          "cars": 10526,
+          "inside": 0.7835835075052252,
+          "median_error": 0.14442380892836704,
+          "within_10_percent": 0.3733612008360251,
+          "within_20_percent": 0.6399391981759452
+        },
+        "$10k to $50k": {
+          "cars": 95321,
+          "inside": 0.8025094155537604,
+          "median_error": 0.04760511656246047,
+          "within_10_percent": 0.7913786049244133,
+          "within_20_percent": 0.9470525907197784
+        },
+        "$50k to $150k": {
+          "cars": 17950,
+          "inside": 0.7771587743732591,
+          "median_error": 0.04416449253898391,
+          "within_10_percent": 0.8036211699164345,
+          "within_20_percent": 0.9388300835654596
+        },
+        "over $150k": {
+          "cars": 1611,
+          "inside": 0.7337057728119181,
+          "median_error": 0.07677077151788136,
+          "within_10_percent": 0.5630043451272502,
+          "within_20_percent": 0.7423960273122284
+        },
+        "before 2010": {
+          "cars": 3625,
+          "inside": 0.7851034482758621,
+          "median_error": 0.18697163616718493,
+          "within_10_percent": 0.2893793103448276,
+          "within_20_percent": 0.5321379310344828
+        },
+        "2023 or newer": {
+          "cars": 74202,
+          "inside": 0.7972157084714697,
+          "median_error": 0.04101855196541104,
+          "within_10_percent": 0.8516077733753807,
+          "within_20_percent": 0.9696638904611735
+        },
+        "rare model (under 100 in training)": {
+          "cars": 4870,
+          "inside": 0.7685831622176591,
+          "median_error": 0.11292788899739076,
+          "within_10_percent": 0.4566735112936345,
+          "within_20_percent": 0.684599589322382
+        }
+      }
+    }
+  }
+}

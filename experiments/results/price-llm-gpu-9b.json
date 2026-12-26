@@ -1,0 +1,122 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T19:51:25+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "lightgbm": "4.7.0",
+      "openai": "3.66.0"
+    },
+    "data": {},
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "cars": 400
+    }
+  },
+  "results": {
+    "asking the language model": {
+      "median_error": 0.39248421289410373,
+      "within_10_percent": 0.135,
+      "within_20_percent": 0.255
+    },
+    "median of similar cars": {
+      "median_error": 0.07198113021925545,
+      "within_10_percent": 0.64,
+      "within_20_percent": 0.8325
+    },
+    "gradient-boosted trees": {
+      "median_error": 0.05204380774202039,
+      "within_10_percent": 0.7475,
+      "within_20_percent": 0.9075
+    },
+    "dubai": [
+      {
+        "car": "2018 land rover range rover velar",
+        "known_model": true,
+        "asking_aed": 119750,
+        "us_estimate_aed": 96054
+      },
+      {
+        "car": "2018 mini cooper",
+        "known_model": true,
+        "asking_aed": 30500,
+        "us_estimate_aed": 61279
+      },
+      {
+        "car": "2019 mazda 3",
+        "known_model": false,
+        "asking_aed": 35000,
+        "us_estimate_aed": 114928
+      },
+      {
+        "car": "2020 renault megane",
+        "known_model": false,
+        "asking_aed": 54500,
+        "us_estimate_aed": 94796
+      },
+      {
+        "car": "2020 rolls-royce cullinan",
+        "known_model": true,
+        "asking_aed": 1349999,
+        "us_estimate_aed": 1011013
+      },
+      {
+        "car": "2014 ford mustang",
+        "known_model": true,
+        "asking_aed": 21500,
+        "us_estimate_aed": 40574
+      },
+      {
+        "car": "2019 jaguar f-pace",
+        "known_model": true,
+        "asking_aed": 70000,
+        "us_estimate_aed": 67316
+      },
+      {
+        "car": "2019 land rover range rover sport",
+        "known_model": true,
+        "asking_aed": 159750,
+        "us_estimate_aed": 91414
+      },
+      {
+        "car": "2019 volkswagen beetle",
+        "known_model": true,
+        "asking_aed": 32000,
+        "us_estimate_aed": 105318
+      },
+      {
+        "car": "2018 toyota camry",
+        "known_model": true,
+        "asking_aed": 36999,
+        "us_estimate_aed": 64610
+      },
+      {
+        "car": "2024 opel grandland x",
+        "known_model": false,
+        "asking_aed": 79999,
+        "us_estimate_aed": 206595
+      },
+      {
+        "car": "2023 hyundai genesis",
+        "known_model": true,
+        "asking_aed": 115000,
+        "us_estimate_aed": 106230
+      },
+      {
+        "car": "2023 toyota rav 4",
+        "known_model": false,
+        "asking_aed": 95000,
+        "us_estimate_aed": 165317
+      },
+      {
+        "car": "2015 aston martin vanquish",
+        "known_model": true,
+        "asking_aed": 299000,
+        "us_estimate_aed": 312629
+      }
+    ]
+  }
+}
