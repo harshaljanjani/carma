@@ -12,6 +12,8 @@ from assistant.enrich import _llm_enrich, _regex_enrich, read_enriched
 from experiments.manifest import save
 
 GOLD = Path(__file__).resolve().parent / "gold" / "listings.json"
+UNUSED_GOLD = GOLD.with_name("unused_listings.json")
+RAW_CSV = CLEANED_CSV.with_name("raw_dataset.csv")
 FIELDS = ("color", "mileage_km", "price_aed")
 
 
@@ -52,10 +54,16 @@ def extract(rows, with_model):
 
 
 if __name__ == "__main__":
-    gold = {row["listing_id"]: row for row in json.loads(GOLD.read_text())["listings"]}
-    rows = [row for _, row in pd.read_csv(CLEANED_CSV).iterrows()]
+    unused = "unused" in sys.argv
+    if unused:
+        gold = {row["row"]: row for row in json.loads(UNUSED_GOLD.read_text())["listings"]}
+        table = pd.read_csv(RAW_CSV).fillna("").rename_axis("Listing_ID").reset_index()
+        rows = [row for _, row in table.iterrows() if row["Listing_ID"] in gold]
+    else:
+        gold = {row["listing_id"]: row for row in json.loads(GOLD.read_text())["listings"]}
+        rows = [row for _, row in pd.read_csv(CLEANED_CSV).iterrows()]
     results = []
-    for method in ("rules", "model", "shipped catalog"):
+    for method in ("rules", "model") if unused else ("rules", "model", "shipped catalog"):
         if method == "shipped catalog":
             extracted, sources = {int(k): v for k, v in read_enriched().items()}, {}
         else:
@@ -66,4 +74,6 @@ if __name__ == "__main__":
             results.append(result)
             print("  ", {k: v for k, v in result.items() if k not in ("errors", "method")})
             print("     ", [(e["listing_id"], e["expected"], e["got"]) for e in result["errors"]])
-    print(save("extraction", {"model": sys.argv[1] if len(sys.argv) > 1 else None}, results, ["openai"], [GOLD, CLEANED_CSV]))
+    files = [UNUSED_GOLD, RAW_CSV] if unused else [GOLD, CLEANED_CSV]
+    name = "extraction-unused" if unused else "extraction"
+    print(save(name, {"model": sys.argv[1] if len(sys.argv) > 1 else None}, results, ["openai"], files))

@@ -21,6 +21,7 @@ AUTOMOTIVE_COLORS = {
     "gunmetal grey", "space grey", "midnight black", "pearl black",
 }
 
+FINISHES = {"metallic", "pearl", "titanium"}
 COLOR_NORMALIZE = {"grey": "gray"}
 
 _COLOR_TERMS = sorted(_css_color_names() | AUTOMOTIVE_COLORS, key=len, reverse=True)
@@ -81,7 +82,8 @@ def find_bodies(text):
 
 
 def find_color(text):
-    return _first(COLOR_RE, text, COLOR_NORMALIZE)
+    found = find_colors(text)
+    return next((color for color in found if color not in FINISHES), None)
 
 
 def find_body(text):

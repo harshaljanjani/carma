@@ -1,0 +1,339 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T19:53:17+00:00",
+    "code_version": "1e4485c",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "unused_listings.json": "4709893e44dc0354",
+      "raw_dataset.csv": "df8e00d8728f3550"
+    },
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16"
+    }
+  },
+  "results": [
+    {
+      "method": "rules",
+      "field": "color",
+      "right": 24,
+      "wrong": 4,
+      "invented": 11,
+      "missed": 2,
+      "precision": 0.615,
+      "recall": 0.8,
+      "errors": [
+        {
+          "listing_id": 2,
+          "expected": null,
+          "got": "titanium"
+        },
+        {
+          "listing_id": 4,
+          "expected": null,
+          "got": "orange"
+        },
+        {
+          "listing_id": 11,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 19,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 24,
+          "expected": "white",
+          "got": null
+        },
+        {
+          "listing_id": 25,
+          "expected": "blue",
+          "got": "metallic"
+        },
+        {
+          "listing_id": 31,
+          "expected": "burgundy",
+          "got": "gray"
+        },
+        {
+          "listing_id": 32,
+          "expected": null,
+          "got": "red"
+        },
+        {
+          "listing_id": 36,
+          "expected": null,
+          "got": "silver"
+        },
+        {
+          "listing_id": 37,
+          "expected": "blue",
+          "got": "light blue"
+        },
+        {
+          "listing_id": 46,
+          "expected": null,
+          "got": "titanium"
+        },
+        {
+          "listing_id": 55,
+          "expected": "red",
+          "got": null
+        },
+        {
+          "listing_id": 73,
+          "expected": "brown",
+          "got": "linen"
+        },
+        {
+          "listing_id": 77,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 87,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 93,
+          "expected": null,
+          "got": "black"
+        },
+        {
+          "listing_id": 97,
+          "expected": null,
+          "got": "black"
+        }
+      ]
+    },
+    {
+      "method": "rules",
+      "field": "mileage_km",
+      "right": 42,
+      "wrong": 6,
+      "invented": 5,
+      "missed": 2,
+      "precision": 0.792,
+      "recall": 0.84,
+      "errors": [
+        {
+          "listing_id": 1,
+          "expected": 0,
+          "got": null
+        },
+        {
+          "listing_id": 2,
+          "expected": null,
+          "got": 100000
+        },
+        {
+          "listing_id": 4,
+          "expected": 18,
+          "got": 200000
+        },
+        {
+          "listing_id": 13,
+          "expected": null,
+          "got": 701
+        },
+        {
+          "listing_id": 14,
+          "expected": 17623,
+          "got": 17611
+        },
+        {
+          "listing_id": 24,
+          "expected": 150000,
+          "got": null
+        },
+        {
+          "listing_id": 46,
+          "expected": 34277,
+          "got": 100000
+        },
+        {
+          "listing_id": 47,
+          "expected": null,
+          "got": 105000
+        },
+        {
+          "listing_id": 74,
+          "expected": 69000,
+          "got": 150000
+        },
+        {
+          "listing_id": 78,
+          "expected": 17138,
+          "got": 200000
+        },
+        {
+          "listing_id": 88,
+          "expected": null,
+          "got": 100
+        },
+        {
+          "listing_id": 91,
+          "expected": null,
+          "got": 280
+        },
+        {
+          "listing_id": 96,
+          "expected": 100,
+          "got": 105000
+        }
+      ]
+    },
+    {
+      "method": "rules",
+      "field": "price_aed",
+      "right": 15,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 11,
+      "precision": 1.0,
+      "recall": 0.577,
+      "errors": [
+        {
+          "listing_id": 4,
+          "expected": 115750,
+          "got": null
+        },
+        {
+          "listing_id": 6,
+          "expected": 204999,
+          "got": null
+        },
+        {
+          "listing_id": 22,
+          "expected": 329000,
+          "got": null
+        },
+        {
+          "listing_id": 24,
+          "expected": 105000,
+          "got": null
+        },
+        {
+          "listing_id": 25,
+          "expected": 234999,
+          "got": null
+        },
+        {
+          "listing_id": 34,
+          "expected": 224999,
+          "got": null
+        },
+        {
+          "listing_id": 41,
+          "expected": 25000,
+          "got": null
+        },
+        {
+          "listing_id": 50,
+          "expected": 85000,
+          "got": null
+        },
+        {
+          "listing_id": 55,
+          "expected": 79000,
+          "got": null
+        },
+        {
+          "listing_id": 74,
+          "expected": 149999,
+          "got": null
+        },
+        {
+          "listing_id": 93,
+          "expected": 89900,
+          "got": null
+        }
+      ]
+    },
+    {
+      "method": "model",
+      "field": "color",
+      "right": 26,
+      "wrong": 4,
+      "invented": 1,
+      "missed": 0,
+      "precision": 0.839,
+      "recall": 0.867,
+      "errors": [
+        {
+          "listing_id": 25,
+          "expected": "blue",
+          "got": "metallic"
+        },
+        {
+          "listing_id": 31,
+          "expected": "burgundy",
+          "got": "crimson"
+        },
+        {
+          "listing_id": 37,
+          "expected": "blue",
+          "got": "light blue"
+        },
+        {
+          "listing_id": 73,
+          "expected": "brown",
+          "got": "havana"
+        },
+        {
+          "listing_id": 93,
+          "expected": null,
+          "got": "black"
+        }
+      ]
+    },
+    {
+      "method": "model",
+      "field": "mileage_km",
+      "right": 50,
+      "wrong": 0,
+      "invented": 1,
+      "missed": 0,
+      "precision": 0.98,
+      "recall": 1.0,
+      "errors": [
+        {
+          "listing_id": 42,
+          "expected": null,
+          "got": 0
+        }
+      ]
+    },
+    {
+      "method": "model",
+      "field": "price_aed",
+      "right": 24,
+      "wrong": 0,
+      "invented": 0,
+      "missed": 2,
+      "precision": 1.0,
+      "recall": 0.923,
+      "errors": [
+        {
+          "listing_id": 34,
+          "expected": 224999,
+          "got": null
+        },
+        {
+          "listing_id": 50,
+          "expected": 85000,
+          "got": null
+        }
+      ]
+    }
+  ]
+}

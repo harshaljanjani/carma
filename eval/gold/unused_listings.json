@@ -1,0 +1,547 @@
+{
+ "source": "raw_dataset.csv, listings the app does not use, repeated ads counted once",
+ "labelled_by": "language model reading each listing, before the extractor was run on them",
+ "checked_by_a_person": false,
+ "rules": [
+  "color is the exterior colour only; an interior, wheel, or edition name such as Black Badge does not count",
+  "mileage_km is the distance driven; a top speed, service limit, or warranty limit does not count",
+  "price_aed is a full cash price; a monthly instalment does not count",
+  "null means the listing does not say"
+ ],
+ "listings": [
+  {
+   "row": 0,
+   "color": null,
+   "mileage_km": 35711,
+   "price_aed": null
+  },
+  {
+   "row": 1,
+   "color": "black",
+   "mileage_km": 0,
+   "price_aed": null
+  },
+  {
+   "row": 2,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 3,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 4,
+   "color": null,
+   "mileage_km": 18,
+   "price_aed": 115750
+  },
+  {
+   "row": 5,
+   "color": "black",
+   "mileage_km": 77820,
+   "price_aed": 106000
+  },
+  {
+   "row": 6,
+   "color": null,
+   "mileage_km": 89000,
+   "price_aed": 204999
+  },
+  {
+   "row": 7,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 8,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 9,
+   "color": "white",
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 10,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 11,
+   "color": null,
+   "mileage_km": 1739,
+   "price_aed": null
+  },
+  {
+   "row": 12,
+   "color": "white",
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 13,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 14,
+   "color": null,
+   "mileage_km": 17623,
+   "price_aed": 249000
+  },
+  {
+   "row": 15,
+   "color": "white",
+   "mileage_km": 29520,
+   "price_aed": 46900
+  },
+  {
+   "row": 16,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 17,
+   "color": null,
+   "mileage_km": 17000,
+   "price_aed": null
+  },
+  {
+   "row": 18,
+   "color": null,
+   "mileage_km": 83212,
+   "price_aed": null
+  },
+  {
+   "row": 19,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 20,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 21,
+   "color": "white",
+   "mileage_km": 45000,
+   "price_aed": null
+  },
+  {
+   "row": 22,
+   "color": null,
+   "mileage_km": 37062,
+   "price_aed": 329000
+  },
+  {
+   "row": 23,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 24,
+   "color": "white",
+   "mileage_km": 150000,
+   "price_aed": 105000
+  },
+  {
+   "row": 25,
+   "color": "blue",
+   "mileage_km": 48377,
+   "price_aed": 234999
+  },
+  {
+   "row": 26,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 27,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 28,
+   "color": "black",
+   "mileage_km": 24280,
+   "price_aed": null
+  },
+  {
+   "row": 29,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 30,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 31,
+   "color": "burgundy",
+   "mileage_km": 113000,
+   "price_aed": null
+  },
+  {
+   "row": 32,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 33,
+   "color": "green",
+   "mileage_km": 6000,
+   "price_aed": null
+  },
+  {
+   "row": 34,
+   "color": "white",
+   "mileage_km": 73756,
+   "price_aed": 224999
+  },
+  {
+   "row": 35,
+   "color": "white",
+   "mileage_km": 48203,
+   "price_aed": 245900
+  },
+  {
+   "row": 36,
+   "color": null,
+   "mileage_km": 500,
+   "price_aed": 225000
+  },
+  {
+   "row": 37,
+   "color": "blue",
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 41,
+   "color": null,
+   "mileage_km": 83000,
+   "price_aed": 25000
+  },
+  {
+   "row": 42,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 43,
+   "color": "green",
+   "mileage_km": 79364,
+   "price_aed": 186999
+  },
+  {
+   "row": 44,
+   "color": null,
+   "mileage_km": 53000,
+   "price_aed": null
+  },
+  {
+   "row": 45,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 46,
+   "color": null,
+   "mileage_km": 34277,
+   "price_aed": 93000
+  },
+  {
+   "row": 47,
+   "color": "white",
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 48,
+   "color": "white",
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 49,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 50,
+   "color": null,
+   "mileage_km": 60123,
+   "price_aed": 85000
+  },
+  {
+   "row": 51,
+   "color": null,
+   "mileage_km": 260000,
+   "price_aed": null
+  },
+  {
+   "row": 52,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 53,
+   "color": null,
+   "mileage_km": 51000,
+   "price_aed": null
+  },
+  {
+   "row": 54,
+   "color": "gray",
+   "mileage_km": 26106,
+   "price_aed": 43000
+  },
+  {
+   "row": 55,
+   "color": "red",
+   "mileage_km": 40000,
+   "price_aed": 79000
+  },
+  {
+   "row": 56,
+   "color": "white",
+   "mileage_km": 138000,
+   "price_aed": null
+  },
+  {
+   "row": 57,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 58,
+   "color": null,
+   "mileage_km": 1194,
+   "price_aed": 165000
+  },
+  {
+   "row": 59,
+   "color": "black",
+   "mileage_km": 101982,
+   "price_aed": 35000
+  },
+  {
+   "row": 62,
+   "color": "black",
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 63,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 64,
+   "color": "white",
+   "mileage_km": 29041,
+   "price_aed": null
+  },
+  {
+   "row": 65,
+   "color": null,
+   "mileage_km": 160000,
+   "price_aed": null
+  },
+  {
+   "row": 66,
+   "color": "white",
+   "mileage_km": 74047,
+   "price_aed": 150000
+  },
+  {
+   "row": 67,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 69,
+   "color": null,
+   "mileage_km": 74000,
+   "price_aed": null
+  },
+  {
+   "row": 70,
+   "color": null,
+   "mileage_km": 4390,
+   "price_aed": null
+  },
+  {
+   "row": 71,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 72,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 73,
+   "color": "brown",
+   "mileage_km": 107636,
+   "price_aed": null
+  },
+  {
+   "row": 74,
+   "color": null,
+   "mileage_km": 69000,
+   "price_aed": 149999
+  },
+  {
+   "row": 76,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 77,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 78,
+   "color": null,
+   "mileage_km": 17138,
+   "price_aed": 179000
+  },
+  {
+   "row": 79,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 81,
+   "color": null,
+   "mileage_km": 15400,
+   "price_aed": null
+  },
+  {
+   "row": 83,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 84,
+   "color": null,
+   "mileage_km": 96245,
+   "price_aed": null
+  },
+  {
+   "row": 85,
+   "color": "red",
+   "mileage_km": 26130,
+   "price_aed": 69900
+  },
+  {
+   "row": 86,
+   "color": "white",
+   "mileage_km": 79000,
+   "price_aed": null
+  },
+  {
+   "row": 87,
+   "color": null,
+   "mileage_km": 128000,
+   "price_aed": null
+  },
+  {
+   "row": 88,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 89,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 90,
+   "color": "white",
+   "mileage_km": 139093,
+   "price_aed": 45000
+  },
+  {
+   "row": 91,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 92,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 93,
+   "color": null,
+   "mileage_km": 39000,
+   "price_aed": 89900
+  },
+  {
+   "row": 96,
+   "color": "white",
+   "mileage_km": 100,
+   "price_aed": null
+  },
+  {
+   "row": 97,
+   "color": null,
+   "mileage_km": 78000,
+   "price_aed": null
+  },
+  {
+   "row": 98,
+   "color": null,
+   "mileage_km": null,
+   "price_aed": null
+  },
+  {
+   "row": 99,
+   "color": "black",
+   "mileage_km": 73361,
+   "price_aed": 190000
+  }
+ ]
+}
