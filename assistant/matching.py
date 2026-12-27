@@ -18,7 +18,8 @@ MAKE_ALIASES = {
     "جينيسيس": "genesis", "همر": "hummer", "هيونداي": "hyundai", "إنفينيتي": "infiniti", "انفينيتي": "infiniti",
     "جاكوار": "jaguar", "جاغوار": "jaguar", "جيب": "jeep", "كيا": "kia", "لامبورغيني": "lamborghini",
     "لاند روفر": "land rover", "رنج روفر": "land rover", "لكزس": "lexus", "لينكولن": "lincoln",
-    "مازيراتي": "maserati", "لوكسوس": "lexus", "ليكزس": "lexus", "مازدا": "mazda", "ماكلارين": "mclaren", "مرسيدس": "mercedes-benz", "ميني": "mini",
+    "مازيراتي": "maserati", "لوكسوس": "lexus", "ليكزس": "lexus", "ليكسز": "lexus", "لكسز": "lexus",
+    "ليكسوس": "lexus", "هامر": "hummer", "مكلارين": "mclaren", "اوبل": "opel", "فولكس": "volkswagen", "مازدا": "mazda", "ماكلارين": "mclaren", "مرسيدس": "mercedes-benz", "ميني": "mini",
     "ميتسوبيشي": "mitsubishi", "نيسان": "nissan", "أوبل": "opel", "بيجو": "peugeot", "بورش": "porsche",
     "رينو": "renault", "رولز رويس": "rolls-royce", "تويوتا": "toyota", "فولكس واجن": "volkswagen", "فولفو": "volvo",
 }

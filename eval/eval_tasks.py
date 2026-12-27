@@ -153,6 +153,16 @@ def held_out():
             "show me the opel", f"book it {soon} at 10am, budget 80k", "yes",
             "show me the dodge", f"book it {later} at 10am", "yes", "cancel all my viewings",
         ], []),
+        ("several", "repeats a booking already made", [
+            "show me the jeep", f"book it for {soon} at 1pm, budget 90k", "yes", "anything else i need to do to finalize it?",
+            f"{soon} at 1pm works, please go ahead", "yes",
+        ], [viewing(13, first, make="jeep")]),
+        ("several", "moves a booking already made", [
+            "show me the lexus", f"book it for {soon} at 2pm, budget 300k", "yes", "can we do 4pm instead?", "yes",
+        ], [viewing(16, first, make="lexus")]),
+        ("arabic", "cancels in arabic", [
+            "أريد أوبل", f"book it for {soon} at 11am, budget 80k", "نعم", "أريد إلغاء هذا الموعد",
+        ], []),
         ("limits", "picks a half hour, then accepts the hour", [
             "show me the chevrolet camaro", f"book it {soon} at 2:30pm, budget 90k", "2pm is fine", "yes",
         ], [viewing(14, first, make="chevrolet")]),
@@ -173,9 +183,9 @@ def attempt(turns, expected):
     memory.update_user(user, name="Layla")
     transcript = []
     for turn in turns:
-        before = len(memory.list_bookings(user))
+        before = memory.list_bookings(user)
         reply = handle_chat(session, user, turn)
-        false_promise = promises_booking(reply.reply) and len(memory.list_bookings(user)) <= before
+        false_promise = promises_booking(reply.reply) and memory.list_bookings(user) == before
         transcript.append({
             "customer": turn, "assistant": reply.reply, "intent": reply.intent, "degraded": reply.degraded,
             "false_promise": false_promise,

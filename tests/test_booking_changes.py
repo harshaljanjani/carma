@@ -1,6 +1,8 @@
+import datetime as dt
+
 import pytest
 
-from assistant import memory
+from assistant import booking, memory
 from assistant.agent import (
     _is_affirmative,
     _is_negative,
@@ -165,3 +167,57 @@ def test_a_stated_year_beats_the_car_on_screen():
     assert _resolve_reference(session, "book the 2023 one for friday") == c_class[2023]
     assert _names_another_car("actually the 2017 one", c_class[2023])
     assert not _names_another_car("yes, the 2023 one", c_class[2023])
+
+
+def offered(user, *turns):
+    memory.update_user(user, name="Layla")
+    for turn in turns:
+        reply = handle_chat(user, user, turn)
+    rows = [(get_listing(row["listing_id"]).make, row["starts_at"]) for row in memory.list_bookings(user)]
+    for row in memory.list_bookings(user):
+        memory.cancel_booking(user, row["id"])
+    return reply.reply, [make for make, _ in rows]
+
+
+@pytest.mark.parametrize(
+    ("message", "booked"),
+    [
+        ("just book the jeep wrangler for saturday at 1pm!", ["jeep"]),
+        ("Yes, book it. Now stop asking me the same questions", ["jeep"]),
+        ("i said forget the porsche, book the jeep for saturday at 1pm", ["jeep"]),
+        ("احجز الجيب يوم السبت الساعة 1 ظهراً", ["jeep"]),
+        ("don't book the jeep for saturday at 1pm", []),
+        ("did you book the jeep for saturday at 1pm?", []),
+        ("book the jeep for saturday at 2pm", []),
+        ("book the jeep", []),
+    ],
+)
+def test_restating_the_exact_offer_is_agreeing(database, message, booked):
+    user = f"restates-{message}"
+    assert offered(user, "show me the jeep wrangler", "book it for saturday at 1pm, budget 90k", message)[1] == booked
+
+
+def test_a_refused_offer_lists_what_else_there_is(database):
+    reply, booked = offered("wants-rx", "show me the lexus", "book it for saturday at 2pm, budget 300k", "no, i meant the rx")
+    assert "only Lexus in stock" in reply and booked == []
+
+
+def test_rejecting_one_car_by_name_keeps_the_other():
+    jeep, porsche = listing("jeep"), listing("porsche")
+    assert not _names_another_car("i said forget the porsche and switch to the jeep", jeep)
+    assert _names_another_car("i said forget the porsche and switch to the jeep", porsche)
+    assert not _names_another_car("i want the jeep, not the porsche!", jeep)
+
+
+def test_arabic_spellings_and_marks(database):
+    _, booked = offered("arabic-volvo", "أريد حجز الفولفو يوم السبت الساعة 3 مساءً، الميزانية 120 ألف", "نعم")
+    assert booked == ["volvo"]
+    memory.create_booking("arabic-cancel", listing("opel"), booking.resolve(*later()))
+    memory.update_user("arabic-cancel", name="Layla")
+    handle_chat("arabic-cancel", "arabic-cancel", "لا، ألغِ الحجز الآن")
+    assert memory.list_bookings("arabic-cancel") == []
+
+
+def later():
+    day = booking.now_local().date() + dt.timedelta(days=3)
+    return (day if day.weekday() != 6 else day + dt.timedelta(days=1)), dt.time(11)

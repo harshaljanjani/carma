@@ -9,6 +9,8 @@ from .privacy import mask_phones
 from .schemas import Listing
 from .text import tokens
 
+SPELLED_IN_CAPITALS = {"bmw", "gmc", "mg"}
+
 
 @lru_cache(maxsize=1)
 def enriched():
@@ -45,6 +47,14 @@ def all_listings():
 
 def get_listing(listing_id):
     return catalog().get(int(listing_id))
+
+
+def car_name(listing_id):
+    listing = get_listing(listing_id)
+    if listing is None:
+        return "car no longer listed"
+    make = listing.make.upper() if listing.make in SPELLED_IN_CAPITALS else listing.make.title()
+    return f"{listing.year} {make} {listing.model.title()}"
 
 
 def summary_text(listing_id):

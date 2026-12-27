@@ -4,7 +4,7 @@ import re
 
 from . import booking, memory
 from .config import ALL_DAYS, CURRENCY, MAX_RESULTS
-from .data import all_listings, get_listing, summary_text
+from .data import all_listings, car_name, get_listing, summary_text
 from .grounding import checked
 from .guardrails import decline_for
 from .llm import LLMError, stream_complete, structured
@@ -29,12 +29,14 @@ ORDINALS = {
 
 YEAR_ONE = re.compile(r"\bthe ((?:19|20)\d\d)\b", re.I)
 NUMBER_ONE = re.compile(r"^\W*one\W*$|\b(number|option|car|listing) (one|1)\b|#1\b")
-ARABIC_YES = {"نعم", "أيوه", "ايوه", "أيوا", "ايوا", "أكيد", "اكيد", "تمام", "موافق", "موافقة", "تأكيد", "تاكيد", "أكد", "اكد"}
+ARABIC_MARKS = re.compile("[\u064b-\u0652\u0640]")
+ARABIC_YES = {"تأكدوا", "أكدوا", "اكدوا", "نعم", "أيوه", "ايوه", "أيوا", "ايوا", "أكيد", "اكيد", "تمام", "موافق", "موافقة", "تأكيد", "تاكيد", "أكد", "اكد"}
 ARABIC_NO = {"لا", "كلا", "إلغاء", "الغاء", "ألغ", "الغي"}
 UNSURE = re.compile(
     r"\b(wait|hold (on|up)|not sure|maybe|might|impossible|can'?t make it|if i|before i|should i|incorrect)\b", re.I
 )
 SHORT_REPLY = 6
+NO_TRIM = ("other", "standard")
 ONLY_CAR = re.compile(r"\b(it|its|it's|this|that)\b", re.I)
 MISTAKEN_REFUSALS = ("competitor", "non_automotive", None)
 
@@ -127,8 +129,8 @@ BOOKING_SYSTEM = (
 
 def _detect_budget(message):
     text = re.sub(r"\d[\d,\.]*\s*(?:km|kms|kilomet\w*)\b", " ", message.lower())
-    text = text.replace(",", "")
-    m = re.search(r"(\d+(?:\.\d+)?)\s*k\b", text)
+    text = text.replace(",", "").translate(booking.ARABIC_DIGITS)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:k|ألف|الف)\b", text)
     if m:
         return int(float(m.group(1)) * 1000)
     m = re.search(r"(?:aed|dhs|\$|usd|budget|under|below|up to|around)\D{0,4}(\d{4,7})", text)
@@ -187,8 +189,17 @@ def _resolve_reference(session, phrase):
     return None
 
 
+def _trim(listing):
+    return "" if listing.trim in NO_TRIM else listing.trim or ""
+
+
+def _full_name(listing):
+    trim = _trim(listing)
+    return f"{car_name(listing.listing_id)} {trim.upper() if len(trim) <= 4 else trim.title()}".strip()
+
+
 def _listing_facts(listing):
-    parts = [f"id={listing.listing_id}", f"{listing.year} {listing.make} {listing.model} {listing.trim}"]
+    parts = [f"id={listing.listing_id}", f"{listing.year} {listing.make} {listing.model} {_trim(listing)}".strip()]
     if listing.color:
         parts.append(f"colour {listing.color}")
     if listing.body_type:
@@ -221,7 +232,7 @@ def _heuristic_intent(session, message):
         return IntentClassification(intent="out_of_scope", refusal_category="code_writing")
     if not _is_browse_request(message) and any(p in text for p in ["my name", "about me", "my profile", "my budget", "remember me", "my details", "member since", "how long have i", "what did i like", "did i book", "did you book", "my booking", "my viewing", "which car did"]):
         return IntentClassification(intent="chitchat")
-    if any(w in text for w in ["cancel", "remove booking", "delete booking", "my bookings", "my viewings",
+    if CANCEL_ARABIC.search(text) or any(w in text for w in ["cancel", "remove booking", "delete booking", "my bookings", "my viewings",
                                "show my booking", "view booking", "list booking", "my appointment"]):
         return IntentClassification(intent="manage_bookings")
     if any(w in text for w in ["book", "viewing", "test drive", "schedule", "appointment"]):
@@ -331,27 +342,18 @@ def _compose_stream(session, message, context, fallback):
 
 
 def handle_chat(session_id, user_id, message):
-    session = memory.load_session(session_id, user_id)
-    plan = _plan(session, user_id, message)
-    if plan["context"] is not None:
-        body = _compose(session, message, plan["context"], plan["fallback"])
-    else:
-        body = plan["fallback"]
-    reply = plan["prefix"] + body
-    session.add("assistant", reply)
-    memory.save_session(session)
-    return ChatResponse(
-        reply=reply, intent=plan["intent"], listings=plan["listings"], bookings=plan.get("bookings", []),
-        user=memory.get_profile(user_id).name, degraded=session.degraded,
-    )
+    events = list(stream_chat(session_id, user_id, message))
+    final = {key: value for key, value in events[-1].items() if key != "type"}
+    return ChatResponse(reply="".join(event["text"] for event in events[:-1]), **final)
 
 
 def stream_chat(session_id, user_id, message):
+    message = ARABIC_MARKS.sub("", message)
     session = memory.load_session(session_id, user_id)
     plan = _plan(session, user_id, message)
     accumulated = plan["prefix"]
-    if plan["prefix"]:
-        yield {"type": "token", "text": plan["prefix"]}
+    if accumulated:
+        yield {"type": "token", "text": accumulated}
     if plan["context"] is not None:
         for chunk in _compose_stream(session, message, plan["context"], plan["fallback"]):
             accumulated += chunk
@@ -394,6 +396,8 @@ def _plan(session, user_id, message):
     elif booked:
         pending = None
     elif intent == "manage_bookings" and session.last_results and _provides_slot(message) and not CANCEL.search(message):
+        intent = "booking_lead"
+    if intent in ("inventory_query", "chitchat") and BOOKS.search(message) and _provides_slot(message):
         intent = "booking_lead"
     if pending and pending.get("stage") in ("name", "qualify"):
         swapping = bool(pending.get("listing_id")) and _names_another_car(message, pending["listing_id"])
@@ -443,7 +447,9 @@ def _profile_context(profile):
     if liked:
         parts.append(f"Cars they liked: {', '.join(liked)}.")
     if profile.viewings:
-        parts.append(f"Past viewing bookings: {'; '.join(profile.viewings)}.")
+        parts.append(f"Viewings booked now: {'; '.join(profile.viewings)}.")
+    else:
+        parts.append("They have no viewing booked now, so never say that one is booked or still stands.")
     parts.append(
         "You may answer questions about the user's own name, membership, budget, saved preferences, "
         "liked cars, and past viewings using only these stored details; never invent details."
@@ -530,15 +536,13 @@ def _plan_inventory(session, user_id, message, classification):
 def _user_bookings(user_id):
     rows = []
     for item in memory.list_bookings(user_id):
-        listing = get_listing(item["listing_id"])
-        car = _car_name(listing) if listing else "A car no longer listed"
-        rows.append({"id": item["id"], "listing_id": item["listing_id"], "car": car,
+        rows.append({"id": item["id"], "listing_id": item["listing_id"], "car": car_name(item["listing_id"]),
                      "when": booking.describe(item["starts_at"])})
     return rows
 
 
 def _car_name(listing):
-    return f"{listing.year} {listing.make.title()} {listing.model.title()}"
+    return car_name(listing.listing_id)
 
 
 def _bookings_to_cancel(message, booked):
@@ -555,8 +559,14 @@ def _bookings_to_cancel(message, booked):
     return booked if len(booked) == 1 else []
 
 
+CANCEL_ARABIC = re.compile(r"\b(?:[أاإ]لغ(?:اء|ي|ى|وا)?|احذف)\b")
 CANCEL = re.compile(
-    r"\b(cancel|remove|delete|drop|unbook|scrap|ditch|wipe)\b|إلغاء|الغاء|ألغي|الغي|إلغي|احذف", re.I
+    r"\b(cancel|remove|delete|drop|unbook|scrap|ditch|wipe)\b|\b[أاإ]لغ(?:اء|ي|ى|وا)?\b|احذف", re.I
+)
+BOOKS = re.compile(r"\b(book|reserve|schedule|arrange)\b|\b(?:ا|أ|ن|ت)?حجز", re.I)
+REJECTS = re.compile(
+    r"\b(?:forget|not|instead of|rather than|cancel|skip|drop|no|don'?t (?:book|want|like)|بدل(?:ا)? (?:من|عن)|احذف|[أاإ]لغ)\s+"
+    r"(?:about\s+)?(?:the\s+|that\s+|a\s+|حجز\s+)?([\w-]+(?:\s+[\w-]+)?)", re.I
 )
 SWAP = re.compile(r"\b(instead|rather|switch|swap|change)\b|بدل", re.I)
 MOVE = re.compile(r"\b(instead|back to|switch|move|change|reschedule|push|shift|make it|try)\b|غير|نقل", re.I)
@@ -628,7 +638,7 @@ def _references_car(session, message):
 def _is_negative(message):
     text = message.strip().lower()
     return bool(re.search(
-        r"\b(no|nope|nah|cancel|don'?t|stop|never ?mind|scratch (that|it|the)|hold off|call (it|that|this|the \w+) off|"
+        r"\b(no|nope|nah|cancel|don'?t|stop(?! (?:asking|wasting|repeating|guessing))|never ?mind|scratch (that|it|the)|hold off|call (it|that|this|the \w+) off|"
         r"changed my mind|forget (it|that|the|about))\b|not (yet|now|really)", text
     )) or bool(
         ARABIC_NO & set(re.findall(r"\w+", text))
@@ -686,13 +696,13 @@ def _plan_booking(session, user_id, message):
         return {"intent": "booking_lead", "listings": [], "prefix": prefix, "context": None, "fallback": text} | extra
 
     if lid is None:
-        query = _extract_filter(session, message)
-        options = [get_listing(other) for other in sorted(others)[:MAX_RESULTS]]
+        options = [get_listing(other) for other in sorted(others or _named_cars(message))[:MAX_RESULTS]]
+        query = FilterQuery() if options else _extract_filter(session, message)
         if not options and query.has_filter:
             options = search_results(query)
         if len(options) == 1:
             lid = options[0].listing_id
-        elif not query.has_filter and len(session.last_results) == 1:
+        elif not options and not query.has_filter and len(session.last_results) == 1:
             lid = session.last_results[0]
         elif options:
             session.last_results = [option.listing_id for option in options]
@@ -707,10 +717,10 @@ def _plan_booking(session, user_id, message):
             return ask("I'd be glad to book a viewing, but I need to know which specific car. "
                        "Which make and model would you like to see, or shall I show you our inventory?")
 
-    if stage == "confirm" and _is_negative(message):
+    if stage == "confirm" and _is_negative(message) and not _restates(message, get_listing(lid)):
         session.pending = None
         return {"intent": "booking_lead", "listings": [], "prefix": prefix, "context": None,
-                "fallback": "No problem, I won't book that. Anything else I can help with?"}
+                "fallback": f"No problem, I won't book that. {_alternatives(get_listing(lid))}"}
 
     session.last_results = [lid]
     listing = get_listing(lid)
@@ -736,7 +746,8 @@ def _plan_booking(session, user_id, message):
 
     when = booking.describe(start)
     agreed = pending.get("date") == date.isoformat() and pending.get("time") == time.isoformat()
-    if not (stage == "confirm" and agreed and _is_affirmative(message) and _matches_offer(message, listing, start)):
+    said_yes = _is_affirmative(message) and _matches_offer(message, listing, start) or _restates(message, listing, start)
+    if not (stage == "confirm" and agreed and said_yes):
         if booked:
             question = f"Shall I move your {_car_name(listing)} viewing from {booking.describe(current)} to {when}?"
         else:
@@ -755,6 +766,14 @@ def _plan_booking(session, user_id, message):
                         "shortly. Is there anything else you'd like to know?"}
 
 
+def _alternatives(listing):
+    same_make = [other for other in all_listings() if other.make == listing.make and other.listing_id != listing.listing_id]
+    if not same_make:
+        return f"The {_car_name(listing)} is the only {_car_name(listing).split()[1]} in stock. Would another make do?"
+    names = ", ".join(_car_name(other) for other in same_make[:MAX_RESULTS])
+    return f"Other cars of that make: {names}. Would you like to see one, or something else?"
+
+
 def _named_cars(message):
     query = parse_query(message)
     if not query.make and not query.model:
@@ -762,8 +781,15 @@ def _named_cars(message):
     return {listing.listing_id for listing in search_results(query, limit=len(all_listings()))}
 
 
+def _without_rejected(message):
+    return REJECTS.sub(lambda match: " " if _named_cars(match.group(1)) else match.group(0), message)
+
+
 def _other_cars(message, listing_id):
-    named, current = _named_cars(message), get_listing(listing_id)
+    wanted = _without_rejected(message)
+    named, current = _named_cars(wanted), get_listing(listing_id)
+    if wanted != message and not named:
+        return set()
     if listing_id not in named:
         return named or _other_years(message, listing_id)
     others = {lid for lid in named if get_listing(lid).make != current.make}
@@ -785,6 +811,18 @@ def _matches_offer(message, listing, start):
     )
 
 
+def _restates(message, listing, start=None):
+    wanted = _without_rejected(message)
+    times, days = set(booking.find_times(wanted)), set(booking.find_weekdays(wanted))
+    return (
+        bool(BOOKS.search(wanted)) and not _is_negative(wanted) and not UNSURE.search(wanted)
+        and "?" not in message and "؟" not in message
+        and {get_listing(lid).make for lid in _named_cars(wanted)} == {listing.make}
+        and len(times) == 1 and len(days) == 1
+        and (start is None or _matches_offer(wanted, listing, start))
+    )
+
+
 def _shown_listing(session, listing_id):
     return listing_id if listing_id in session.last_results else None
 
@@ -802,7 +840,7 @@ def _slot(message, details, pending):
 def _describe(listing):
     if listing is None:
         return "I don't have that car on hand anymore. Would you like to see other options?"
-    bits = [f"The {listing.year} {listing.make.title()} {listing.model.title()} ({listing.trim})"]
+    bits = [f"The {_full_name(listing)}"]
     if listing.color:
         bits.append(f"is {listing.color}")
     if listing.mileage_km is not None:
@@ -824,6 +862,6 @@ def _list_reply(results):
         if l.mileage_km is not None:
             extra.append(f"{l.mileage_km:,} km")
         tail = f" ({', '.join(extra)})" if extra else ""
-        lines.append(f"- {l.year} {l.make.title()} {l.model.title()} {l.trim}{tail}")
-    lines.append("Would you like more detail on any of these, or to book a viewing?")
+        lines.append(f"- {_full_name(l)}{tail}")
+    lines.append("\nWould you like more detail on any of these, or to book a viewing?")
     return "\n".join(lines)

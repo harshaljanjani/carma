@@ -10,6 +10,7 @@ PROMISE = re.compile(
     r"\b(?:you(?:'re| are) (?:all )?(?:booked|set)|i(?:'ve| have) (?:booked|scheduled|confirmed|arranged)|"
     r"i(?:'ll| will) (?:now |go ahead and |proceed to )?(?:book|schedule|arrange|confirm)|"
     r"(?:viewing|booking|appointment) (?:is|has been) (?:now )?(?:booked|confirmed|scheduled)|"
+    r"(?:viewing|booking|appointment)\b[^.!?]{0,60}\b(?:remains|is still|stays) (?:booked|on|set|confirmed|scheduled)|"
     r"proceed to book|team will (?:contact|confirm|reach))",
     re.I,
 )
