@@ -1,7 +1,17 @@
 import pytest
 
-from assistant.agent import _is_affirmative, _is_negative, _names_another_car, _plan_inventory
-from assistant.data import all_listings
+from assistant import memory
+from assistant.agent import (
+    _is_affirmative,
+    _is_negative,
+    _names_another_car,
+    _plan_booking,
+    _plan_inventory,
+    _plan_manage_bookings,
+    _resolve_reference,
+    handle_chat,
+)
+from assistant.data import all_listings, get_listing
 from assistant.memory import Session
 from assistant.schemas import IntentClassification
 
@@ -31,3 +41,127 @@ def test_it_means_the_only_car_on_screen(database, message, stays):
     session = Session("only-car", "only-car", last_results=[listing("maserati")])
     plan = _plan_inventory(session, "only-car", message, IntentClassification(intent="inventory_query"))
     assert ([car.make for car in plan["listings"]] == ["maserati"]) is stays
+
+
+def book(user, session, make="jeep", when="friday at 1pm"):
+    memory.update_user(user, name="Layla")
+    for message in (f"show me the {make}", f"book it for {when}, budget 90k", "yes"):
+        handle_chat(session, user, message)
+    return memory.list_bookings(user)
+
+
+def test_booking_the_same_viewing_again_changes_nothing(database):
+    first = book("again", "again")
+    for message in ("book it for friday at 1pm", "book the jeep friday 1pm", "yes"):
+        reply = handle_chat("again", "again", message)
+        assert "Someone else" not in reply.reply
+    assert len(first) == 1 and memory.list_bookings("again") == first
+
+
+def test_a_new_time_moves_the_viewing(database):
+    first = book("moves", "moves", "volvo")
+    reply = handle_chat("moves", "moves", "book it for 4pm instead")
+    assert "Shall I move" in reply.reply
+    handle_chat("moves", "moves", "yes")
+    after = memory.list_bookings("moves")
+    assert len(after) == 1
+    assert (after[0]["starts_at"] - first[0]["starts_at"]).total_seconds() == 3 * 3600
+
+
+def test_a_move_to_a_taken_slot_keeps_the_old_viewing(database):
+    mine = book("keeps", "keeps", "hummer", "friday at 1pm")
+    book("rival", "rival", "hummer", "friday at 3pm")
+    with pytest.raises(memory.SlotTaken):
+        theirs = memory.list_bookings("rival")[0]["starts_at"]
+        memory.create_booking("keeps", mine[0]["listing_id"], theirs, instead_of=mine[0]["id"])
+    assert memory.list_bookings("keeps") == mine
+
+
+def test_arabic_cancellation(database):
+    book("arabic", "arabic", "opel")
+    plan = _plan_manage_bookings(Session("arabic", "arabic"), "arabic", "أريد إلغاء الموعد")
+    assert "cancelled" in plan["fallback"] and not memory.list_bookings("arabic")
+
+
+@pytest.mark.parametrize(
+    ("message", "booked"),
+    [
+        ("yes", True),
+        ("yes, the volvo on friday at 10am", True),
+        ("let's book the volvo for friday at 3pm instead", False),
+        ("yes, the jeep", False),
+        ("yes the 2025 volvo please", False),
+        ("ok, saturday then", False),
+    ],
+)
+def test_only_what_was_read_back_is_booked(database, message, booked):
+    user = f"exact-{message}"
+    memory.update_user(user, name="Layla")
+    for turn in ("show me the volvo", "book it for friday at 10am, budget 90k", message):
+        handle_chat(user, user, turn)
+    rows = memory.list_bookings(user)
+    assert bool(rows) is booked
+    for row in rows:
+        memory.cancel_booking(user, row["id"])
+
+
+def test_arabic_switch_to_another_car(database):
+    porsche = listing("porsche")
+    assert _names_another_car("لا، احذف حجز البورش. ابدأ بحجز الجيب للجمعة", porsche)
+    assert not _names_another_car("نعم، البورش", porsche)
+    assert not _names_another_car("is the porsche better than the jeep?", porsche)
+
+
+@pytest.mark.parametrize(
+    ("message", "agrees"),
+    [
+        ("yes please", True),
+        ("okay", True),
+        ("perfect, book it", True),
+        ("YES!! see you there, is there parking?", True),
+        ("Okay, I'll hold off on the booking since I'm still thinking about the price", False),
+        ("Actually, scratch that booking, I have a dentist appointment", False),
+        ("maybe we should call the booking off? here is my budget", False),
+        ("okay so does it have a sunroof and leather seats inside", False),
+        ("wait, is that the right one?", False),
+    ],
+)
+def test_what_counts_as_agreeing(message, agrees):
+    assert _is_affirmative(message) is agrees
+
+
+@pytest.mark.parametrize(
+    ("phrase", "year"),
+    [
+        ("the 2023 one", 2023),
+        ("book the 2017 one", 2017),
+        ("the first one", 2019),
+        ("one", 2019),
+        ("option one", 2019),
+        ("the second one", 2017),
+        ("the cheaper one", None),
+        ("a different one", None),
+        ("the fifth one", None),
+    ],
+)
+def test_which_car_is_meant(phrase, year):
+    cars = [next(x for x in all_listings() if x.model.lower() == "c-class" and x.year == y) for y in (2019, 2017, 2023)]
+    session = Session("s", "u", last_results=[car.listing_id for car in cars])
+    found = _resolve_reference(session, phrase)
+    assert (get_listing(found).year if found else None) == year
+
+
+def test_two_cars_of_the_same_year_are_both_offered(database):
+    c_class = [x.listing_id for x in all_listings() if x.model.lower() == "c-class" and x.year == 2019]
+    session = Session("s", "year-asker", last_results=[34], pending={"listing_id": 34, "stage": "confirm"})
+    plan = _plan_booking(session, "year-asker", "actually the 2019 one")
+    assert [x.listing_id for x in plan["listings"]] == c_class
+
+
+def test_a_stated_year_beats_the_car_on_screen():
+    c_class = {x.year: x.listing_id for x in all_listings() if x.model.lower() == "c-class" and x.year != 2020}
+    session = Session("s", "u", last_results=[c_class[2023]])
+    assert _resolve_reference(session, "book the 2017 one for friday") == c_class[2017]
+    assert _resolve_reference(session, "book the 2023 one for friday") == c_class[2023]
+    assert _names_another_car("actually the 2017 one", c_class[2023])
+    assert not _names_another_car("yes, the 2023 one", c_class[2023])

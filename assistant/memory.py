@@ -112,10 +112,14 @@ def add_liked(user_id, listing_id):
         )
 
 
-def create_booking(user_id, listing_id, starts_at, budget_aed=None, requirements=None):
+def create_booking(user_id, listing_id, starts_at, budget_aed=None, requirements=None, instead_of=None):
     try:
         with connect() as conn:
             _ensure_user(conn, user_id)
+            if instead_of:
+                conn.execute(
+                    "UPDATE bookings SET cancelled_at = now() WHERE id = %s AND user_id = %s", (instead_of, user_id)
+                )
             row = conn.execute(
                 "INSERT INTO bookings (user_id, listing_id, starts_at, budget_aed, requirements) "
                 "VALUES (%s, %s, %s, %s, %s) RETURNING id",

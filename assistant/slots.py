@@ -35,6 +35,11 @@ ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 _ARABIC_CLOCK = re.compile(rf"(\d{{1,2}}(?::\d{{2}})?)\s*(?:ال|بال)?({'|'.join(ARABIC_HALVES)})")
 
 
+_WEEKDAY = re.compile(rf"\b({'|'.join(WEEKDAYS)})s?\b")
+_SLOT = rf"(?:on |at |the )?(?:(?:{'|'.join(WEEKDAYS)})(?: at)? ?)?(?:\d{{1,2}}(?::\d{{2}})? ?(?:am|pm))?"
+REPLACED = re.compile(rf"\b(?:instead of|rather than|not) {_SLOT}|\bfrom {_SLOT}(?= ?to\b)")
+
+
 def _in_english(text):
     text = text.lower().translate(ARABIC_DIGITS)
     for phrase, english in ARABIC_DATES.items():
@@ -63,10 +68,12 @@ def find_date(text, today, earlier=None):
         return today
     if re.search(r"\b(next day|following day|day after)\b", text):
         return (earlier or today) + dt.timedelta(days=1)
-    for index, name in enumerate(WEEKDAYS):
-        if re.search(rf"\b{name}s?\b", text):
-            return today + dt.timedelta(days=(index - today.weekday()) % 7 or 7)
-    return None
+    named = find_weekdays(text)
+    return today + dt.timedelta(days=(named[-1] - today.weekday()) % 7 or 7) if named else None
+
+
+def find_weekdays(text):
+    return [WEEKDAYS.index(match.group(1)) for match in _WEEKDAY.finditer(REPLACED.sub(" ", _in_english(text)))]
 
 
 def _date(year, month, day):
@@ -77,12 +84,17 @@ def _date(year, month, day):
 
 
 def find_time(text):
-    text = _in_english(text)
-    if re.search(r"\bnoon\b", text):
-        return dt.time(12)
-    match = _CLOCK.search(text)
-    if not match:
-        return None
+    times = find_times(text)
+    return times[-1] if times else None
+
+
+def find_times(text):
+    text = re.sub(r"\b(?:12 )?noon\b", "12 pm", _in_english(text))
+    found = (_time(match) for match in _CLOCK.finditer(REPLACED.sub(" ", text)))
+    return [time for time in found if time]
+
+
+def _time(match):
     hour, minute, half, hour24, minute24 = match.groups()
     if half is None:
         return dt.time(int(hour24), int(minute24))

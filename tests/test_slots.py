@@ -74,3 +74,20 @@ def test_arabic_days_and_times(text, days, hour):
     wednesday = dt.date(2026, 12, 16)
     assert find_date(text, wednesday) == (wednesday + dt.timedelta(days=days) if days else None)
     assert find_time(text) == dt.time(hour)
+
+
+@pytest.mark.parametrize(
+    ("text", "weekday", "hour"),
+    [
+        ("10am is a disaster, let's do 3pm on friday", 4, 15),
+        ("friday at 3pm instead of 10am", 4, 15),
+        ("saturday rather than friday", 5, None),
+        ("open fridays or leave it to monday? friday 10am then", 4, 10),
+        ("friday at noon", 4, 12),
+        ("any time from friday 10am", 4, 10),
+        ("move it from friday 10am to saturday 1pm", 5, 13),
+    ],
+)
+def test_the_last_choice_counts_and_replaced_ones_do_not(text, weekday, hour):
+    assert find_date(text, TODAY).weekday() == weekday
+    assert find_time(text) == (dt.time(hour) if hour else None)

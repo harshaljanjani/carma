@@ -34,20 +34,33 @@ def promises_booking(text):
     return bool(PROMISE.search(text))
 
 
-def checked(chunks, facts):
+def denies_stock(text, makes):
+    named = "|".join(re.escape(make) for make in makes)
+    return bool(named) and bool(re.search(
+        rf"\b(?:(?:don't|do not|doesn't|does not) (?:currently |actually )?(?:have|stock|carry|list|include) "
+        rf"(?:a |an |any )|(?:there (?:is|are)|have) no )(?:{named})s?\b"
+        r"(?=\W*(?:$|listings?\b|listed|cars?\b|vehicles?\b|models?\b|available|in\b|right|at\b|,|\.|!))"
+        r"(?!\W*(?:listings?|cars?|vehicles?|models?)?\W*(?:from|after|before|under|with|newer|older|below|that)\b)",
+        text.replace("’", "'"), re.I,
+    ))
+
+
+def checked(chunks, facts, makes=()):
     waiting = ""
     for chunk in chunks:
         waiting += chunk
         end = SENTENCE_END.search(waiting)
         while end:
-            yield _verdict(waiting[: end.end()], facts)
+            yield _verdict(waiting[: end.end()], facts, makes)
             waiting = waiting[end.end() :]
             end = SENTENCE_END.search(waiting)
     if waiting.strip():
-        yield _verdict(waiting, facts)
+        yield _verdict(waiting, facts, makes)
 
 
-def _verdict(sentence, facts):
+def _verdict(sentence, facts, makes):
+    if denies_stock(sentence, makes):
+        return sentence, "says a stocked make is not in stock"
     if promises_booking(sentence):
         return sentence, "promises a booking"
     wrong = unsupported(sentence, facts)

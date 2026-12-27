@@ -2,9 +2,19 @@ import csv
 import io
 
 from . import memory
-from .slots import SlotError, describe, find_date, find_time, now_local, resolve
+from .slots import (
+    ZONE,
+    SlotError,
+    describe,
+    find_date,
+    find_time,
+    find_times,
+    find_weekdays,
+    now_local,
+    resolve,
+)
 
-__all__ = ["SlotError", "describe", "export_csv", "find_date", "find_time", "now_local", "resolve"]
+__all__ = ["ZONE", "SlotError", "describe", "export_csv", "find_date", "find_time", "find_times", "find_weekdays", "now_local", "resolve"]
 
 LEADS_HEADER = ["user_id", "name", "listing_id", "budget_aed", "requirements", "starts_at", "created_at"]
 

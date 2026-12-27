@@ -18,7 +18,7 @@ MAKE_ALIASES = {
     "جينيسيس": "genesis", "همر": "hummer", "هيونداي": "hyundai", "إنفينيتي": "infiniti", "انفينيتي": "infiniti",
     "جاكوار": "jaguar", "جاغوار": "jaguar", "جيب": "jeep", "كيا": "kia", "لامبورغيني": "lamborghini",
     "لاند روفر": "land rover", "رنج روفر": "land rover", "لكزس": "lexus", "لينكولن": "lincoln",
-    "مازيراتي": "maserati", "مازدا": "mazda", "ماكلارين": "mclaren", "مرسيدس": "mercedes-benz", "ميني": "mini",
+    "مازيراتي": "maserati", "لوكسوس": "lexus", "ليكزس": "lexus", "مازدا": "mazda", "ماكلارين": "mclaren", "مرسيدس": "mercedes-benz", "ميني": "mini",
     "ميتسوبيشي": "mitsubishi", "نيسان": "nissan", "أوبل": "opel", "بيجو": "peugeot", "بورش": "porsche",
     "رينو": "renault", "رولز رويس": "rolls-royce", "تويوتا": "toyota", "فولكس واجن": "volkswagen", "فولفو": "volvo",
 }
@@ -69,7 +69,11 @@ def _find_all(text, phrases):
     return list(dict.fromkeys(value for _, value in sorted(found)))
 
 
+ARABIC_THE = re.compile(r"\b(?:وال|بال|لل|ال)(?=\w{3})")
+
+
 def detect_makes(text, known_makes):
+    text = ARABIC_THE.sub("", text)
     phrases = {make: make for make in known_makes}
     for alias, canonical in MAKE_ALIASES.items():
         if canonical in known_makes:

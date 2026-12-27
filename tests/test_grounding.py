@@ -1,7 +1,7 @@
 import pytest
 
 from assistant import agent
-from assistant.grounding import checked, promises_booking, unsupported
+from assistant.grounding import checked, denies_stock, promises_booking, unsupported
 from assistant.memory import Session
 
 FACTS = "2018 toyota camry; colour blue; mileage 169859 km; stated price 36999 AED; warranty 150k km"
@@ -45,3 +45,18 @@ def test_a_wrong_sentence_never_reaches_the_customer(monkeypatch):
     assert agent._compose(Session("a", "b"), "price?", FACTS, "fallback") == "It is blue. Interested?"
     monkeypatch.setattr(agent, "stream_complete", lambda *args: iter(["I'll book a viewing now."]))
     assert agent._compose(Session("a", "b"), "yes", FACTS, "fallback") == "fallback"
+
+
+@pytest.mark.parametrize(
+    ("text", "false"),
+    [
+        ("I don't have a Porsche listed in our current inventory.", True),
+        ("I don't have any Porsche listings right now!", True),
+        ("There are no Porsche cars in stock.", True),
+        ("I don't have a Tesla in stock.", False),
+        ("I don't have any Porsche listings from 2020 or later.", False),
+        ("I do not have a price for the Porsche.", False),
+    ],
+)
+def test_a_stocked_make_is_never_denied(text, false):
+    assert denies_stock(text, {"porsche", "jeep"}) is false
