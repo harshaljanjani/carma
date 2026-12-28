@@ -132,6 +132,19 @@ def test_what_counts_as_agreeing(message, agrees):
     assert _is_affirmative(message) is agrees
 
 
+def test_a_recall_question_keeps_the_offer_open(database):
+    user = "recall-asker"
+    memory.update_user(user, name="Layla")
+    for turn in ("show me the jeep wrangler", "book it for monday at 9am, budget 90k"):
+        handle_chat(user, user, turn)
+    reply = handle_chat(user, user, "does it have any recalls?").reply
+    assert "US safety records" in reply and not memory.list_bookings(user)
+    handle_chat(user, user, "yes")
+    rows = memory.list_bookings(user)
+    assert len(rows) == 1
+    memory.cancel_booking(user, rows[0]["id"])
+
+
 @pytest.mark.parametrize(
     ("phrase", "year"),
     [

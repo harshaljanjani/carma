@@ -2,7 +2,7 @@ import datetime
 import logging
 import re
 
-from . import booking, memory
+from . import booking, memory, recalls
 from .config import ALL_DAYS, CURRENCY, MAX_RESULTS
 from .data import all_listings, car_name, get_listing, summary_text
 from .grounding import checked
@@ -387,6 +387,11 @@ def _plan(session, user_id, message):
     if budget:
         memory.update_user(user_id, budget_aed=budget)
 
+    if intent != "manage_bookings" and recalls.ASKS_RECALLS.search(message) and not _provides_slot(message):
+        asked_about = _cars_in_question(session, message)
+        if asked_about:
+            return _plan_recalls(session, asked_about, message)
+
     pending = session.pending
     booked = memory.list_bookings(user_id) if intent == "manage_bookings" else []
     if booked and MOVE.search(message) and _provides_slot(message) and not CANCEL.search(message):
@@ -477,6 +482,28 @@ def _price_note(session, budget):
     note = PRICE_NOTE.format(budget=f"{budget or 0:,}", currency=CURRENCY)
     said = any(turn["role"] == "assistant" and note in turn["content"] for turn in session.history)
     return note + "\n\n" if budget and not said else ""
+
+
+def _cars_in_question(session, message):
+    named = _named_cars(message)
+    if named:
+        return [lid for lid in session.last_results if lid in named] or sorted(named)
+    pending = session.pending or {}
+    if pending.get("listing_id"):
+        return [pending["listing_id"]]
+    picked = _resolve_reference(session, message)
+    return [picked] if picked is not None else list(session.last_results)
+
+
+def _plan_recalls(session, lids, message):
+    listings = [get_listing(lid) for lid in lids[:MAX_RESULTS]]
+    if not session.pending:
+        session.last_results = [listing.listing_id for listing in listings]
+    if len(listings) == 1:
+        text = recalls.answer(message, listings[0], _car_name(listings[0]))
+    else:
+        text = recalls.overview([(listing, _car_name(listing)) for listing in listings])
+    return {"intent": "inventory_query", "listings": listings, "prefix": "", "context": None, "fallback": text}
 
 
 def _plan_inventory(session, user_id, message, classification):
