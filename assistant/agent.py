@@ -350,8 +350,9 @@ def handle_chat(session_id, user_id, message):
 def stream_chat(session_id, user_id, message):
     message = ARABIC_MARKS.sub("", message)
     session = memory.load_session(session_id, user_id)
+    news = memory.decisions_to_tell(user_id)
     plan = _plan(session, user_id, message)
-    accumulated = plan["prefix"]
+    accumulated = _tell(news) + plan["prefix"]
     if accumulated:
         yield {"type": "token", "text": accumulated}
     if plan["context"] is not None:
@@ -363,6 +364,8 @@ def stream_chat(session_id, user_id, message):
         yield {"type": "token", "text": plan["fallback"]}
     session.add("assistant", accumulated)
     memory.save_session(session)
+    if news:
+        memory.mark_told([decision["id"] for decision in news])
     yield {
         "type": "final",
         "intent": plan["intent"],
@@ -371,6 +374,18 @@ def stream_chat(session_id, user_id, message):
         "user": memory.get_profile(user_id).name,
         "degraded": session.degraded,
     }
+
+
+def _tell(decisions):
+    lines = []
+    for decision in decisions:
+        viewing = f"{car_name(decision['listing_id'])} on {booking.describe(decision['starts_at'])}"
+        if decision["decision"] == "confirmed":
+            lines.append(f"Good news: the dealer confirmed your viewing of the {viewing}.")
+        else:
+            why = f" Their reason: {decision['reason']}" if decision["reason"] else ""
+            lines.append(f"The dealer can't take your viewing of the {viewing}.{why}")
+    return "".join(line + "\n\n" for line in lines)
 
 
 def _plan(session, user_id, message):
@@ -564,7 +579,8 @@ def _user_bookings(user_id):
     rows = []
     for item in memory.list_bookings(user_id):
         rows.append({"id": item["id"], "listing_id": item["listing_id"], "car": car_name(item["listing_id"]),
-                     "when": booking.describe(item["starts_at"])})
+                     "when": booking.describe(item["starts_at"]),
+                     "status": "confirmed" if item["decision"] else "waiting for the dealer"})
     return rows
 
 

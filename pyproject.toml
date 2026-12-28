@@ -25,6 +25,7 @@ dev = [
     "mypy>=1.18",
 ]
 data = ["duckdb>=1.4", "pyarrow>=20"]
+workflow = ["langgraph>=1", "langgraph-checkpoint-postgres>=3"]
 train = ["lightgbm>=4.6", "scikit-learn>=1.7"]
 bench = [
     "psycopg[binary]>=3.2",

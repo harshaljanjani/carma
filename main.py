@@ -6,17 +6,19 @@ from fastapi.responses import StreamingResponse
 
 from assistant import auth, booking, memory
 from assistant.agent import handle_chat, stream_chat
-from assistant.data import all_listings, get_listing
+from assistant.data import all_listings, car_name, get_listing
 from assistant.retrieval import search
 from assistant.schemas import (
     ChatRequest,
     ChatResponse,
     Credentials,
+    Decision,
     FilterQuery,
     LeadRequest,
     Listing,
     TokenResponse,
     UserProfile,
+    Viewing,
 )
 
 app = FastAPI(title="Carma", version="0.2.0")
@@ -136,10 +138,32 @@ def create_lead(lead: LeadRequest, user: User):
     return {"status": "recorded", "id": booking_id}
 
 
-@app.get("/leads.csv")
-def export_leads(x_staff_key: Annotated[Optional[str], Header()] = None):
+def staff_only(x_staff_key: Annotated[Optional[str], Header()] = None):
     if not auth.is_staff(x_staff_key):
         raise HTTPException(status_code=403, detail="staff only")
+
+
+@app.get("/staff/viewings", response_model=List[Viewing], dependencies=[Depends(staff_only)])
+def viewings_to_decide():
+    return [
+        row | {"car": car_name(row["listing_id"]), "when": booking.describe(row["starts_at"])}
+        for row in memory.viewings_to_decide()
+    ]
+
+
+@app.post("/staff/viewings/{booking_id}", dependencies=[Depends(staff_only)])
+def decide_viewing(booking_id: int, choice: Decision):
+    try:
+        memory.decide(booking_id, choice.decision, choice.reason)
+    except memory.NoSuchViewing as exc:
+        raise HTTPException(status_code=404, detail="viewing not found") from exc
+    except memory.AlreadyDecided as exc:
+        raise HTTPException(status_code=409, detail=f"this viewing is already {exc}") from exc
+    return {"status": choice.decision}
+
+
+@app.get("/leads.csv", dependencies=[Depends(staff_only)])
+def export_leads():
     return StreamingResponse(booking.export_csv(), media_type="text/csv")
 
 

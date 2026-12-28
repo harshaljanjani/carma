@@ -89,6 +89,22 @@ class Booking(BaseModel):
     listing_id: int
     car: str
     when: str
+    status: str = "waiting for the dealer"
+
+
+class Viewing(BaseModel):
+    id: int
+    listing_id: int
+    car: str
+    when: str
+    name: Optional[str] = None
+    budget_aed: Optional[int] = None
+    requirements: Optional[str] = None
+
+
+class Decision(BaseModel):
+    decision: Literal["confirmed", "declined"]
+    reason: Optional[str] = Field(default=None, max_length=300)
 
 
 class CancelSelection(BaseModel):

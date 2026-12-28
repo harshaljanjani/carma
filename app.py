@@ -109,7 +109,7 @@ def render_bookings(bookings):
     if not bookings:
         return
     rows = [
-        {"Car": b["car"], "When": b["when"]}
+        {"Car": b["car"], "When": b["when"], "Status": b["status"].capitalize()}
         for b in bookings
     ]
     st.table(rows)

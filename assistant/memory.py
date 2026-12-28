@@ -19,6 +19,14 @@ class NotYours(Exception):
     pass
 
 
+class NoSuchViewing(Exception):
+    pass
+
+
+class AlreadyDecided(Exception):
+    pass
+
+
 class SlotTaken(Exception):
     pass
 
@@ -135,7 +143,7 @@ def create_booking(user_id, listing_id, starts_at, budget_aed=None, requirements
 def list_bookings(user_id):
     with connect() as conn:
         return conn.execute(
-            "SELECT id, listing_id, starts_at FROM bookings "
+            "SELECT id, listing_id, starts_at, decision FROM bookings "
             "WHERE user_id = %s AND cancelled_at IS NULL AND starts_at > now() ORDER BY starts_at",
             (user_id,),
         ).fetchall()
@@ -148,6 +156,45 @@ def cancel_booking(user_id, booking_id):
             (booking_id, user_id),
         )
         return done.rowcount == 1
+
+
+def viewings_to_decide():
+    with connect() as conn:
+        return conn.execute(
+            "SELECT b.id, b.listing_id, b.starts_at, b.budget_aed, b.requirements, u.name "
+            "FROM bookings b JOIN users u USING (user_id) "
+            "WHERE b.decision IS NULL AND b.cancelled_at IS NULL AND b.starts_at > now() ORDER BY b.starts_at, b.id"
+        ).fetchall()
+
+
+def decide(booking_id, decision, reason=None):
+    with connect() as conn:
+        row = conn.execute(
+            "UPDATE bookings SET decision = %(decision)s, reason = %(reason)s, decided_at = now(), "
+            "cancelled_at = CASE WHEN %(decision)s = 'declined' THEN now() END "
+            "WHERE id = %(id)s AND decision IS NULL AND cancelled_at IS NULL RETURNING decision",
+            {"id": booking_id, "decision": decision, "reason": reason},
+        ).fetchone()
+        if row is None:
+            row = conn.execute("SELECT decision, cancelled_at FROM bookings WHERE id = %s", (booking_id,)).fetchone()
+    if row is None:
+        raise NoSuchViewing(booking_id)
+    if row["decision"] != decision:
+        raise AlreadyDecided(row["decision"] or "cancelled")
+
+
+def decisions_to_tell(user_id):
+    with connect() as conn:
+        return conn.execute(
+            "SELECT id, listing_id, starts_at, decision, reason FROM bookings "
+            "WHERE user_id = %s AND decision IS NOT NULL AND customer_told_at IS NULL ORDER BY decided_at",
+            (user_id,),
+        ).fetchall()
+
+
+def mark_told(booking_ids):
+    with connect() as conn:
+        conn.execute("UPDATE bookings SET customer_told_at = now() WHERE id = ANY(%s)", (booking_ids,))
 
 
 def all_bookings():
