@@ -27,6 +27,11 @@ ORDINALS = {
     "fourth": 3, "4th": 3, "fifth": 4, "5th": 4, "last": -1,
 }
 
+FORGET = re.compile(
+    r"^\W*(?:(?:please|can you|could you|i want you to|i'd like you to|now|and)\W+)*(?:forget|delete|erase|wipe|clear|remove)\b"
+    r"(?: all| everything)?(?: of| about)? ?(?:me\b|my (?:data|details|info\w*|profile|history|preferences|personal\b.*)|"
+    r"what you know about me|everything you (?:know|remember))|^\W*(?:احذف|امسح) (?:بياناتي|معلوماتي)", re.I
+)
 YEAR_ONE = re.compile(r"\bthe ((?:19|20)\d\d)\b", re.I)
 NUMBER_ONE = re.compile(r"^\W*one\W*$|\b(number|option|car|listing) (one|1)\b|#1\b")
 ARABIC_MARKS = re.compile("[\u064b-\u0652\u0640]")
@@ -407,6 +412,9 @@ def _plan(session, user_id, message):
         if asked_about:
             return _plan_recalls(session, asked_about, message)
 
+    if FORGET.search(message) and not session.pending:
+        return _plan_forget(session, user_id)
+
     pending = session.pending
     booked = memory.list_bookings(user_id) if intent == "manage_bookings" else []
     if booked and MOVE.search(message) and _provides_slot(message) and not CANCEL.search(message):
@@ -475,6 +483,16 @@ def _profile_context(profile):
         "liked cars, and past viewings using only these stored details; never invent details."
     )
     return " ".join(parts)
+
+
+def _plan_forget(session, user_id):
+    memory.forget(user_id)
+    session.history, session.last_results = [], []
+    kept = " Your booked viewings are kept, without your notes; cancel them if you want them gone." * bool(
+        memory.list_bookings(user_id)
+    )
+    return {"intent": "chitchat", "listings": [], "prefix": "", "context": None,
+            "fallback": f"Done. I've deleted your name, budget, preferences, and our conversations.{kept}"}
 
 
 def _plan_chitchat(user_id):

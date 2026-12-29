@@ -170,3 +170,8 @@ def export_leads():
 @app.get("/users/me", response_model=UserProfile)
 def user_profile(user: User):
     return memory.get_profile(user.user_id)
+
+
+@app.delete("/users/me", status_code=204)
+def delete_me(user: User):
+    memory.delete_user(user.user_id)

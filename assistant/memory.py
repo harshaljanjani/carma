@@ -1,6 +1,8 @@
+import datetime as dt
 import uuid
 from dataclasses import dataclass, field
 
+from psycopg import sql
 from psycopg.errors import UniqueViolation
 from psycopg.types.json import Jsonb
 
@@ -9,6 +11,7 @@ from .schemas import UserProfile
 from .slots import describe
 
 MAX_TURNS = 20
+REMEMBERED_FOR = dt.timedelta(days=90)
 
 
 class NameTaken(Exception):
@@ -95,10 +98,12 @@ def save_session(session):
 def update_user(user_id, name=None, budget_aed=None):
     with connect() as conn:
         conn.execute(
-            "INSERT INTO users (user_id, name, budget_aed) VALUES (%s, %s, %s) "
+            "INSERT INTO users (user_id, name, budget_aed, budget_at) "
+            "VALUES (%(user)s, %(name)s, %(budget)s, CASE WHEN %(budget)s::int IS NOT NULL THEN now() END) "
             "ON CONFLICT (user_id) DO UPDATE SET name = COALESCE(excluded.name, users.name), "
-            "budget_aed = COALESCE(excluded.budget_aed, users.budget_aed)",
-            (user_id, name, budget_aed),
+            "budget_aed = COALESCE(excluded.budget_aed, users.budget_aed), "
+            "budget_at = COALESCE(excluded.budget_at, users.budget_at)",
+            {"user": user_id, "name": name, "budget": budget_aed},
         )
 
 
@@ -106,9 +111,23 @@ def add_preference(user_id, preference):
     with connect() as conn:
         _ensure_user(conn, user_id)
         conn.execute(
-            "INSERT INTO preferences (user_id, preference) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+            "INSERT INTO preferences (user_id, preference) VALUES (%s, %s) "
+            "ON CONFLICT (user_id, preference) DO UPDATE SET last_said_at = now()",
             (user_id, preference),
         )
+
+
+def forget(user_id):
+    with connect() as conn:
+        conn.execute("UPDATE users SET name = NULL, budget_aed = NULL, budget_at = NULL WHERE user_id = %s", (user_id,))
+        conn.execute("UPDATE bookings SET budget_aed = NULL, requirements = NULL WHERE user_id = %s", (user_id,))
+        for table in ("preferences", "liked_listings", "sessions"):
+            conn.execute(sql.SQL("DELETE FROM {} WHERE user_id = %s").format(sql.Identifier(table)), (user_id,))
+
+
+def delete_user(user_id):
+    with connect() as conn:
+        conn.execute("DELETE FROM users WHERE user_id = %s", (user_id,))
 
 
 def add_liked(user_id, listing_id):
@@ -207,11 +226,15 @@ def all_bookings():
 
 def get_profile(user_id):
     with connect() as conn:
-        user = conn.execute("SELECT * FROM users WHERE user_id = %s", (user_id,)).fetchone()
+        user = conn.execute(
+            "SELECT name, created_at, CASE WHEN budget_at > now() - %s THEN budget_aed END AS budget_aed "
+            "FROM users WHERE user_id = %s", (REMEMBERED_FOR, user_id),
+        ).fetchone()
         if user is None:
             return UserProfile()
         prefs = conn.execute(
-            "SELECT preference FROM preferences WHERE user_id = %s ORDER BY created_at", (user_id,)
+            "SELECT preference FROM preferences WHERE user_id = %s AND last_said_at > now() - %s "
+            "ORDER BY last_said_at", (user_id, REMEMBERED_FOR),
         ).fetchall()
         liked = conn.execute(
             "SELECT listing_id FROM liked_listings WHERE user_id = %s ORDER BY created_at", (user_id,)
