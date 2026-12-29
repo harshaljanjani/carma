@@ -119,6 +119,28 @@ def test_cache_entries_expire():
     assert cache.get("k") is None
 
 
+def dying(*lines, error=None):
+    def body():
+        yield from lines
+        if error:
+            raise error
+
+    return lambda request: httpx.Response(200, headers={"content-type": "text/event-stream"}, content=body())
+
+
+@pytest.mark.parametrize("handler", [
+    dying(error=httpx.RemoteProtocolError("peer closed")),
+    dying(error=httpx.ReadError("gone")),
+    dying(b'data: {"error": {"code": 500, "message": "shutting down", "type": "server_error"}}\n\n'),
+    dying(b"data: {broken\n\n"),
+    dying(),
+    dying(b"data: [DONE]\n\n"),
+], ids=["closed", "gone", "error event", "cut line", "nothing", "only the end"])
+def test_a_server_dying_before_the_first_word_is_replaced(build, handler):
+    gateway, _ = build(a=handler, b=sse("from b"))
+    assert "".join(gateway.stream(ASK)) == "from b"
+
+
 def test_streaming_falls_back_before_the_first_word_only(build):
     gateway, calls = build(a=refused, b=sse("one ", "two"))
     assert "".join(gateway.stream(ASK)) == "one two"

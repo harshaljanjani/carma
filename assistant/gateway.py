@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlsplit
 
+import httpx
 import openai
 
 from .config import LLM_PROVIDERS, MODELS_FILE
@@ -18,6 +19,7 @@ from .config import LLM_PROVIDERS, MODELS_FILE
 log = logging.getLogger(__name__)
 
 RETRYABLE = (openai.APIConnectionError, openai.APITimeoutError, openai.RateLimitError, openai.InternalServerError)
+BROKEN = (openai.APIError, httpx.HTTPError, ValueError)
 BREAKER_FAILURES = 3
 BREAKER_OPEN_S = 30
 CACHE_SIZE = 2048
@@ -199,6 +201,12 @@ class Gateway:
                     self._finish(call, start, error=problem)
                     problems.append(problem)
                     break
+                except BROKEN as exc:
+                    breaker.record(False)
+                    problem = f"{provider.name}: {type(exc).__name__}"
+                    self._finish(call, start, error=problem)
+                    problems.append(problem)
+                    break
         log.warning("no model answered %s: %s", step, "; ".join(problems))
         raise LLMError("; ".join(problems))
 
@@ -237,20 +245,21 @@ class Gateway:
                 **self._options(provider, options, thinking),
             )
             first = next((part for part in parts if part.choices and part.choices[0].delta.content), None)
+            if first is None:
+                raise ValueError("the stream ended before its first word")
             call.first_token_ms = (time.perf_counter() - start) * 1000
             return parts, first, call, start
 
         parts, first, call, start = self._open(step, role, send)
         usage, error = None, "closed early"
         try:
-            if first:
-                yield first.choices[0].delta.content
+            yield first.choices[0].delta.content
             for part in parts:
                 usage = part.usage or usage
                 if part.choices and part.choices[0].delta.content:
                     yield part.choices[0].delta.content
             error = None
-        except openai.OpenAIError as exc:
+        except BROKEN as exc:
             error = f"{call.provider}: stream broke: {type(exc).__name__}"
             self.breakers[call.provider].record(False)
             raise LLMError(error) from exc
