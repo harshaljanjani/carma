@@ -107,6 +107,10 @@ class Decision(BaseModel):
     reason: Optional[str] = Field(default=None, max_length=300)
 
 
+class Rating(BaseModel):
+    helpful: bool
+
+
 class CancelSelection(BaseModel):
     ids: List[int] = Field(default_factory=list)
 
@@ -118,6 +122,7 @@ class ChatResponse(BaseModel):
     bookings: List[Booking] = Field(default_factory=list)
     user: Optional[str] = None
     degraded: bool = Field(default=False, description="True when fixed rules stood in for the model")
+    turn_id: Optional[int] = None
 
 
 class LeadRequest(BaseModel):

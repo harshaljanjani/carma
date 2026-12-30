@@ -4,7 +4,7 @@ from typing import Annotated, List, Optional
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
 
-from assistant import auth, booking, memory
+from assistant import auth, booking, memory, telemetry
 from assistant.agent import handle_chat, stream_chat
 from assistant.data import all_listings, car_name, get_listing
 from assistant.retrieval import search
@@ -16,6 +16,7 @@ from assistant.schemas import (
     FilterQuery,
     LeadRequest,
     Listing,
+    Rating,
     TokenResponse,
     UserProfile,
     Viewing,
@@ -40,6 +41,13 @@ User = Annotated[auth.Identity, Depends(current_user)]
 @app.get("/health")
 def health():
     return {"status": "ok", "listings": len(all_listings())}
+
+
+@app.get("/ready")
+def ready():
+    if not memory.reachable():
+        raise HTTPException(status_code=503, detail="the database does not answer")
+    return {"status": "ready"}
 
 
 @app.post("/auth/guest", response_model=TokenResponse)
@@ -170,6 +178,13 @@ def export_leads():
 @app.get("/users/me", response_model=UserProfile)
 def user_profile(user: User):
     return memory.get_profile(user.user_id)
+
+
+@app.post("/turns/{turn_id}/rating", status_code=204)
+def rate(turn_id: int, rating: Rating, user: User):
+    if not memory.rate_turn(user.user_id, turn_id, rating.helpful):
+        raise HTTPException(status_code=404, detail="reply not found")
+    telemetry.exporter().rated(rating.helpful)
 
 
 @app.delete("/users/me", status_code=204)

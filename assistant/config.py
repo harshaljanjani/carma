@@ -6,8 +6,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(exist_ok=True)
 
 CLEANED_CSV = BASE_DIR / "cleaned_dataset.csv"
 ENRICHED_JSON = BASE_DIR / "enriched_dataset.json"
@@ -15,7 +13,7 @@ RECALLS_JSON = BASE_DIR / "recalls.json"
 LISTING_WORDS = BASE_DIR / "assistant" / "listing_words.txt"
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://carma:carma@localhost:5432/carma")
 
-MODELS_FILE = BASE_DIR / "models.toml"
+MODELS_FILE = Path(os.getenv("CARMA_MODELS", str(BASE_DIR / "models.toml")))
 LLM_PROVIDERS = [p.strip() for p in os.environ["LLM_PROVIDERS"].split(",")] if "LLM_PROVIDERS" in os.environ else None
 
 BOOKING_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]

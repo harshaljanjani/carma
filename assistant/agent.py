@@ -2,7 +2,7 @@ import datetime
 import logging
 import re
 
-from . import booking, memory, recalls
+from . import booking, memory, recalls, telemetry
 from .config import ALL_DAYS, CURRENCY, MAX_RESULTS
 from .data import all_listings, car_name, get_listing, summary_text
 from .grounding import checked
@@ -334,7 +334,8 @@ def _compose_stream(session, message, context, fallback):
     try:
         for sentence, problem in checked(stream_complete(PERSONA, prompt), facts, known_makes()):
             if problem:
-                log.warning("dropped a sentence (%s): %s", problem, sentence.strip())
+                log.info("dropped a sentence (%s): %s", problem, sentence.strip())
+                telemetry.dropped(problem)
                 continue
             emitted = True
             yield sentence
@@ -353,6 +354,10 @@ def handle_chat(session_id, user_id, message):
 
 
 def stream_chat(session_id, user_id, message):
+    return telemetry.watched(_stream_chat(session_id, user_id, message))
+
+
+def _stream_chat(session_id, user_id, message):
     message = ARABIC_MARKS.sub("", message)
     session = memory.load_session(session_id, user_id)
     news = memory.decisions_to_tell(user_id)
@@ -371,6 +376,7 @@ def stream_chat(session_id, user_id, message):
     memory.save_session(session)
     if news:
         memory.mark_told([decision["id"] for decision in news])
+    turn_id = memory.record_turn(session_id, telemetry.finished(plan["intent"], session.degraded))
     yield {
         "type": "final",
         "intent": plan["intent"],
@@ -378,6 +384,7 @@ def stream_chat(session_id, user_id, message):
         "bookings": plan.get("bookings", []),
         "user": memory.get_profile(user_id).name,
         "degraded": session.degraded,
+        "turn_id": turn_id,
     }
 
 

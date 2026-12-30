@@ -12,3 +12,4 @@ runs/
 site/build/
 *.log
 .claude/
+eval/candidates.json

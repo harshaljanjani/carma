@@ -63,6 +63,7 @@ def stream_reply(payload, holder):
                 holder["listings"] = event.get("listings", [])
                 holder["bookings"] = event.get("bookings", [])
                 holder["degraded"] = event.get("degraded", False)
+                holder["turn_id"] = event.get("turn_id")
 
 
 def fmt_make(make):
@@ -103,6 +104,21 @@ def render_cards(listings):
 def render_note(degraded):
     if degraded:
         st.caption("The language model was unavailable, so this answer came from fixed rules.")
+
+
+def rate(turn_id):
+    thumb = st.session_state[f"rating-{turn_id}"]
+    if thumb is not None:
+        headers = {"Authorization": f"Bearer {st.session_state['token']}"}
+        try:
+            httpx.post(f"{BACKEND}/turns/{turn_id}/rating", json={"helpful": thumb == 1}, headers=headers, timeout=10)
+        except httpx.HTTPError:
+            st.toast("I couldn't save your rating.")
+
+
+def render_rating(turn_id):
+    if turn_id is not None:
+        st.feedback("thumbs", key=f"rating-{turn_id}", on_change=rate, args=(turn_id,))
 
 
 def render_bookings(bookings):
@@ -154,6 +170,7 @@ for message in st.session_state.messages:
         render_cards(message.get("listings", []))
         render_bookings(message.get("bookings", []))
         render_note(message.get("degraded"))
+        render_rating(message.get("turn_id"))
 
 prompt = st.chat_input("Ask about cars, or book a viewing...")
 if prompt:
@@ -174,7 +191,8 @@ if prompt:
         render_cards(holder["listings"])
         render_bookings(holder.get("bookings", []))
         render_note(holder.get("degraded"))
+        render_rating(holder.get("turn_id"))
     st.session_state.messages.append(
         {"role": "assistant", "content": reply, "listings": holder["listings"],
-         "bookings": holder.get("bookings", []), "degraded": holder.get("degraded")}
+         "bookings": holder.get("bookings", []), "degraded": holder.get("degraded"), "turn_id": holder.get("turn_id")}
     )

@@ -4,6 +4,7 @@ from typing import List, Type, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
+from . import telemetry
 from .gateway import Gateway, LLMError, LLMUnavailable
 
 __all__ = ["LLMError", "LLMUnavailable", "complete", "gateway", "stream_complete", "structured"]
@@ -13,7 +14,9 @@ T = TypeVar("T", bound=BaseModel)
 
 @lru_cache(maxsize=1)
 def gateway():
-    return Gateway.from_file()
+    shared = Gateway.from_file()
+    shared.listeners.append(telemetry.on_call)
+    return shared
 
 
 def _messages(system, messages):

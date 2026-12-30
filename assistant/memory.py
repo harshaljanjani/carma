@@ -2,9 +2,10 @@ import datetime as dt
 import uuid
 from dataclasses import dataclass, field
 
-from psycopg import sql
+from psycopg import OperationalError, sql
 from psycopg.errors import UniqueViolation
 from psycopg.types.json import Jsonb
+from psycopg_pool import PoolTimeout
 
 from .db import connect
 from .schemas import UserProfile
@@ -214,6 +215,34 @@ def decisions_to_tell(user_id):
 def mark_told(booking_ids):
     with connect() as conn:
         conn.execute("UPDATE bookings SET customer_told_at = now() WHERE id = ANY(%s)", (booking_ids,))
+
+
+def reachable():
+    try:
+        with connect() as conn:
+            return conn.execute("SELECT 1").rowcount == 1
+    except (PoolTimeout, OperationalError):
+        return False
+
+
+def record_turn(session_id, summary):
+    columns = [sql.Identifier(name) for name in ("session_id", *summary)]
+    query = sql.SQL("INSERT INTO turns ({}) VALUES ({}) RETURNING id").format(
+        sql.SQL(", ").join(columns), sql.SQL(", ").join(sql.Placeholder() * len(columns))
+    )
+    with connect() as conn:
+        if not conn.execute("SELECT FROM sessions WHERE session_id = %s FOR SHARE", (session_id,)).rowcount:
+            return None
+        return conn.execute(query, (session_id, *summary.values())).fetchone()["id"]
+
+
+def rate_turn(user_id, turn_id, helpful):
+    with connect() as conn:
+        done = conn.execute(
+            "UPDATE turns SET helpful = %s FROM sessions s "
+            "WHERE turns.id = %s AND s.session_id = turns.session_id AND s.user_id = %s", (helpful, turn_id, user_id),
+        )
+        return done.rowcount == 1
 
 
 def all_bookings():
