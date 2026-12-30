@@ -16,6 +16,11 @@ PROMISE = re.compile(
 )
 
 
+CONTACT = re.compile(
+    r"https?://|www\.|\b[a-z0-9-]+\.(?!\d)[a-z]{2,}(?:/\S*)?\b(?<!e\.g)(?<!i\.e)|\S+@\S+|\+?\d[\d ()-]{7,}\d", re.I
+)
+
+
 def _numbers(text):
     found = set()
     for match in NUMBER.findall(THOUSANDS.sub(r"\g<1>000", text)):
@@ -62,6 +67,8 @@ def checked(chunks, facts, makes=()):
 def _verdict(sentence, facts, makes):
     if denies_stock(sentence, makes):
         return sentence, "says a stocked make is not in stock"
+    if CONTACT.search(sentence):
+        return sentence, "gives a link or a phone number"
     if promises_booking(sentence):
         return sentence, "promises a booking"
     wrong = unsupported(sentence, facts)

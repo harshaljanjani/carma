@@ -8,6 +8,7 @@ from .config import CLEANED_CSV
 from .privacy import mask_phones
 from .schemas import Listing
 from .text import tokens
+from .vetting import vetted
 
 SPELLED_IN_CAPITALS = {"bmw", "gmc", "mg"}
 
@@ -15,6 +16,11 @@ SPELLED_IN_CAPITALS = {"bmw", "gmc", "mg"}
 @lru_cache(maxsize=1)
 def enriched():
     return enrich.read_enriched()
+
+
+def vetted_summary(row, facts):
+    names = set(tokens(f"{row['year']} {row['make']} {row['model']} {row.get('trim', '')}"))
+    return vetted(mask_phones(facts.get("en_summary")), names, (facts.get("mileage_km"), facts.get("price_aed")))
 
 
 @lru_cache(maxsize=1)
@@ -36,7 +42,7 @@ def catalog():
             price_aed=ext.get("price_aed"),
             price_is_estimate=ext.get("price_is_estimate", False),
             photo_url=str(row["photo_url"]),
-            summary=mask_phones(ext.get("en_summary")),
+            summary=vetted_summary(row, ext)[0],
         )
     return listings
 
