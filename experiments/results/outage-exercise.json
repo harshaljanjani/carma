@@ -1,0 +1,308 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T22:14:31+00:00",
+    "code_version": "aa55509",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {},
+    "data": {},
+    "config": {
+      "traffic": "3 customers, no pause between messages",
+      "alarm": "before the fix to its baseline"
+    }
+  },
+  "results": {
+    "events": [
+      {
+        "at": "21:54:11",
+        "event": "normal traffic starts",
+        "alarm": [
+          "66 turns, errors 0 rules 0 first text p50/p95 14.29 38.96",
+          "66 turns in the last 10 minutes, 7 to compare with",
+          "- 1 reply in 20 takes over 39.0 s to start (target 8 s)"
+        ]
+      },
+      {
+        "at": "22:04:24",
+        "event": "normal traffic over; starting more traffic, model stops in 60 s"
+      },
+      {
+        "at": "22:05:24",
+        "event": "model stopped"
+      },
+      {
+        "at": "22:05:41",
+        "event": "check",
+        "alarm": [
+          "1596 turns in the last 1 minutes, 73 to compare with",
+          "- 871 of 1596 replies answered by fixed rules (up to 5% is normal)"
+        ]
+      },
+      {
+        "at": "22:05:57",
+        "event": "check",
+        "alarm": [
+          "3055 turns in the last 1 minutes, 75 to compare with",
+          "- 1654 of 3055 replies answered by fixed rules (up to 5% is normal)"
+        ]
+      },
+      {
+        "at": "22:06:13",
+        "event": "check",
+        "alarm": [
+          "4513 turns in the last 1 minutes, 76 to compare with",
+          "- 2442 of 4513 replies answered by fixed rules (up to 5% is normal)"
+        ]
+      },
+      {
+        "at": "22:06:29",
+        "event": "check",
+        "alarm": [
+          "5524 turns in the last 1 minutes, 538 to compare with",
+          "- 3001 of 5524 replies answered by fixed rules (up to 47% is normal)"
+        ]
+      },
+      {
+        "at": "22:06:44",
+        "event": "check",
+        "alarm": [
+          "5517 turns in the last 1 minutes, 2014 to compare with",
+          "- 3005 of 5517 replies answered by fixed rules (up to 52% is normal)"
+        ]
+      },
+      {
+        "at": "22:07:00",
+        "event": "check",
+        "alarm": [
+          "5512 turns in the last 1 minutes, 3476 to compare with",
+          "- 3014 of 5512 replies answered by fixed rules (up to 53% is normal)"
+        ]
+      },
+      {
+        "at": "22:07:16",
+        "event": "check",
+        "alarm": [
+          "5513 turns in the last 1 minutes, 4938 to compare with",
+          "- 3014 of 5513 replies answered by fixed rules (up to 53% is normal)"
+        ]
+      },
+      {
+        "at": "22:07:32",
+        "event": "check",
+        "alarm": [
+          "5514 turns in the last 1 minutes, 6408 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:07:33",
+        "event": "model started again"
+      },
+      {
+        "at": "22:07:48",
+        "event": "check",
+        "alarm": [
+          "5469 turns in the last 1 minutes, 7915 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:08:04",
+        "event": "check",
+        "alarm": [
+          "4862 turns in the last 1 minutes, 9418 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:08:21",
+        "event": "check",
+        "alarm": [
+          "3340 turns in the last 1 minutes, 10937 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:08:38",
+        "event": "check",
+        "alarm": [
+          "1837 turns in the last 1 minutes, 12443 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:08:54",
+        "event": "check",
+        "alarm": [
+          "369 turns in the last 1 minutes, 13911 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:09:11",
+        "event": "check",
+        "alarm": [
+          "4 turns in the last 1 minutes, 14277 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:09:27",
+        "event": "check",
+        "alarm": [
+          "5 turns in the last 1 minutes, 14279 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:09:44",
+        "event": "check",
+        "alarm": [
+          "6 turns in the last 1 minutes, 14279 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:10:01",
+        "event": "check",
+        "alarm": [
+          "5 turns in the last 1 minutes, 14281 to compare with",
+          "nothing unusual"
+        ]
+      },
+      {
+        "at": "22:10:17",
+        "event": "check",
+        "alarm": [
+          "5 turns in the last 1 minutes, 14282 to compare with",
+          "nothing unusual",
+          "14228 turns, errors 1 rules 7745 first text p50/p95 0.02 0.03"
+        ]
+      },
+      {
+        "at": "22:11:36",
+        "event": "done"
+      }
+    ],
+    "per_minute": [
+      {
+        "minute": "21:54",
+        "turns": 2,
+        "from_rules": 0,
+        "mean_start_ms": 30114
+      },
+      {
+        "minute": "21:55",
+        "turns": 5,
+        "from_rules": 0,
+        "mean_start_ms": 17308
+      },
+      {
+        "minute": "21:56",
+        "turns": 6,
+        "from_rules": 0,
+        "mean_start_ms": 13009
+      },
+      {
+        "minute": "21:57",
+        "turns": 4,
+        "from_rules": 0,
+        "mean_start_ms": 12705
+      },
+      {
+        "minute": "21:58",
+        "turns": 4,
+        "from_rules": 0,
+        "mean_start_ms": 20372
+      },
+      {
+        "minute": "21:59",
+        "turns": 12,
+        "from_rules": 0,
+        "mean_start_ms": 13799
+      },
+      {
+        "minute": "22:00",
+        "turns": 9,
+        "from_rules": 0,
+        "mean_start_ms": 15789
+      },
+      {
+        "minute": "22:01",
+        "turns": 3,
+        "from_rules": 0,
+        "mean_start_ms": 32706
+      },
+      {
+        "minute": "22:02",
+        "turns": 5,
+        "from_rules": 0,
+        "mean_start_ms": 10603
+      },
+      {
+        "minute": "22:03",
+        "turns": 13,
+        "from_rules": 0,
+        "mean_start_ms": 8219
+      },
+      {
+        "minute": "22:04",
+        "turns": 5,
+        "from_rules": 0,
+        "mean_start_ms": 23506
+      },
+      {
+        "minute": "22:05",
+        "turns": 3238,
+        "from_rules": 1752,
+        "mean_start_ms": 46
+      },
+      {
+        "minute": "22:06",
+        "turns": 5518,
+        "from_rules": 3019,
+        "mean_start_ms": 13
+      },
+      {
+        "minute": "22:07",
+        "turns": 5289,
+        "from_rules": 2891,
+        "mean_start_ms": 13
+      },
+      {
+        "minute": "22:08",
+        "turns": 161,
+        "from_rules": 83,
+        "mean_start_ms": 549
+      },
+      {
+        "minute": "22:09",
+        "turns": 4,
+        "from_rules": 0,
+        "mean_start_ms": 11542
+      },
+      {
+        "minute": "22:10",
+        "turns": 6,
+        "from_rules": 0,
+        "mean_start_ms": 18711
+      },
+      {
+        "minute": "22:11",
+        "turns": 9,
+        "from_rules": 0,
+        "mean_start_ms": 11554
+      }
+    ],
+    "turns": [
+      66,
+      14228
+    ],
+    "failed_turns": [
+      0,
+      1
+    ]
+  }
+}
