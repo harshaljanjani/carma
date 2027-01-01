@@ -7,7 +7,7 @@ from pydantic import BaseModel, ValidationError
 from . import telemetry
 from .gateway import Gateway, LLMError, LLMUnavailable
 
-__all__ = ["LLMError", "LLMUnavailable", "complete", "gateway", "stream_complete", "structured"]
+__all__ = ["LLMError", "LLMUnavailable", "complete", "gateway", "read_ahead", "stream_complete", "structured"]
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -32,6 +32,10 @@ def complete(system: str, messages: List[dict], temperature: float = 0.3, step: 
 
 def stream_complete(system: str, messages: List[dict], temperature: float = 0.3, step: str = "reply"):
     yield from gateway().stream(_messages(system, messages), step=step, temperature=temperature, max_tokens=600)
+
+
+def read_ahead(system: str):
+    gateway().chat(_messages(system, [{"role": "user", "content": "hello"}]), step="read_ahead", max_tokens=1)
 
 
 def schema_format(schema: Type[BaseModel]) -> dict:

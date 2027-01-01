@@ -7,7 +7,7 @@ from .config import ALL_DAYS, CURRENCY, MAX_RESULTS
 from .data import all_listings, car_name, get_listing, summary_text
 from .grounding import checked
 from .guardrails import decline_for
-from .llm import LLMError, stream_complete, structured
+from .llm import LLMError, read_ahead, stream_complete, structured
 from .matching import detect_make, detect_model
 from .query import known_makes, known_models, parse_query, with_rules
 from .retrieval import search as search_results
@@ -345,6 +345,15 @@ def _compose_stream(session, message, context, fallback):
         return
     if not emitted:
         yield fallback
+
+
+def warm_up():
+    for system in (PERSONA, BOOKING_SYSTEM, FILTER_SYSTEM, CLASSIFY_SYSTEM):
+        try:
+            read_ahead(system)
+        except LLMError as error:
+            log.info("no model to warm up: %s", error)
+            return
 
 
 def handle_chat(session_id, user_id, message):

@@ -86,6 +86,21 @@ def test_exported_spans_are_nested_and_carry_no_text(database, monkeypatch):
     assert {"carma.turns", "carma.turn.duration", "gen_ai.client.operation.duration"} <= names
 
 
+def test_warming_up_reads_each_prompt_once_and_stops_without_a_model(monkeypatch):
+    read = []
+    monkeypatch.setattr(agent, "read_ahead", read.append)
+    agent.warm_up()
+    assert len(read) == len(set(read)) == 4
+
+    def unavailable(system):
+        read.append(system)
+        raise agent.LLMError("no model")
+
+    monkeypatch.setattr(agent, "read_ahead", unavailable)
+    agent.warm_up()
+    assert len(read) == 5
+
+
 def test_ready_only_while_the_database_answers(client, monkeypatch):
     assert client.get("/ready").status_code == 200
 

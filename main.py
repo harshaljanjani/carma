@@ -1,11 +1,13 @@
 import json
+from contextlib import asynccontextmanager
+from threading import Thread
 from typing import Annotated, List, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
 
 from assistant import auth, booking, memory, telemetry
-from assistant.agent import handle_chat, stream_chat
+from assistant.agent import handle_chat, stream_chat, warm_up
 from assistant.data import all_listings, car_name, get_listing
 from assistant.retrieval import search
 from assistant.schemas import (
@@ -22,7 +24,14 @@ from assistant.schemas import (
     Viewing,
 )
 
-app = FastAPI(title="Carma", version="0.2.0")
+
+@asynccontextmanager
+async def lifespan(app):
+    Thread(target=warm_up, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Carma", version="0.2.0", lifespan=lifespan)
 
 
 def current_user(authorization: Annotated[Optional[str], Header()] = None) -> auth.Identity:
