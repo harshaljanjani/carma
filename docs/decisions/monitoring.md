@@ -38,17 +38,15 @@ model when its server was stopped, and it was started again about two minutes la
 | 22:07:33 | the model server is started |
 | 22:09 | the first full minute without a reply from rules |
 
-**Customers kept getting answers.** Of 14,228 replies, one failed. The count is this high because replies from
-rules are nearly instant and the scripted customers did not pause.
-
-**The alarm learned the outage as normal.** It compared each minute with everything before it, so after two
-minutes the outage itself had raised the limit from 5% to 53%. The limit can now never exceed twice the allowed
-rate.
-
-**The one failed reply was a bug.** The server stopped during a reply, before its first word, and the customer
-got an empty message. The log of that moment was not kept, so the exact cause is an inference: tests that cut a
-stream in six ways found four that the app did not handle, including an error sent inside the stream. All six
-now move on to the next model or to the rules.
+1. **Customers:** They kept getting answers. Of 14,228 replies, one failed. The count is this high because
+   replies from rules are nearly instant and the scripted customers did not pause.
+2. **The alarm:** It learned the outage as normal. It compared each minute with everything before it, so after
+   two minutes the outage itself had raised the limit from 5% to 53%. The limit can now never exceed twice the
+   allowed rate.
+3. **The one failed reply:** It was a bug. The server stopped during a reply, before its first word, and the
+   customer got an empty message. The log of that moment was not kept, so the exact cause is an inference: tests
+   that cut a stream in six ways found four that the app did not handle, including an error sent inside the
+   stream. All six now move on to the next model or to the rules.
 
 ### When the alarm goes off
 

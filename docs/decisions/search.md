@@ -1,9 +1,9 @@
 ### Understanding a search
 
 **Decision (The model reads the request, exact rules check it):** The language model turns a message into
-filters, which is how typos, Arabic, and loose phrasing are understood. In English messages, rules then
-overrule it on three things they read reliably: year phrases, mileage limits, and exclusions such as "not a
-mitsubishi". A make, model, colour, or body type named outright in the message also wins over the model's reading.
+filters, which is how typos, Arabic, and loose phrasing are understood. In English messages, rules then overrule
+it on three things they read reliably: year phrases, mileage limits, and exclusions such as "not a mitsubishi".
+A make, model, colour, or body type named outright in the message also wins over the model's reading.
 
 ### How it was measured
 
@@ -26,24 +26,22 @@ exclusions, mileage, typos, and Arabic:
 | Model limited to stocked names, with rules | 19/24 | 16/24 | 1 / 3 |
 | Rules alone, no model | 14/24 | 14/24 | 1 / 1 |
 
-**The gain is likely but not proven.** The CPU model gained four queries and lost none (p = 0.125), and the GPU
-model gained four and lost one (p = 0.375). With 24 queries, only a larger gap would rule out chance.
-
-**One change came after this table.** The rules first covered only makes and models; they now cover colours and
-body types too, because the CPU model read "got anything in silver?" as a request to exclude silver. The CPU
-model then scores 19 on the fresh set and the GPU model still 20, but those queries had been seen by then, so the
-table keeps the earlier and fairer scores.
+1. **The gain:** It is likely but not proven. The CPU model gained four queries and lost none (p = 0.125), and
+   the GPU model gained four and lost one (p = 0.375). With 24 queries, only a larger gap would rule out chance.
+2. **A later change:** One came after this table. The rules first covered only makes and models; they now cover
+   colours and body types too, because the CPU model read "got anything in silver?" as a request to exclude
+   silver. The CPU model then scores 19 on the fresh set and the GPU model still 20, but those queries had been
+   seen by then, so the table keeps the earlier and fairer scores.
 
 ### What did not work
 
-**Fixing queries one at a time.** The first round of fixes raised the tuning set from 16 to 20 and the held-out
-set only from 17 to 18 on the GPU model. One tuning query was also reworded in that round because it had two
-fair readings.
-
-**Allowing only stocked names in the output.** The model sometimes writes a name no dealer uses, such as
-"range-rovers" or "any", so limiting it to real names looked like the complete answer. It scored lower on the
-fresh set and failed in a worse way: asked in Arabic for a Honda, which is not stocked, it was pushed into naming
-some other car. Finding nothing is more honest than showing the wrong thing.
+1. **Fixing queries one at a time:** The first round of fixes raised the tuning set from 16 to 20 and the
+   held-out set only from 17 to 18 on the GPU model. One tuning query was also reworded in that round because it
+   had two fair readings.
+2. **Allowing only stocked names in the output:** The model sometimes writes a name no dealer uses, such as
+   "range-rovers" or "any", so limiting it to real names looked like the complete answer. It scored lower on the
+   fresh set and failed in a worse way: asked in Arabic for a Honda, which is not stocked, it was pushed into
+   naming some other car. Finding nothing is more honest than showing the wrong thing.
 
 ### Limits
 

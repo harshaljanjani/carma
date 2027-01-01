@@ -1,8 +1,8 @@
 ### Models and how the app reaches them
 
-**Decision (Self-hosted only, 4B on CPU by default, 9B on GPU for development):** The app ships with
-Qwen3.5-4B on llama.cpp, which runs on an ordinary computer. A 9B model on vLLM is used instead when its server
-is up. Both sit behind a small gateway built on the OpenAI client, in place of LiteLLM.
+**Decision (Self-hosted only, 4B on CPU by default, 9B on GPU for development):** The app ships with Qwen3.5-4B
+on llama.cpp, which runs on an ordinary computer. A 9B model on vLLM is used instead when its server is up. Both
+sit behind a small gateway built on the OpenAI client, in place of LiteLLM.
 
 ### Requirements
 
@@ -16,8 +16,8 @@ is up. Both sit behind a small gateway built on the OpenAI client, in place of L
 
 ### CPU model
 
-`experiments/cpu/bench.py` limits llama.cpp to 4 cores and runs the labelled sets, then one 8-turn
-conversation twice: first with nothing cached, then again with the prompts already read once.
+`experiments/cpu/bench.py` limits llama.cpp to 4 cores and runs the labelled sets, then one 8-turn conversation
+twice: first with nothing cached, then again with the prompts already read once.
 
 | Model (4-bit) | Intents | Searches | Median turn, warm | Slowest turn, warm | Memory |
 |---------------|---------|----------|-------------------|--------------------|--------|
@@ -29,13 +29,13 @@ No model passes every requirement. The 4B model is the only one that understands
 it is the default, and it is too slow and 2 GB over on memory. The 40 search queries are also a small set: 32
 against 36 could be chance, so this choice is open until the larger evaluation set exists.
 
-**Reading is the bottleneck, not writing.** The slowest turn is the first car search, where the model reads
-five full listings before it replies; nothing cached takes it to 61.6 seconds. The small models lose their time
-differently, by writing until they hit the limit, so structured replies are now capped at 200 tokens instead of
-500. These timings were taken before that cap. Shorter prompts are the next step.
-
-**A live demo on a free host is not practical with this model.** Free tiers commonly offer 2 cores; there the
-median warm turn takes 13.6 seconds and the slowest 85.8.
+1. **The bottleneck:** It is reading, not writing. The slowest turn is the first car search, where the model
+   reads five full listings before it replies; nothing cached takes it to 61.6 seconds. The small models lose
+   their time differently, by writing until they hit the limit, so structured replies are now capped at 200
+   tokens instead of
+   500. These timings were taken before that cap. Shorter prompts are the next step.
+2. **A live demo:** It is not practical on a free host with this model. Free tiers commonly offer 2 cores; there
+   the median warm turn takes 13.6 seconds and the slowest 85.8.
 
 ### JSON output
 
@@ -48,11 +48,12 @@ median warm turn takes 13.6 seconds and the slowest 85.8.
 | Constrained by schema | 131/131 | 90/91 | 37/40 | 997 ms | 571 / 470 |
 | Constrained, schema also in the prompt | 131/131 | 89/91 | 37/40 | 939 ms | 788 / 842 |
 
-**The app constrains by schema and leaves the schema out of the prompt.** The usual argument for constraints,
-fewer broken replies, does not show up here: this model never returned invalid JSON. The three extra correct
-searches are not strong evidence either, since a gain that size can arise by chance (p = 0.25 at best). The
-reasons that hold are shorter prompts, which matter most on a CPU, and the guarantee itself, which the smaller
-models do need.
+1. **Reasons that did not hold:** Constraints are usually said to prevent broken replies, but this model never
+   returned invalid JSON. The three extra correct searches are not strong evidence either, since a gain that
+   size can arise by chance (p = 0.25 at best).
+2. **Reasons that did:** The app constrains by schema and leaves the schema out of the prompt. That keeps
+   prompts shorter, which matters most on a CPU, and the guarantee itself is something the smaller models do
+   need.
 
 ### Client
 
