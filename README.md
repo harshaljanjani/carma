@@ -1,51 +1,75 @@
 ### Carma
 
 A FastAPI backend and Streamlit client that lets a user explore a used-car inventory through a contextual
-conversation, book viewings, qualify leads, and be remembered across sessions. The design is data-driven.
+conversation, book viewings, qualify leads, and be remembered across sessions. The design is data-driven, and
+every larger choice was measured against its alternatives before it was made. It runs entirely on your own
+machine, with no API key, account, or paid service.
 
 ![System Diagram](https://i.ibb.co/cKGPFznf/system-diagram-1.png)
 
+The diagram shows the first version, and a message still takes the same path. Since then, LiteLLM and Gemini
+have made way for a small gateway to models on your own machine, SQLite and the in-memory sessions for Postgres,
+and every sentence of a reply is checked against the facts before it is sent.
+
+### What was measured
+
+| Question | Answer |
+|----------|--------|
+| Do bookings end up right? | 36 of 36 scripted customers, three tries each, on the GPU and the CPU model |
+| Would a free tool-calling agent do better? | No. It got 27 of 36 right and made 18 bookings nobody wanted |
+| Can text hidden in a listing give orders? | 14 of 25 attacks worked before the word filter, none after it |
+| Can a smaller model read the messages? | A trained 0.8B model understands as much as the 4B one and is 3.5 to 8 times faster |
+| How long does a customer wait without a graphics card? | About 1 second until the cars appear and 5 until the first words; the slowest reply of a chat is complete after 29 on average |
+| What can one GPU serve? | 6 requests a second in time instead of 2, after two settings |
+| Are dealer decisions lost when a process dies? | None over 120 killed processes |
+| Is a broken release noticed? | Yes, after 30 replies, with no failed message among 804 |
+
+Negative results are kept as well: a price model that was accurate and still left out, an output restriction
+that made search worse, and a judge that looked perfect on a test and failed on real replies. Each record in
+[docs/decisions](docs/decisions) names what was compared, the numbers, and the limits.
+
 ### Quick start
 
-Requires [uv](https://docs.astral.sh/uv/) and Docker. No API key or account is needed: the model runs on your
-own machine, which should have 4 CPU cores and 8 GB of free memory. Expect replies in seconds rather than
-instantly; the first car search can take a minute. Commands below assume a Linux/WSL shell (bash).
+Requires Docker. No API key or account is needed: the model runs on your own machine, which should have 4 CPU
+cores and 6 GB of free memory. The first run downloads 3.5 GB of models. Commands below assume a Linux/WSL shell
+(bash).
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+docker compose --profile app up -d --build --wait
+```
 
+Open http://localhost:8501 and chat as a guest, or create an account from the header to be remembered. The cars
+that match appear within seconds and the written reply follows; on 4 cores it can take up to half a minute. To
+prove cross-session recall, chat while signed in, refresh the page for a fresh session, sign in again, and greet
+the assistant; you should see that your name, budget, and preferences persist.
+
+```bash
+# set your own staff key to open the dealer page on http://localhost:8502, where viewings are confirmed
+CARMA_STAFF_KEY=choose-a-key docker compose --profile app up -d --wait
+# dashboards on http://localhost:3000
+OTEL_EXPORTER_OTLP_ENDPOINT=http://dashboards:4318 docker compose --profile app --profile observe up -d --wait
+```
+
+To work on the code, install [uv](https://docs.astral.sh/uv/) and run the two programs outside Docker:
+
+```bash
 uv sync
 cp .env.example .env
-# start Postgres (accounts, sessions, bookings) and the model server; the first run downloads a 2.7 GB model
-docker compose up -d --wait db model
-```
-
-The catalog of extracted facts ships ready-made in `enriched_dataset.json`; `uv run python -m assistant.enrich`
-rebuilds it with the running model. With an NVIDIA GPU of 24 GB, `serving/gpu.sh` serves a larger model on port
-8001, which the app prefers whenever it is up; with neither server running, the app answers from fixed rules and
-says so.
-
-**Terminal 1 (Backend):**
-
-```bash
+docker compose up -d --wait db model reader
 uv run uvicorn main:app --reload --port 8000
-```
-
-**Terminal 2 (Client):**
-
-```bash
+# in a second terminal
 uv run streamlit run app.py
 ```
 
-Open the Streamlit URL and chat as a guest, or create an account from the header to be remembered. To prove
-cross-session recall, chat while signed in, refresh the page for a fresh session, sign in again, and greet the
-assistant; you should see that your name, budget, and preferences persist. Set `CARMA_SECRET` to keep sign-ins
-valid across backend restarts.
+With an NVIDIA GPU of 24 GB, `serving/gpu.sh` serves a larger model on port 8001, which the app prefers whenever
+it is up; with neither server running, the app answers from fixed rules and says so. Set `CARMA_SECRET` to keep
+sign-ins valid across restarts. For more than one copy of the API, see [the deployment
+record](docs/decisions/deployment.md).
 
 ### Demo
 
-1. **Multi-turn conversation:** The user explores the inventory.
+1. **Multi-turn conversation:** The user explores the inventory. The matching cars appear first and the text
+   follows. A viewing is booked only after the customer says yes to the full date, time, and car.
 2. **Cross-session recall:** The agent recalls a returning user's preferences and history in a completely new
    session:
 
@@ -53,19 +77,21 @@ valid across backend restarts.
 
 ### Design choices
 
-1. **Client (Streamlit):** The assessment grades a reactive chat UI and wants screenshots of a seamless
-   multi-turn conversation and cross-session recall. Streamlit's `st.session_state` maps directly onto the
-   short-term memory model. The client is a thin `httpx` transport with no LLM keys or business logic; swap it
-   for a notebook without touching `main.py`.
+1. **Client (Streamlit):** A reactive chat UI is needed, and little else. Streamlit's `st.session_state` maps
+   directly onto the short-term memory model. The client is a thin `httpx` transport with no LLM keys or
+   business logic; swap it for a notebook without touching `main.py`.
 2. **Model access (OpenAI client to self-hosted servers):** vLLM and llama.cpp speak the same protocol, so one
    small gateway covers both, with timeouts, retries, a circuit breaker, fallback, a cache for repeatable calls,
-   and token counts per step. It replaced LiteLLM; see [the model decision](docs/decisions/models.md). A heavier
-   agent framework would be over-engineering for a single tool-routing loop over 100 rows.
+   and token counts per step. On a CPU, a small model trained for this app reads each message and a larger one
+   writes the reply; see [the model decision](docs/decisions/models.md), [the reader](docs/decisions/reader.md),
+   and [the serving decision](docs/decisions/serving.md).
 3. **Retrieval (Hybrid, structured-first (no vector DB)):** With only 100 clean rows, an in-memory pandas filter
    answers instantly; a vector database would be bloat. Reliable structured fields (`year` as exact + range,
    `make`, `model`) drive deterministic filtering; a lexical keyword score (NLTK's stopword list + domain terms)
    over an LLM-normalised English summary handles soft attributes like colour and body type. The LLM extracts a
-   typed `FilterQuery`, <ins>never free-form SQL</ins>, so numeric constraints can't silently fail.
+   typed `FilterQuery`, <ins>never free-form SQL</ins>, so numeric constraints can't silently fail. Fixed rules
+   repair what the model misreads; see [the search decision](docs/decisions/search.md). Colours that a listing
+   leaves out were read from its photos once, ahead of time; see [the photo decision](docs/decisions/photos.md).
 4. **Memory (Postgres for long-term and session state):** Short-term memory keeps an ordered list of the last
    shown `Listing_ID`s, so "the mileage on the first one" resolves to a concrete row rather than fuzzy text; it
    is stored per conversation, so a restart loses nothing. Long-term memory joins users, preferences, liked
@@ -80,7 +106,19 @@ valid across backend restarts.
 7. **Intent & guardrails (Two-stage, routing decoupled from execution):** A cheap Pydantic-constrained
    classifier labels each message; the backend then dispatches in Python. Out-of-scope requests (non-automotive,
    competitors, other platforms, code, history) return a hardcoded decline immediately, never reaching the
-   retrieval path - safer, cheaper, and jailbreak-resistant.
+   retrieval path. Two designs where the model picks its own tools were measured and did worse; see [the agent
+   decision](docs/decisions/agents.md).
+8. **Untrusted text (A word list before the prompt):** Dealers write the listings, so a listing can contain
+   orders for the model. Only ordinary car words pass from a listing into a prompt, every sentence of a reply is
+   checked against the facts, and only code can write to the database; see [the security
+   decision](docs/decisions/security.md).
+9. **Recall answers (The car first, then keyword search):** Questions about faults are answered from official US
+   recall notices, with their campaign numbers; see [the recall decision](docs/decisions/recalls.md).
+10. **Dealer approval (A table, not a workflow engine):** A viewing can wait hours for the dealer, so the wait
+    lives in Postgres and not in a running process. It lost no decision over 120 killed processes, and neither
+    did LangGraph, so the simpler design stayed; see [the dealer decision](docs/decisions/dealer.md).
+11. **Operations (One row per reply, no text):** Alarms, the release check, and the dashboards read how each
+    reply went, never what was said; see [the monitoring decision](docs/decisions/monitoring.md).
 
 ### A note on the data (why price isn't a filter)
 
@@ -93,67 +131,55 @@ display only; the agent never invents them.
 
 ### Evaluation
 
-`eval/eval_retrieval.py` runs a labelled set of natural-language queries whose ground truth is computed
-deterministically from the data (e.g. "mercedes between 2015 and 2018" = listings where make==mercedes-benz and
-2015<=year<=2018), and reports precision, recall, F1, and exact-set-match per query and in aggregate. Building
-this harness surfaced concrete number-handling errors (open-ended year ranges collapsing to a single year, km
-figures misread as budget, extracted numbers leaking into keywords and destroying recall) that were then fixed;
-dev-set macro F1 went from 0.57 to 1.00.
+Outcomes are judged by code and the database wherever possible; see [the evaluation
+decision](docs/decisions/evaluation.md) for how far the rest can be trusted.
 
-`eval/eval_holdout.py` re-runs the same metric on a disjoint set of queries the logic was never tuned against
-(different makes, aliases, year phrasings) to guard against overfitting; it also scores 1.00, confirming the
-fixes are general. `eval/eval_intent.py` measures intent-classification accuracy (16/16 on the Gemini path).
-`eval/eval_conversational.py` is a broader behavioural harness: 118 assertions across every intent class with
-quirky/slang phrasings plus multi-turn booking, cancellation, reference resolution, relative dates, conflicts,
-grounding, and confused/browse requests, asserting structural outcomes (intent, real listings/bookings,
-actually-recorded leads) rather than exact prose; it scores 99.2% (the lone miss is a documented slang
-ambiguity).
-
-Run from the repo root with `.venv` active:
-
-```bash
-# deterministic retrieval metrics: precision / recall / F1 / exact-set-match
-uv run python eval/eval_retrieval.py
-# same metric on a disjoint held-out query set, guarding against overfitting
-uv run python eval/eval_holdout.py
-# intent-classification accuracy (uses the model server when one is running)
-uv run python eval/eval_intent.py
-# 118-assertion behavioural harness across every intent class (same)
-uv run python eval/eval_conversational.py
-```
-
-The scores above describe the original system on `gemini-2.5-pro`, which Google retired on 1 December 2026, and
-they flatter it: the expected answers come from the same enriched fields the search filters on, eight of the 37
-queries match no car and scored 1.00 for returning nothing, and "after 2020" was counted as including 2020 on
-both sides. The scripts now use strict bounds, report empty queries separately, and cover exclusions ("not
-black") and alternatives ("bmw or audi"), which the original answered wrongly. On the behavioural harness, the
-default CPU model passes 115 of 118 assertions, the larger GPU model 116, and the fixed rules alone 74, against
-72 for the original without a model.
-
-1. **Extraction accuracy (`eval/eval_extraction.py`):** The facts shown for each car are scored against what its
-   listing says. The original regex extractor invented 15 of the 38 colours it showed, mostly from a black
+1. **Bookings (`eval/eval_tasks.py`):** 36 scripted customers change their mind, interrupt, cancel, and write in
+   Arabic, and are graded only on what ends up in the database. Eight more use very short messages. Both the GPU
+   and the CPU setup complete all 44, three times each. See [the bookings decision](docs/decisions/bookings.md).
+2. **Simulated customers (`eval/eval_simulated.py`):** A model plays 30 customers who react to what they are
+   told. The app got 53 of 60 chats right, and two tool-calling agents 42 and 37. These chats found faults that
+   the fixed tests had missed; see [the agent decision](docs/decisions/agents.md).
+3. **Search accuracy (`eval/eval_search.py`):** 72 harder queries, with typos, Arabic, and exclusions, are
+   graded against the listing text. The GPU model returns exactly the right cars for 54 of them and the CPU
+   default for 51. See [the search decision](docs/decisions/search.md).
+4. **Extraction accuracy (`eval/eval_extraction.py`):** The facts shown for each car are scored against what its
+   listing says. The original regex extractor invented 17 of the 38 colours it showed, mostly from a black
    interior or the "Black Badge" edition, and once read a Bentley's top speed as its mileage. The local 9B model
    invents nothing on these listings.
 
    | Field | Rules: shown correctly | Rules: found | Model: shown correctly | Model: found |
    |-------|------------------------|--------------|------------------------|--------------|
-   | Colour | 23 of 38 | 23 of 24 | 22 of 22 | 22 of 24 |
+   | Colour | 21 of 38 | 21 of 22 | 22 of 22 | 22 of 22 |
    | Mileage | 33 of 38 | 33 of 39 | 39 of 39 | 39 of 39 |
    | Cash price | 6 of 6 | 6 of 14 | 11 of 11 | 11 of 14 |
 
    The prompt and a minimum price were adjusted after seeing these listings, so expect somewhat worse on new
    ones. The reference answers in `eval/gold/listings.json` were read from the text by a language model and
    still need a person's check.
-2. **Multi-turn bookings (`eval/eval_tasks.py`):** 33 scripted customers change their mind, interrupt, cancel,
-   and write in Arabic, and are graded only on what ends up in the database. Both models complete all 33, three
-   times out of three; see [the bookings decision](docs/decisions/bookings.md).
-3. **Search accuracy (`eval/eval_search.py`):** 72 harder queries, with typos, Arabic, and exclusions, are
-   graded against the listing text. On the 24 kept aside until the design was final, the default CPU model
-   returned exactly the right cars for 18 and the GPU model for 20, up from 14 and 17; see [the search
-   decision](docs/decisions/search.md).
+5. **Behaviour (`eval/eval_conversational.py`):** 118 assertions across every intent class with quirky/slang
+   phrasings plus multi-turn booking, cancellation, reference resolution, relative dates, conflicts, grounding,
+   and confused/browse requests, asserting structural outcomes rather than exact prose. Both setups pass 116.
+6. **Every push (`eval/gate.py`):** CI replays recorded model answers through the real code, so a change that
+   breaks search, dates, or bookings is caught within seconds without a model. It covers 234 cases.
 
-The two retrieval evals use the deterministic heuristic extractor by default; set `EVAL_LLM=1` to route filter
-extraction through the LLM instead.
+Run from the repo root; the reference database listens on port 5432:
+
+```bash
+# bookings, search, and behaviour, with whichever model server is running
+uv run python -m eval.eval_tasks cpu-4b
+uv run python -m eval.eval_search cpu-4b tuning,held-out,fresh
+uv run python eval/eval_conversational.py
+# the check that runs on every push, no model needed
+uv run python eval/gate.py
+# tests
+uv run pytest
+```
+
+The first version of this project reported a perfect 1.00 for retrieval (`eval/eval_retrieval.py` and
+`eval/eval_holdout.py`, which still run). That score flattered it: the expected answers came from the same
+enriched fields the search filters on, eight of the 37 queries matched no car and scored 1.00 for returning
+nothing, and "after 2020" was counted as including 2020 on both sides. The sets above replaced it.
 
 ### Cost and privacy
 
@@ -171,45 +197,56 @@ extraction through the LLM instead.
 | Method | Path | Purpose |
 |--------|------|---------|
 | POST | `/chat` | Full conversational turn (intent to retrieval/booking to grounded reply) |
-| POST | `/chat/stream` | Same, streamed as NDJSON token events plus a final event (listings, bookings) |
+| POST | `/chat/stream` | Same, streamed as NDJSON token events plus a final event (bookings); matching cars are sent first |
 | GET | `/inventory` | Structured inventory retrieval (`make`, `model`, `year_min/max`, `mileage_max`, `color`, `body_type`, `q`) |
 | GET | `/inventory/{id}` | Single listing |
 | POST | `/auth/guest`, `/auth/register`, `/auth/login` | Issue a signed token, sent as `Authorization: Bearer` |
 | POST | `/leads` | Persist a qualified lead for the signed-in user |
 | GET | `/leads.csv` | Export leads (staff key) |
 | GET | `/users/me` | Long-term profile rehydration |
-| GET | `/health` | Liveness + listing count |
+| DELETE | `/users/me` | Erase the profile, conversations, and bookings |
+| POST | `/turns/{id}/rating` | Rate a reply as helpful or not |
+| GET, POST | `/staff/viewings`, `/staff/viewings/{id}` | List viewings, confirm or decline one (staff key) |
+| GET | `/health`, `/ready` | Liveness + listing count; ready once the database answers |
+
+`assistant/mcp_server.py` offers the search, the recalls, and the free viewing times to other assistants over
+MCP, read only.
 
 ### Out of scope / future work
 
-The prototype favours local files and in-memory state. To productionise: migrate the inventory to a data
-warehouse (Postgres to BigQuery/Snowflake) behind the same retrieval contract; promote lexical search to a
-managed vector store (pgvector/Chroma) with multilingual embeddings and reranking once the catalog is large;
-turn the one-off enrichment into a streaming pipeline that writes confidence-scored `price`/`mileage` columns
-(the point at which price could finally become a gated filter); move short-term memory to Redis and long-term
-memory to managed Postgres; and serve containerised FastAPI replicas behind a load balancer.
+1. **Left out on purpose:** Several agents working together, a hosted model, a managed cloud, and voice. Nothing
+   measured here called for them.
+2. **Known gaps:** There is no filter for a minimum mileage, two separate years are read as a range, the text of
+   a reply sometimes names fewer cars than the cards beside it, and the price model stays out of the app until
+   there are enough local prices to train it on.
+3. **Still needs a person:** The reference answers behind the extraction, search, photo, and recall scores were
+   written by a language model. `eval/label.py` opens a page for checking them.
+4. **In front of a real dealer:** TLS, rate limits, database backups, and a real inventory feed.
 
 ### Layout
 
 ```
 main.py                FastAPI backend
-app.py                 Streamlit client
+app.py, dealer.py      Streamlit pages for customers and for the dealer
+assistant/mcp_server.py  read-only tools for other assistants
 assistant/
   agent.py             two-stage router + dispatch (orchestration)
-  gateway.py           model routing, retries, fallback, caching, and usage
-  llm.py               completion + structured output
-  enrich.py            LLM extraction that builds enriched_dataset.json
-  query.py             rule-based query parsing (negation, alternatives, year bounds)
+  gateway.py, llm.py   model routing, retries, fallback, caching, structured output
+  query.py, matching.py  rule-based query parsing (negation, alternatives, spellings, Arabic)
   retrieval.py         hybrid structured + lexical search
-  auth.py              signed tokens + passcodes
-  memory.py            users, sessions, and bookings in Postgres
-  slots.py, booking.py date resolution + lead export
-  privacy.py           phone number masking
+  recalls.py           recall search for one car
+  vetting.py           removes anything but car words from listings
   grounding.py         checks each sentence of a reply against the facts
-  guardrails.py        out-of-scope decline messages
-  db.py, data.py, schemas.py, config.py, text.py
+  memory.py, db.py     users, sessions, and bookings in Postgres
+  slots.py, booking.py date resolution + lead export
+  telemetry.py, watch.py, otel.py  one row per reply, alarms, traces
+pipelines/             listings, recalls, and photos, read once ahead of time
+training/              the small reader, its data, training, and scores
 models.toml            which model servers to use, in order
-serving/               model download and GPU server
+serving/               GPU server and dashboards
+deploy/                Kubernetes files and the release check
+eval/                  scores, the replayed check, and the labelling page
 experiments/           benchmarks behind each decision, with raw results
+site/                  builds the results page from those results
 docs/decisions/        what was chosen, against what, and why
 ```

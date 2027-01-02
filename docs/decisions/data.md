@@ -8,10 +8,10 @@ model would add cost and errors to the second job, and rules make too many mista
 
 The extractor was tuned on the 100 cars the app shows, so a fair test needs listings it had never seen. The repo
 holds another 100 in `raw_dataset.csv`; 89 remain after removing one used by the app and repeated ads. They are
-harder than most: electric range, top speed, and warranty limits are all written in km, instalments outnumber
+harder than most; electric range, top speed, and warranty limits are all written in km, instalments outnumber
 prices, and "Black Edition" is not a colour.
 
-| 89 unseen listings | Rules: shown correctly | Rules: found | Model: shown correctly | Model: found |
+| 89 unseen listings | Rules, shown correctly | Rules, found | Model, shown correctly | Model, found |
 |--------------------|------------------------|--------------|------------------------|--------------|
 | Colour | 24 of 39 | 24 of 30 | 26 of 31 | 26 of 30 |
 | Mileage | 42 of 53 | 42 of 50 | 50 of 51 | 50 of 50 |
@@ -38,18 +38,19 @@ run streamlit run eval/label.py` opens a page for doing so.
    |---------------------------------|------|
    | Kept, one per car | 840,225 |
    | Merged, the same car listed again | 7,921 |
-   | Set aside: not a used car | 759,913 |
-   | Set aside: no price | 3,132 |
-   | Set aside: no usable VIN | 2,185 |
-   | Set aside: year, mileage, or price out of range | 785 |
+   | Set aside, not a used car | 759,913 |
+   | Set aside, no price | 3,132 |
+   | Set aside, no usable VIN | 2,185 |
+   | Set aside; year, mileage, or price out of range | 785 |
+
 3. **Safe to repeat:** Each file is remembered by its hash, so loading it twice changes nothing. A newer file
    updates a car and an older one does not.
 4. **Less personal data:** Seller names, addresses, and VINs are never written to the clean table. A shortened
    hash replaces the car and the seller, which is enough to merge repeats and to keep one seller's cars on one
-   side of a split. It is not full anonymity: someone who already has a VIN could hash it and look it up, so the
+   side of a split. It is not full anonymity; someone who already has a VIN could hash it and look it up, so the
    table stays local.
 
 ### Limits
 
 The snapshot covers a single day, so it cannot show how prices move or how a model ages. A scheduler was left
-out: one file and one command do not need one.
+out; one file and one command do not need one.

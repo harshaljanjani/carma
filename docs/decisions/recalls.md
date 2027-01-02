@@ -8,7 +8,7 @@ no recall can be invented.
 ### How it was measured
 
 Owners often write to the agency about a fault and name the recall they were sent. 600 such complaints became
-questions: every sentence mentioning the recall, a dealer, a repair, or a diagnosis was removed, and the recall
+questions; every sentence mentioning the recall, a dealer, a repair, or a diagnosis was removed, and the recall
 named became the right answer. Settings were chosen on 201 of them; the table shows the other 399, about recalls
 that do not appear in the first group.
 
@@ -26,7 +26,7 @@ that do not appear in the first group.
    chat model.
 2. **Saying no:** The model is worse at it. The 9B model was also asked to pick the matching recalls itself. Its
    first pick was right 69% of the time. With the right recall taken away, though, it admitted that none fitted
-   in only 39% of cases. The app therefore never claims a match: it shows the closest records and lets the
+   in only 39% of cases. The app therefore never claims a match; it shows the closest records and lets the
    customer judge.
 
 ### What the answer does not claim
@@ -44,4 +44,4 @@ higher. The questions are written by US owners in English. Arabic questions are 
 urgent and recent recalls rather than the closest. Model names were matched to US names by hand in
 `pipelines/recalls.py`, and a customer asking about a C-Class may see recalls for a version with another engine.
 
-Raw numbers: `experiments/results/retrieval.json` and `retrieval-pick-gpu-9b.json`.
+Raw numbers are in `experiments/results/retrieval.json` and `retrieval-pick-gpu-9b.json`.

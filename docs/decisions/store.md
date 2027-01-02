@@ -28,7 +28,7 @@ preferred answer until a requirement ruled it out.
 | Postgres (unique index) | saturated | 3.6 ms | 27 ms | 0 |
 
 The double booking came from a missing unique index, not from SQLite; adding one line of schema fixes it in
-either store, and at a realistic load SQLite is the faster of the two. Its weakness is fairness: when writers
+either store, and at a realistic load SQLite is the faster of the two. Its weakness is fairness; when writers
 queue, one of them can wait for seconds. On this evidence alone the move would not be justified.
 
 ### Documents
@@ -59,4 +59,4 @@ set; that strengthens the case for the index on broad filters and leaves the veh
 measured without a vector index, so its broad-filter numbers understate it. All stores ran on one 16-core
 machine with the client alongside, and no network between them.
 
-Raw numbers: `experiments/results/store.json` and `experiments/results/vectors.json`.
+Raw numbers are in `experiments/results/store.json` and `experiments/results/vectors.json`.

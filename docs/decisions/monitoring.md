@@ -25,7 +25,7 @@ replies rated unhelpful all read that one table, so they work with nothing else 
 replies. Simulated ordinary traffic sets off at most 4 alarms in 200 checks, and each kind of trouble is noticed
 in at least 49 of 50 (`tests/test_watch.py`).
 
-### Exercise: the model server stops
+### Exercise, the model server stops
 
 This was a planned test on one machine, not a real incident. Three scripted customers were chatting with the CPU
 model when its server was stopped, and it was started again about two minutes later.
@@ -33,7 +33,7 @@ model when its server was stopped, and it was started again about two minutes la
 | Time | What happened |
 |------|---------------|
 | 22:05:24 | the model server is stopped |
-| 22:05:41 | the first check raises the alarm: 871 of 1,596 replies came from fixed rules |
+| 22:05:41 | the first check raises the alarm; 871 of 1,596 replies came from fixed rules |
 | 22:07:32 | **the alarm goes quiet while the model is still down** |
 | 22:07:33 | the model server is started |
 | 22:09 | the first full minute without a reply from rules |
@@ -44,7 +44,7 @@ model when its server was stopped, and it was started again about two minutes la
    two minutes the outage itself had raised the limit from 5% to 53%. The limit can now never exceed twice the
    allowed rate.
 3. **The one failed reply:** It was a bug. The server stopped during a reply, before its first word, and the
-   customer got an empty message. The log of that moment was not kept, so the exact cause is an inference: tests
+   customer got an empty message. The log of that moment was not kept, so the exact cause is an inference; tests
    that cut a stream in six ways found four that the app did not handle, including an error sent inside the
    stream. All six now move on to the next model or to the rules.
 
@@ -63,8 +63,8 @@ write the right answer before one counts as a test.
 
 ### Limits
 
-The limits are starting values, not learned from real customers. On a 4-core CPU the 8-second target is missed
-most of the time, so that alarm stays on (see `serving.md`). Nothing sends the alarm anywhere: `python -m
-assistant.watch` exits with an error, which a scheduler can act on.
+The limits are starting values, not learned from real customers. On a 4-core CPU half of the replies start
+within 6 seconds, but the slowest need about 27, so that alarm stays on (see `serving.md`). Nothing sends the
+alarm anywhere; `python -m assistant.watch` exits with an error, which a scheduler can act on.
 
-Raw numbers: `experiments/results/outage-exercise.json`.
+Raw numbers are in `experiments/results/outage-exercise.json`.

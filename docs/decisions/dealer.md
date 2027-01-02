@@ -6,7 +6,7 @@ running process.
 
 ### What was compared
 
-LangGraph is built for this: a workflow pauses, saves its place in Postgres, and resumes when a person answers.
+LangGraph is built for this; a workflow pauses, saves its place in Postgres, and resumes when a person answers.
 It was set against four extra columns on the `bookings` table. Each design handled 60 bookings, and the process
 was killed twice in each one at a random moment, then started again.
 
@@ -15,7 +15,7 @@ was killed twice in each one at a random moment, then started again.
 | Columns on the table (chosen) | 120 | 0 | 0 | 9 | 0 |
 | LangGraph with Postgres checkpoints | 120 | 0 | 0 | 0 | 17 |
 
-1. **Crashes:** Both survive. The table's repeats come from a deliberate order: the customer is told first and
+1. **Crashes:** Both survive. The table's repeats come from a deliberate order; the customer is told first and
    marked as told afterwards. The other order could lose the message, and hearing "the dealer confirmed" twice
    does no harm. LangGraph has the same gap between a step and its checkpoint; the kills did not happen to land
    in it.

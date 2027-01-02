@@ -20,7 +20,7 @@ On a sample of 400 of these cars, asking the 9B language model for a price gave 
 
 A single number hides how unsure the model is, so it also gives a range meant to contain the price 80% of the
 time. On unseen sellers it did so 79.6% of the time, up from 77.2% before calibration. The average hides weak
-spots: 77% for rare models and 73% above $150,000.
+spots, 77% for rare models and 73% above $150,000.
 
 ### Why it is not in the app
 
@@ -35,4 +35,4 @@ not exist in the US data. Fourteen cars are too few to learn a correction from. 
 would cost a customer or a dealer real money, so nothing is said. Dubai listings with a few thousand stated
 prices would change this decision.
 
-Raw numbers: `experiments/results/price.json` and `price-llm-gpu-9b.json`.
+Raw numbers are in `experiments/results/price.json` and `price-llm-gpu-9b.json`.

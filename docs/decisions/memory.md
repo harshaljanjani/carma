@@ -7,7 +7,7 @@ language model.
 
 | Choice | Why | Rejected |
 |--------|-----|----------|
-| Named facts in Postgres | four facts are all the app acts on, and each can be shown, corrected, and deleted | a memory framework or a vector store of past chats: nothing here needs a search through old conversations |
+| Named facts in Postgres | four facts are all the app acts on, and each can be shown, corrected, and deleted | a memory framework or a vector store of past chats; nothing here needs a search through old conversations |
 | Facts expire after 90 days | a budget from last spring misleads more than it helps | keeping them forever, or asking the customer to confirm them each time |
 | Repeating a preference renews it | it shows the customer still cares | counting age from the first mention |
 | The last 6 messages go to the model | the state of a booking is kept as data, so older text adds length and no meaning | sending the whole conversation, which a CPU model reads at about 60 tokens a second |

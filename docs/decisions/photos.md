@@ -11,7 +11,7 @@ such in the catalog.
 | Body type | 35 | 58 | 49 of 50 that were labelled | 93 |
 
 For customers, a search for white cars now finds 27 of the 29 instead of 6. Over white, black, gray, silver,
-blue, and red, the searches find 77 of 92 cars instead of 19, and show 3 cars of another colour.
+blue, and red, the searches find 80 of 91 cars instead of 19, and show 3 cars of another colour.
 
 ### Why it is done this way
 
@@ -33,7 +33,7 @@ recorded those as the colour of the car, which the photos show to be white and b
 
 The labels come from a second language model that looked at each photo without seeing the first one's answer. No
 person has checked them, and gray against silver or dark blue against black is often a matter of opinion, so
-some photos accept two names. Photo search ("one that looks like this") was not built: with 100 cars, colour and
+some photos accept two names. Photo search ("one that looks like this") was not built; with 100 cars, colour and
 body type already narrow the list enough.
 
-Raw numbers: `experiments/results/photos-gpu-9b.json`; labels: `experiments/photos/labels.json`.
+Raw numbers are in `experiments/results/photos-gpu-9b.json`, and the labels in `experiments/photos/labels.json`.
