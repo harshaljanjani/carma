@@ -206,7 +206,7 @@ def _full_name(listing):
 def _listing_facts(listing):
     parts = [f"id={listing.listing_id}", f"{listing.year} {listing.make} {listing.model} {_trim(listing)}".strip()]
     if listing.color:
-        parts.append(f"colour {listing.color}")
+        parts.append(f"colour {listing.color}" + " in the photo" * ("color" in listing.from_photo))
     if listing.body_type:
         parts.append(f"body {listing.body_type}")
     if listing.mileage_km is not None:

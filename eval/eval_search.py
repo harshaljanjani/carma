@@ -17,6 +17,7 @@ from assistant.schemas import FilterQuery
 from experiments.manifest import save
 
 GOLD_FILE = Path(__file__).resolve().parent / "gold" / "listings.json"
+PHOTOS = json.loads((Path(__file__).resolve().parent.parent / "experiments" / "photos" / "labels.json").read_text())["photos"]
 GOLD = {row["listing_id"]: row for row in json.loads(GOLD_FILE.read_text())["listings"]}
 
 
@@ -42,7 +43,11 @@ def fixed_names(session, query):
 
 
 def color(listing):
-    return GOLD[listing.listing_id]["color"]
+    written = GOLD[listing.listing_id]["color"]
+    if written:
+        return written
+    seen = PHOTOS[str(listing.listing_id)]["color"]
+    return listing.color if listing.color in seen else next(iter(seen), None)
 
 
 def driven(listing, low, high):

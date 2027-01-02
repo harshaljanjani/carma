@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "ran_at": "2026-12-16T15:11:04+00:00",
-    "code_version": "7aa198d",
+    "ran_at": "2026-12-16T22:43:57+00:00",
+    "code_version": "e691b51",
     "uncommitted_changes": true,
     "python": "3.12.13",
     "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
@@ -10,7 +10,7 @@
       "openai": "3.66.0"
     },
     "data": {
-      "listings.json": "6c72a2b015a88dcb",
+      "listings.json": "8ee83fa4d2e63074",
       "cleaned_dataset.csv": "294a29189881a53a"
     },
     "config": {
@@ -21,17 +21,22 @@
     {
       "method": "rules",
       "field": "color",
-      "right": 23,
+      "right": 21,
       "wrong": 0,
-      "invented": 15,
+      "invented": 17,
       "missed": 1,
-      "precision": 0.605,
-      "recall": 0.958,
+      "precision": 0.553,
+      "recall": 0.955,
       "errors": [
         {
           "listing_id": 3,
           "expected": null,
           "got": "beige"
+        },
+        {
+          "listing_id": 5,
+          "expected": null,
+          "got": "red"
         },
         {
           "listing_id": 14,
@@ -87,6 +92,11 @@
           "listing_id": 70,
           "expected": null,
           "got": "black"
+        },
+        {
+          "listing_id": 72,
+          "expected": null,
+          "got": "white"
         },
         {
           "listing_id": 81,
@@ -225,21 +235,10 @@
       "right": 22,
       "wrong": 0,
       "invented": 0,
-      "missed": 2,
+      "missed": 0,
       "precision": 1.0,
-      "recall": 0.917,
-      "errors": [
-        {
-          "listing_id": 5,
-          "expected": "red",
-          "got": null
-        },
-        {
-          "listing_id": 72,
-          "expected": "white",
-          "got": null
-        }
-      ]
+      "recall": 1.0,
+      "errors": []
     },
     {
       "method": "model",
@@ -255,12 +254,12 @@
     {
       "method": "model",
       "field": "price_aed",
-      "right": 11,
+      "right": 12,
       "wrong": 0,
       "invented": 0,
-      "missed": 3,
+      "missed": 2,
       "precision": 1.0,
-      "recall": 0.786,
+      "recall": 0.857,
       "errors": [
         {
           "listing_id": 13,
@@ -271,11 +270,6 @@
           "listing_id": 32,
           "expected": 70000,
           "got": null
-        },
-        {
-          "listing_id": 66,
-          "expected": 79999,
-          "got": null
         }
       ]
     },
@@ -285,21 +279,10 @@
       "right": 22,
       "wrong": 0,
       "invented": 0,
-      "missed": 2,
+      "missed": 0,
       "precision": 1.0,
-      "recall": 0.917,
-      "errors": [
-        {
-          "listing_id": 5,
-          "expected": "red",
-          "got": null
-        },
-        {
-          "listing_id": 72,
-          "expected": "white",
-          "got": null
-        }
-      ]
+      "recall": 1.0,
+      "errors": []
     },
     {
       "method": "shipped catalog",

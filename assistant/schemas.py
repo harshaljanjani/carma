@@ -77,6 +77,7 @@ class Listing(BaseModel):
     title: str
     color: Optional[str] = None
     body_type: Optional[str] = None
+    from_photo: List[str] = Field(default_factory=list, description="Facts read from the photo, not written by the dealer")
     mileage_km: Optional[int] = None
     price_aed: Optional[int] = None
     price_is_estimate: bool = False

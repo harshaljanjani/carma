@@ -1,0 +1,1331 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-16T22:33:53+00:00",
+    "code_version": "c786006",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {},
+    "data": {
+      "labels.json": "685c8d4422d667f9",
+      "photos.json": "456ec2abac8c555b"
+    },
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "labels_checked_by_a_person": false
+    }
+  },
+  "results": {
+    "summary": {
+      "color": {
+        "written": 22,
+        "filled": 68,
+        "right": 65,
+        "wrong": 3,
+        "left empty": 10,
+        "not labelled": 0
+      },
+      "body_type": {
+        "written": 35,
+        "filled": 58,
+        "right": 49,
+        "wrong": 1,
+        "left empty": 7,
+        "not labelled": 8
+      }
+    },
+    "rows": [
+      {
+        "car": "2: 2019 Mercedes-Benz C-Class",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "blue"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "3: 2018 Land Rover Range Rover Velar",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "4: 2019 Mercedes-Benz E-Class",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "5: 2017 Mercedes-Benz C-Class",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "6: 2018 Mini Cooper",
+        "field": "color",
+        "answer": "red",
+        "label": [
+          "red"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "7: 2024 Mercedes-Benz G-Class Brabus",
+        "field": "color",
+        "answer": "gray",
+        "label": [
+          "gray"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "8: 2016 Porsche Cayenne",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "9: 2022 Bentley Bentayga",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "10: 2017 Rolls-Royce Dawn",
+        "field": "color",
+        "answer": "orange",
+        "label": [
+          "orange",
+          "brown"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "11: 2016 Nissan Altima",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "12: 2019 Mazda 3",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "gray"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "car": "13: 2020 Renault Megane",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "red"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "14: 2020 Mercedes-Benz C-Class",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "silver",
+          "gray",
+          "beige"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "17: 2020 Bentley Continental",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "white"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "18: 2016 Infiniti Q50",
+        "field": "color",
+        "answer": "red",
+        "label": [
+          "red"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "19: 2018 BMW X1",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "blue"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "22: 2024 Aston Martin Dbx",
+        "field": "color",
+        "answer": "gray",
+        "label": [
+          "gray",
+          "blue"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "24: 2013 Bentley Flying Spur",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "silver"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "25: 2018 BMW X6",
+        "field": "color",
+        "answer": "silver",
+        "label": [
+          "gray"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "car": "26: 2022 Lincoln Aviator",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "28: 2025 Hyundai Tucson",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white",
+          "silver"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "29: 2023 Peugeot Landtrek",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "30: 2018 Rolls-Royce Phantom",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "31: 2016 Jaguar Xe",
+        "field": "color",
+        "answer": null,
+        "label": [],
+        "outcome": "left empty"
+      },
+      {
+        "car": "32: 2019 Jaguar F-Pace",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "33: 2020 Mercedes-Benz C-Class",
+        "field": "color",
+        "answer": "silver",
+        "label": [
+          "silver"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "35: 2017 Mini Cooper",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "blue",
+          "black"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "36: 2020 Mercedes-Benz G-Class",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "37: 2019 Chevrolet Camaro",
+        "field": "color",
+        "answer": "silver",
+        "label": [
+          "silver"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "40: 2024 Mercedes-Benz Gls-Class",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "41: 2021 Nissan Xterra",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "42: 2019 Rolls-Royce Ghost",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "43: 2006 Hummer H3",
+        "field": "color",
+        "answer": "silver",
+        "label": [
+          "silver",
+          "gray",
+          "beige"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "44: 2019 Land Rover Range Rover Sport",
+        "field": "color",
+        "answer": "purple",
+        "label": [
+          "red",
+          "purple"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "45: 2022 Mercedes-Benz E-Class",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "blue",
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "46: 2009 Mercedes-Benz Slr",
+        "field": "color",
+        "answer": "silver",
+        "label": [
+          "gray",
+          "silver"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "47: 2017 Maserati Levante",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "49: 2022 Lamborghini Aventador",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "green"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "50: 2003 Mercedes-Benz E-Class",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "51: 2004 Mercedes-Benz E-Class",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "52: 2015 Mercedes-Benz S-Class",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "53: 2014 Ford Explorer",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "55: 2012 Ford Explorer",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "black"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "car": "56: 2022 BMW 3-Series",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "white"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "58: 2009 Bentley Brooklands",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "gray",
+          "silver",
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "59: 2014 Mini Countryman",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "60: 2019 Volkswagen Beetle",
+        "field": "color",
+        "answer": "red",
+        "label": [
+          "red"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "62: 2010 Ford Explorer",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "blue"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "63: 2017 Mini Countryman",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "65: 2021 Dodge Challenger",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "66: 2024 Opel Grandland X",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "blue"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "67: 2022 Nissan Patrol Safari",
+        "field": "color",
+        "answer": "beige",
+        "label": [
+          "beige",
+          "gold",
+          "gray",
+          "silver"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "68: 2023 Lexus Lx-Series",
+        "field": "color",
+        "answer": "gray",
+        "label": [
+          "gray"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "70: 2013 Mercedes-Benz Glk-Class",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "72: 2019 Mercedes-Benz C-Class",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "blue"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "73: 2017 Rolls-Royce Wraith",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "74: 2008 Rolls-Royce Phantom",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "75: 2015 Jeep Wrangler",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "76: 2021 Toyota Highlander",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "blue",
+          "gray"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "77: 2019 Audi A5",
+        "field": "color",
+        "answer": "gray",
+        "label": [
+          "gray"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "78: 2020 Nissan Versa",
+        "field": "color",
+        "answer": "orange",
+        "label": [
+          "orange"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "79: 2004 Bentley Continental",
+        "field": "color",
+        "answer": "silver",
+        "label": [
+          "silver"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "81: 2006 Bentley Continental",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "82: 2019 Rolls-Royce Dawn",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "83: 2018 Mercedes-Benz S-Class",
+        "field": "color",
+        "answer": "silver",
+        "label": [
+          "silver"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "84: 2024 Genesis G90",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "85: 2021 Mercedes-Benz Amg",
+        "field": "color",
+        "answer": "gray",
+        "label": [
+          "gray",
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "86: 2024 Lamborghini Revuelto",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "87: 2020 Kia Sportage",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "88: 2023 Hyundai Genesis",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "89: 2022 Mini Cooper",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "91: 2009 Toyota Land Cruiser",
+        "field": "color",
+        "answer": "black",
+        "label": [
+          "black"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "93: 2016 Land Rover Lr4",
+        "field": "color",
+        "answer": "blue",
+        "label": [
+          "blue"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "95: 2023 Toyota Rav 4",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "97: 2015 Aston Martin Vanquish",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "blue"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "98: 2020 Toyota Hiace",
+        "field": "color",
+        "answer": "white",
+        "label": [
+          "white"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "99: 2020 Mini Cooper",
+        "field": "color",
+        "answer": "red",
+        "label": [
+          "red"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "100: 2016 Bentley Continental",
+        "field": "color",
+        "answer": null,
+        "label": [
+          "black"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "1: 2013 Ford Explorer",
+        "field": "body_type",
+        "answer": "suv",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "2: 2019 Mercedes-Benz C-Class",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "6: 2018 Mini Cooper",
+        "field": "body_type",
+        "answer": "hatchback",
+        "label": [
+          "hatchback"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "7: 2024 Mercedes-Benz G-Class Brabus",
+        "field": "body_type",
+        "answer": "pickup",
+        "label": [
+          "pickup"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "9: 2022 Bentley Bentayga",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "10: 2017 Rolls-Royce Dawn",
+        "field": "body_type",
+        "answer": "convertible",
+        "label": [
+          "convertible"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "11: 2016 Nissan Altima",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "12: 2019 Mazda 3",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan",
+          "hatchback"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "13: 2020 Renault Megane",
+        "field": "body_type",
+        "answer": null,
+        "label": [
+          "hatchback"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "14: 2020 Mercedes-Benz C-Class",
+        "field": "body_type",
+        "answer": null,
+        "label": [
+          "sedan"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "16: 2009 Mitsubishi Pajero Sport",
+        "field": "body_type",
+        "answer": "suv",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "18: 2016 Infiniti Q50",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "22: 2024 Aston Martin Dbx",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "23: 2017 Nissan X-Trail",
+        "field": "body_type",
+        "answer": "suv",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "28: 2025 Hyundai Tucson",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "29: 2023 Peugeot Landtrek",
+        "field": "body_type",
+        "answer": "pickup",
+        "label": [
+          "pickup"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "30: 2018 Rolls-Royce Phantom",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "31: 2016 Jaguar Xe",
+        "field": "body_type",
+        "answer": null,
+        "label": [],
+        "outcome": "left empty"
+      },
+      {
+        "car": "32: 2019 Jaguar F-Pace",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "33: 2020 Mercedes-Benz C-Class",
+        "field": "body_type",
+        "answer": "wagon",
+        "label": [
+          "wagon"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "35: 2017 Mini Cooper",
+        "field": "body_type",
+        "answer": null,
+        "label": [
+          "hatchback"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "36: 2020 Mercedes-Benz G-Class",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "37: 2019 Chevrolet Camaro",
+        "field": "body_type",
+        "answer": "convertible",
+        "label": [
+          "convertible"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "39: 2015 Maserati Ghibli",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "42: 2019 Rolls-Royce Ghost",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "43: 2006 Hummer H3",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "45: 2022 Mercedes-Benz E-Class",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "47: 2017 Maserati Levante",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "48: 2010 Mitsubishi Pajero",
+        "field": "body_type",
+        "answer": "suv",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "50: 2003 Mercedes-Benz E-Class",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "51: 2004 Mercedes-Benz E-Class",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "52: 2015 Mercedes-Benz S-Class",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "53: 2014 Ford Explorer",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "55: 2012 Ford Explorer",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "56: 2022 BMW 3-Series",
+        "field": "body_type",
+        "answer": null,
+        "label": [
+          "sedan"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "58: 2009 Bentley Brooklands",
+        "field": "body_type",
+        "answer": "coupe",
+        "label": [
+          "coupe"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "62: 2010 Ford Explorer",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "65: 2021 Dodge Challenger",
+        "field": "body_type",
+        "answer": "coupe",
+        "label": [
+          "coupe"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "66: 2024 Opel Grandland X",
+        "field": "body_type",
+        "answer": "hatchback",
+        "label": [
+          "suv"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "car": "67: 2022 Nissan Patrol Safari",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "69: 2008 Mitsubishi Pajero",
+        "field": "body_type",
+        "answer": "suv",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "70: 2013 Mercedes-Benz Glk-Class",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "72: 2019 Mercedes-Benz C-Class",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "73: 2017 Rolls-Royce Wraith",
+        "field": "body_type",
+        "answer": "coupe",
+        "label": [
+          "coupe"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "75: 2015 Jeep Wrangler",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "76: 2021 Toyota Highlander",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "77: 2019 Audi A5",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "coupe",
+          "hatchback",
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "78: 2020 Nissan Versa",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "80: 2024 Volkswagen Golf",
+        "field": "body_type",
+        "answer": null,
+        "label": [
+          "hatchback"
+        ],
+        "outcome": "left empty"
+      },
+      {
+        "car": "81: 2006 Bentley Continental",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "82: 2019 Rolls-Royce Dawn",
+        "field": "body_type",
+        "answer": "convertible",
+        "label": [
+          "convertible"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "83: 2018 Mercedes-Benz S-Class",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "84: 2024 Genesis G90",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "85: 2021 Mercedes-Benz Amg",
+        "field": "body_type",
+        "answer": "coupe",
+        "label": [
+          "coupe",
+          "sedan",
+          "hatchback"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "86: 2024 Lamborghini Revuelto",
+        "field": "body_type",
+        "answer": "coupe",
+        "label": [
+          "coupe"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "87: 2020 Kia Sportage",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "88: 2023 Hyundai Genesis",
+        "field": "body_type",
+        "answer": "sedan",
+        "label": [
+          "sedan"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "90: 2012 Mitsubishi Pajero",
+        "field": "body_type",
+        "answer": "suv",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "91: 2009 Toyota Land Cruiser",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "93: 2016 Land Rover Lr4",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "94: 2013 Mitsubishi Pajero",
+        "field": "body_type",
+        "answer": "suv",
+        "label": null,
+        "outcome": "not labelled"
+      },
+      {
+        "car": "95: 2023 Toyota Rav 4",
+        "field": "body_type",
+        "answer": "suv",
+        "label": [
+          "suv"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "98: 2020 Toyota Hiace",
+        "field": "body_type",
+        "answer": "van",
+        "label": [
+          "van"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "99: 2020 Mini Cooper",
+        "field": "body_type",
+        "answer": "hatchback",
+        "label": [
+          "hatchback"
+        ],
+        "outcome": "right"
+      },
+      {
+        "car": "100: 2016 Bentley Continental",
+        "field": "body_type",
+        "answer": null,
+        "label": [
+          "convertible"
+        ],
+        "outcome": "left empty"
+      }
+    ]
+  }
+}

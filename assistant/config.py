@@ -10,6 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 CLEANED_CSV = BASE_DIR / "cleaned_dataset.csv"
 ENRICHED_JSON = BASE_DIR / "enriched_dataset.json"
 RECALLS_JSON = BASE_DIR / "recalls.json"
+PHOTOS_JSON = BASE_DIR / "photos.json"
 LISTING_WORDS = BASE_DIR / "assistant" / "listing_words.txt"
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://carma:carma@localhost:5432/carma")
 

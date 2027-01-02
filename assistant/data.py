@@ -1,10 +1,11 @@
+import json
 from collections import Counter
 from functools import lru_cache
 
 import pandas as pd
 
 from . import enrich
-from .config import CLEANED_CSV
+from .config import CLEANED_CSV, PHOTOS_JSON
 from .privacy import mask_phones
 from .schemas import Listing
 from .text import tokens
@@ -25,10 +26,10 @@ def vetted_summary(row, facts):
 
 @lru_cache(maxsize=1)
 def catalog():
-    listings = {}
+    listings, seen = {}, json.loads(PHOTOS_JSON.read_text())
     for _, row in pd.read_csv(CLEANED_CSV).iterrows():
         lid = int(row["Listing_ID"])
-        ext = enriched().get(str(lid), {})
+        ext, photo = enriched().get(str(lid), {}), seen.get(str(lid), {})
         listings[lid] = Listing(
             listing_id=lid,
             year=int(row["year"]),
@@ -36,8 +37,9 @@ def catalog():
             model=str(row["model"]),
             trim=str(row["trim"]),
             title=mask_phones(str(row["title"])),
-            color=ext.get("color"),
-            body_type=ext.get("body_type"),
+            color=ext.get("color") or photo.get("color"),
+            body_type=ext.get("body_type") or photo.get("body_type"),
+            from_photo=[field for field in ("color", "body_type") if not ext.get(field) and photo.get(field)],
             mileage_km=ext.get("mileage_km"),
             price_aed=ext.get("price_aed"),
             price_is_estimate=ext.get("price_is_estimate", False),
