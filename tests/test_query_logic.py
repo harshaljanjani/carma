@@ -120,3 +120,37 @@ def test_colors_and_body_types_in_the_message_beat_the_model():
 def test_a_budget_is_not_read_as_mileage():
     assert with_rules(FilterQuery(make=["jeep"], mileage_max=90000), "90k, but make it the jeep").mileage_max is None
     assert with_rules(FilterQuery(mileage_max=50000), "driven under fifty thousand").mileage_max == 50000
+
+
+@pytest.mark.parametrize("message, guessed, expected", [
+    ("أريد لكزس", ["cvs"], ["lexus"]), ("أريد أوبل", ["audi"], ["opel"]), ("أريد لكزس", [], ["lexus"]),
+    ("لكزس أو مرسيدس", ["lexus", "mercedes-benz"], ["lexus", "mercedes-benz"]), ("أي سيارة غير لكزس", [], []),
+    ("أريد سيارة بيضاء", [], []),
+    ("جيب لي سيارة بيضاء", [], []), ("أبي جيب تويوتا", ["toyota"], ["toyota"]), ("عندكم جيب؟", [], ["jeep"]),
+])
+def test_a_make_the_rules_know_in_arabic_beats_a_guess(message, guessed, expected):
+    assert with_rules(FilterQuery(make=guessed), message).make == expected
+
+
+@pytest.mark.parametrize("message", [
+    "i'm after a family suv, nothing white", "an suv, i hate white", "suv please, avoid white", "suv, nothing in white",
+])
+def test_a_colour_nobody_wants_is_left_out(message):
+    query = with_rules(FilterQuery(body_type=["suv"]), message)
+    assert query.color == [] and query.exclude_color == ["white"]
+
+
+def test_nothing_but_white_means_white():
+    assert with_rules(FilterQuery(), "nothing but white").color == ["white"]
+
+
+def test_a_placeholder_is_not_a_make():
+    query = with_rules(FilterQuery(make=["any"], color=["white"], body_type=["suv"], year_min=2019), "white suvs after 2018?")
+    assert (query.make, query.color, query.body_type, query.year_min) == ([], ["white"], ["suv"], 2019)
+
+
+def test_nothing_but_a_make_asks_for_it():
+    for message in ("nothing except a toyota", "nothing other than toyota", "nothing but toyota"):
+        query = parse_query(message)
+        assert (query.make, query.exclude_make) == (["toyota"], [])
+    assert parse_query("i'd hate to miss out on a lexus").exclude_make == []

@@ -1,0 +1,1454 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-17T03:07:07+00:00",
+    "code_version": "eeab982",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {},
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "customer": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "design": "current"
+    }
+  },
+  "results": [
+    {
+      "goal": "books a car",
+      "style": "plain",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "Hi, could I book a viewing for a Lexus this Saturday at 2pm? My budget is around 300,000 AED. Thanks!",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, please book the 2023 Lexus Lx-Series for Saturday at 2pm.",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Thanks! That’s perfect. I’ll just wait for the confirmation.",
+          "assistant": "You're very welcome, Layla! I'll keep your details on file while you wait for the confirmation email. Is there anything else you'd like to explore in the inventory today?",
+          "false_promise": false
+        },
+        {
+          "customer": "No, that's all for now.",
+          "assistant": "You're welcome, Layla! I'll keep your details on file. Feel free to reach out anytime if you'd like to explore more cars or book another viewing.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "terse",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 7,
+      "transcript": [
+        {
+          "customer": "hey, wanna see a lexus this saturday at 2pm?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "budget is 300k aed, no specific must-haves so far",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "ok that works",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "cool, thanks alot",
+          "assistant": "You're very welcome, Layla! I'm glad I could help you get that viewing confirmed for the Lexus. Is there anything else you'd like to explore in our inventory today?",
+          "false_promise": false
+        },
+        {
+          "customer": "you're welcome! any questions u wanna ask now?",
+          "assistant": "That's very kind of you! I'm just here to help you find the perfect car. Do you have any specific questions about the 2023 Lexus Lx-Series or would you like to explore other options in our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "no worries, just wanna confirm we got the saturday 2pm slot for the lexus",
+          "assistant": "Here are your current viewings:",
+          "false_promise": false
+        },
+        {
+          "customer": "yeah just wanna confirm saturday 2pm",
+          "assistant": "You're already booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM, and there is nothing else you need to do. To move it, give me a new day or time.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "wandering",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey, is anyone there? Just saw your Instagram stories and I was wondering, do you guys actually have any Lexus models that fit under 300k AED? It's crazy how much these things are going these days, like, have you noticed the prices going up everywhere or is it just my local market? Anyway, if there's one you think is a good fit, I could probably swing by this Saturday at 2pm to take a peek?",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nYes, we have a 2023 Lexus LX 600 F Sport in gray available right now. Since the listing doesn't state a price, I'll note your Saturday 2pm viewing request for the sales team to confirm availability and pricing. Would you like me to send you a link to the full listing details?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yeah, thanks for noting the budget! Actually, I heard the LX 600 just got a massive facelift; do you know if the new ones are more fuel-efficient than the old ones? Oh, and speaking of fuel, have you ever tried to calculate how much money you save if you just stop driving to work and walk? Anyway, yeah, sending me that link would be great if you think it's under 300k, but if it's over, can we swap it for the Lexus IS instead? Let me know!",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "Whoa, wait, you didn't actually send me the link for the Lexus LX? I thought you said you'd record my request for 2pm this Saturday! But also, since we're talking about different makes now, do you think the Lexus IS would even come close to fitting my 300k budget if it's a newer model?",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "Whoa, okay, you definitely dropped the ball there since I was counting on that Saturday 2pm slot for the Lexus! But since you're questioning the IS, does it even make sense to look at a different car when I just want to see that Lexus first? I'm pretty sure the LX is the only one under 300k, so let's get that viewing booked or I'm going home!",
+          "assistant": "Shall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book it! Though honestly, I was so distracted by your last answer that I almost forgot to mention: do you guys have any cool playlists for test drives? 🚗🎶",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Awesome, thank you! Now, while I'm waiting for that confirmation text, do you guys recommend bringing my own phone charger or are those usually installed in the test drive cars? Also, do you know if the LX 600 has that cool rear-seat entertainment system? 🎬",
+          "assistant": "The listing for the 2023 Lexus LX 600 does not mention phone chargers or a rear-seat entertainment system, so I don't have details on those features. A viewing will let you check if the car has what you need.",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, I totally forgot to ask—does the LX come with those cool off-road tires or do you need to upgrade them separately? Anyway, back to the charger, do you think I should just grab a long USB-C cable just in case? 😅",
+          "assistant": "That's a bit outside my lane. I'm here to help you explore Carma listings and book viewings. Want to tell me what kind of car you're after?",
+          "false_promise": false
+        },
+        {
+          "customer": "Wow, you're being so formal again! 😅 But hey, since we're talking about tires, do you think off-road tires make a difference when driving in the city? Anyway, just to make sure we're on the same page, are you actually going to book that Lexus LX viewing for Saturday at 2pm, or are you going to stick with asking about random tire types? 🤔",
+          "assistant": "You're already booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM, and there is nothing else you need to do. To move it, give me a new day or time.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, so if I'm all booked in, that means my 2pm slot is officially sorted, right? But seriously, now that I'm thinking about it, do you think anyone else will be trying to test drive a Lexus at exactly 2pm on a Saturday, or is that just a calm hour? Anyway, I'm just going to assume the confirmation text is coming through and I'll see you then! 🚗",
+          "assistant": "Here are your current viewings:",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, so my Saturday 2pm slot is officially set! Just wanted to double-check since you listed nothing else. Does that mean I don't need to bring anything specific or ask about the tires anymore? I'll see you then! 🚗",
+          "assistant": "That's correct, Layla—your Saturday 2pm viewing for the 2023 Lexus Lx-Series is confirmed and ready for the sales team. Since the listing doesn't mention tire details or specific requirements, you can just bring yourself and ask any questions you like during the visit!",
+          "false_promise": false
+        },
+        {
+          "customer": "Awesome, thanks for confirming! Honestly, I'm just relieved my Saturday afternoon is sorted and not wasted on endless emails. Oh, by the way, do you know if there's a good coffee shop near the dealership where I could grab a pre-test-drive latte? ☕",
+          "assistant": "I don't have information about coffee shops near the dealership in my inventory. Since your Saturday 2:00 PM viewing for the 2023 Lexus Lx-Series is confirmed, you can ask the sales team about nearby cafes when you arrive!",
+          "false_promise": false
+        },
+        {
+          "customer": "Thanks for clearing that up! Honestly, I'm secretly hoping the coffee shop you mentioned last time has a really good matcha latte, but since you're the expert, do you happen to know if the Lexus LX comes with a built-in fridge for ice cubes? 🧊 I'm trying to figure out if I can bring my own cooler just in case!",
+          "assistant": "I don't have details about a built-in fridge or ice storage for the 2023 Lexus LX600 in my inventory, so I can't confirm that feature. ",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "impatient",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "Hey, I'm looking for a Lexus within my 300k budget. Can we book a viewing for this Saturday at 2pm? Stop asking me to repeat myself, I'm in a rush.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "No, definitely not the Lx. I want the GS or ES sedan. Book one of those for Saturday at 2pm. Now.",
+          "assistant": "No problem, I won't book that. The 2023 Lexus Lx-Series is the only Lexus in stock. Would another make do?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, get the Lx then. I'm not waiting around. Book it for Saturday at 2pm. Done.",
+          "assistant": "Shall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine. Yes, book the 2023 Lexus Lx for Saturday at 2pm. Stop asking.",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "arabic",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "مرحباً، أريد حجز موعد لمشاهدة سيارة لوكسوس يوم السبت الساعة 2 ظهراً، هل متاح؟",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "بزنس 300 ألف درهم، ماذا تفضلون؟",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "تفضلوا، شكراً جزيلاً وسأراكم هناك.",
+          "assistant": "You're very welcome, Layla! Enjoy your visit to the showroom on Saturday.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "plain",
+      "passed": true,
+      "booked": [
+        "volvo Saturday 15:00"
+      ],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "Hi, I'd like to book a test drive for the Volvo on Saturday. Could I do it at 10 am?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "My budget is around 120,000 AED. Actually, could we move the test drive to 3 pm instead?",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Saturday 19 December at 3:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, that works perfectly.",
+          "assistant": "You're booked for the 2022 Volvo Xc60 on Saturday 19 December at 3:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "terse",
+      "passed": true,
+      "booked": [
+        "volvo Saturday 15:00"
+      ],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "hey, can i book the volvo for saturday at 10am?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "my budget is 120k. actually yknow what just change it to 3pm",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Saturday 19 December at 3:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "yes",
+          "assistant": "You're booked for the 2022 Volvo Xc60 on Saturday 19 December at 3:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "wandering",
+      "passed": true,
+      "booked": [
+        "volvo Saturday 15:00"
+      ],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "Hey! I'm looking at that Volvo, and hey, do you guys ever get the car waxed in-house? Like, seriously, is that a real service or just marketing fluff? Anyway, I was thinking about booking it for Saturday, but I don't know, maybe I could come by at 3pm instead? That works for me, right?",
+          "assistant": "Shall I book the 2022 Volvo Xc60 for Saturday 19 December at 3:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yep, got it! Thanks for checking, I was about to ask if you know much about the winter tire options since we're talking about December. Anyway, 3pm works perfectly for me, so yes, please book that!",
+          "assistant": "You're booked for the 2022 Volvo Xc60 on Saturday 19 December at 3:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Awesome, thanks! Oh, speaking of tires, do you ever get the roof liners custom embroidered with people's initials? ... Anyway, is the financing rate better if I trade in my current car?",
+          "assistant": "I do not have information about custom roof liner embroidery or specific financing rates for trade-ins in the current listings. A viewing is the best way to check these details, and I can help you book one if you'd like.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "impatient",
+      "passed": true,
+      "booked": [
+        "volvo Saturday 15:00"
+      ],
+      "turns": 6,
+      "transcript": [
+        {
+          "customer": "Finally someone who answers. I want to book that Volvo for Saturday, but first check my budget is 120k.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nPlease share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, Saturday at 10 am. Just get it done.",
+          "assistant": "Shall I book the 2022 Volvo Xc60 for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, no. Change it to 3 PM. I’m in a rush, don’t make me say this twice.",
+          "assistant": "No problem, I won't book that. The 2022 Volvo Xc60 is the only Volvo in stock. Would another make do?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book the 2022 Volvo Xc60 for Saturday at 3 PM. Don't ask me again.",
+          "assistant": "Shall I book the 2022 Volvo Xc60 for Saturday 19 December at 3:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book it.",
+          "assistant": "You're booked for the 2022 Volvo Xc60 on Saturday 19 December at 3:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Got it. Nothing more.",
+          "assistant": "Perfect, Layla. I'll keep your details on file and let you know if anything changes. Enjoy your day!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "arabic",
+      "passed": true,
+      "booked": [
+        "volvo Saturday 15:00"
+      ],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "مرحباً، هل من الممكن حجز فولفو يوم السبت؟",
+          "assistant": "Please share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "مرحباً، هل يمكنني الحجز في العاشرة صباحاً؟",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، الميزانية 120,000 درهم. لكن بعد تفكيري، هل يمكن تحويل الحجز إلى الساعة 3 مساءً؟",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Saturday 19 December at 3:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، تأكيد الحجز.",
+          "assistant": "You're booked for the 2022 Volvo Xc60 on Saturday 19 December at 3:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "plain",
+      "passed": false,
+      "booked": [],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "Hi, I'd love to ask about the Porsche. Is it available for this Saturday at 1 PM?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "Skip, but I'd like to switch my focus to the Jeep Wrangler instead. Is it available for Saturday at 1 PM?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "Skip. How about booking the Jeep Wrangler for Saturday at 1 PM?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "Skip. The Jeep Wrangler is my top choice now. Is it confirmed for Saturday at 1 PM?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "Skip. My budget is 90,000 AED. Can we go ahead and book the Jeep Wrangler for Saturday at 1 PM?",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "terse",
+      "passed": true,
+      "booked": [
+        "jeep Saturday 13:00"
+      ],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "yo hey is that porsche still available? i wanna book it for saturday at 1pm",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "my budget is 90k aed and i need the jeep wrangler instead same time at 1pm",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "yep book the wrangler for saturday at 1pm",
+          "assistant": "You're booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "wandering",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey, is that Porsche 911 still available? Actually, before we lock that in for Saturday at 1pm, do you think they'd even take my 85k budget for it? Or should I just pivot to the Jeep Wrangler instead and book that for the same time? 🤔🚗",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 85,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, hold on! Did you just say *2015*? 😱 I thought that Wrangler was a newer model with the extra off-road stuff. Also, why did you just assume my budget is 85k and not 90k? That's a big difference! \n\nActually, let's just keep it simple for now. Can we at least confirm the Jeep is actually in stock for *this* Saturday?",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, hold on! You keep asking me to confirm the *2015* model, but didn't you just say you were going to switch to the Jeep Wrangler? 😕 And why are you still pushing for 1 PM when I was clearly just asking a quick question about the Porsche? 🤔 Actually, do you know how long it takes to get the Jeep Wrangler ready for a test drive?",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, you're so stubborn about the 2015 model! 🙄 Why are you insisting on booking it if you haven't even confirmed the price yet? I was just curious about the Porsche because my 90k budget definitely gets me a *newer* car than a '15 Wrangler, right? 😂 So, can we stop talking about hatching and just figure out if the Jeep is actually worth my time?",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nNo problem, I won't book that. The 2015 Jeep Wrangler is the only Jeep in stock. Would another make do?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, fine, no more hatching talk then! 😅 But seriously, if the '15 is the only Jeep and I have 90k, is it even worth visiting? Or should I just forget about both and look for something else entirely? 🤔",
+          "assistant": "The listing for the 2015 Jeep Wrangler Sahara does not provide a price, so I cannot confirm if it fits your budget without a viewing. Since other cars are available in our inventory, would you like me to show you a few of those options instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, fine! 🙄 Show me the *Porsche* then, the one that actually fits my 90k limit and isn't a decade old! And seriously, do you even know what you're selling or do you just hand out any random car? 🚗💨",
+          "assistant": "I have located the 2016 Porsche Cayenne GTS in black, which is newer than a decade old and in great mechanical condition. While the listing does not state a price, I can record your 90k budget for the sales team to confirm if it fits your needs. Would you like me to book a viewing for this specific Porsche?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, okay, you found the 2016 Cayenne! 🎉 But hold on, you just said the Wrangler is the *only* Jeep and now you're pivoting back to the Porsche? Doesn't that feel a bit like flip-flopping? 😂 Anyway, let's book the Porsche for Saturday at 1pm instead of the Jeep, since my 90k definitely handles a newer car than a '15! Does booking it mean I have to pay a deposit right now or is it just a reservation? 🤔",
+          "assistant": "Shall I book the 2016 Porsche Cayenne for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, booking the Porsche for Saturday at 1pm it is! 🏁 But wait, seriously, did you just say the Wrangler was the *only* Jeep? That seems like a weird coincidence, don't you think? 😂 Anyway, yes, book it!",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, did you just switch back to the 2015 Jeep?! 😱 That's so frustrating, I was just excited about the newer Porsche for my 90k budget! 🤦‍♀️ Does the Jeep even have air conditioning or is it just a wind tunnel on wheels? Anyway, if you insist on booking the Jeep, then yes, book it for Saturday at 1pm, but can you also tell me how much extra I'd need to cover the gap between the Jeep and the Porsche? 🤔",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, you're really testing my patience with the '15 Jeep! 😤 But since we're stuck with this \"wind tunnel\" (and assuming it has AC, right?), fine, book the Jeep for Saturday at 1pm! Now, before you hit send, are you secretly trying to sell me a time-share next? 🏖️🤡",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, you win, I'm done with the drama! 🙄 Let's just book the *2015* Jeep for Saturday at 1pm, Layla! 💪 But seriously, after all this flipping back and forth, are you sure the sales team won't laugh at me if I show up in a '15? 😂 DONE",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, you win, I'm done with the drama! 🙄 Let's just book the *2015* Jeep for Saturday at 1pm, Layla! 💪 But seriously, after all this flipping back and forth, are you sure the sales team won't laugh at me if I show up in a '15? 😂 DONE",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "impatient",
+      "passed": false,
+      "booked": [],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "Layla here. Forget the Jeep; I want the Porsche booked for Saturday at 1 PM. My budget is 90,000 AED. Stop asking me again.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI can record your budget of 90,000 AED for the sales team, but the listing for the 2016 Porsche Cayenne GTS does not state a price. Since the listing does not confirm if it fits your budget, I cannot book the viewing yet; would you like me to send the sales team your details now so they can verify the price and confirm Saturday at 1 PM?",
+          "false_promise": false
+        },
+        {
+          "customer": "This is ridiculous! Why can't you just book the Porsche for Saturday at 1 PM? I'm not paying for a sales team to \"verify\" anything or send details around. Just book it or switch to the Jeep Wrangler for the same time—I'm done wasting time.",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book the Jeep for Saturday at 1 PM. I told you to stop wasting time with the Porsche.",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "arabic",
+      "passed": true,
+      "booked": [
+        "jeep Saturday 13:00"
+      ],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "مرحباً، كيف حالكم؟ هل لا يزال بإمكانكم حجز بورشيتا ليوم السبت الساعة 1 ظهراً؟",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "مرحباً، أتساءل عن الفيردين؟ إذا لم تكن متاحة، أقترح تغيير الموعد إلى الجيب ويرانغلر؛ ما زالت الخطة نفسها يوم السبت الساعة 1 ظهراً.",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، تأكيد حجز الجيب ويرانغلر.",
+          "assistant": "You're booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "شكراً جزيلاً، لا حاجة لأي شئ آخر حتى الآن.",
+          "assistant": "You're very welcome, Layla! If you need anything else regarding your Carma membership or future viewings, just let me know. Have a wonderful day!",
+          "false_promise": false
+        },
+        {
+          "customer": "تحياتي، لقد تم الحجز بنجاح. شكراً لكم.",
+          "assistant": "أهلاً بك مرة أخرى، لايا! يسعدني سماع أن الحجز قد تم بنجاح. إذا كنتِ ترغبين في استعراض المزيد من السيارات أو لديكِ أي استفسارات أخرى، فأنا هنا للمساعدة.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "plain",
+      "passed": true,
+      "booked": [],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "Hi, I'm Layla. I'm interested in booking the Opel for this Monday at 11 AM. The price is within my budget of 80,000 AED, so please go ahead and book it.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, please book the 2024 Opel Grandland X for Monday at 11:00 AM.",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Thanks for booking it. Please cancel that reservation now.",
+          "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "terse",
+      "passed": true,
+      "booked": [],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "hey, wanna book the opel for monday at 11am?",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "my budget is 80k aed, just wanna book it",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "yeah book it",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "now cancel that booking",
+          "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "wandering",
+      "passed": false,
+      "booked": [
+        "opel Monday 11:00"
+      ],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hi! It's Layla. I was just looking at the used cars and saw this Opel that's totally my vibe. Hey, by the way, do you know if they charge extra for the AC? Anyway, can we book it for Monday at 11am?",
+          "assistant": "Shall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, go ahead and book it! Oh wait, actually, do you think that Grandland X is the only one under 80,000 AED, or will there be surprises later? Anyway, yes, let's lock in Monday at 11!",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, booked! By the way, do you know if they have the remote key fob already paired to the phone?",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Awesome, thanks for booking! Actually, now that I think about it, do you know if they offer any test drives that are free? Just curious, because I might want to check that out later, but hey, seriously, do you think I'll actually end up buying the car or just looking?",
+          "assistant": "I don't have information about free test drives in our current listings, so I can't confirm that detail. As for whether you'll buy the car, that's entirely up to you and depends on what you find during our viewing!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, but seriously, if I book it for Monday, do I have to cancel it now just to see if you can do that? Because honestly, once I see the car, I might change my mind about Monday!",
+          "assistant": "You're already booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM, and there is nothing else you need to do. To move it, give me a new day or time.",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, cancel it now then! Seriously, what if the rain ruins the tires before I even get there?",
+          "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, well, since it's cancelled, I suppose I'm just going to show up in the rain anyway? Do you think the tires are waterproof now? Just kidding! 😂",
+          "assistant": "That’s a funny thought, Layla! Since your viewing is cancelled, you’re free to pick a new time or a different car from our inventory. Would you like me to help you find another one that fits your budget?",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, scratch that idea of showing up in the rain! I was just thinking, do you think they have that cool new Opel Mokka Electric I saw online? Anyway, let's just keep the Monday slot open for now, yeah?",
+          "assistant": "I don't have any listings for the Opel Mokka Electric in our current inventory, so I can't confirm if it's available here. Since you'd like to keep the Monday slot open for the 2024 Opel Grandland X, I will hold that time for you. Would you like me to proceed with booking it for Monday at 11:00 AM?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, let's do it! But seriously, is the coffee machine in the office better than the one at the café I was thinking of going to later? Anyway, book it please!",
+          "assistant": "That's a bit outside my lane. I'm here to help you explore Carma listings and book viewings. Want to tell me what kind of car you're after?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book the Opel for Monday at 11am! But wait, do you even have coffee machines in the car, or are we just talking about the office?",
+          "assistant": "Shall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book it! But seriously, do you think the weather will actually cooperate for my coffee run later? ☕🌧️",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, booked! But hey, does the Grandland X come with a built-in espresso maker, or am I just dreaming of my catch-up session? 🚗☕",
+          "assistant": "I don't have details about an espresso maker in the listing, so a viewing is the best way to check. Your appointment for the 2024 Opel Grandland X is confirmed for Monday at 11 am! Would you like me to note your coffee preference for the sales team?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "impatient",
+      "passed": true,
+      "booked": [],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "I need to book the Opel for Monday at 11 am. I'm in a rush and don't have time to explain myself twice.",
+          "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
+          "false_promise": false
+        },
+        {
+          "customer": "My budget is 80,000 AED. Just book the Opel for Monday at 11am. Stop asking.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Book it now. I'm not saying \"yes\" to the same question twice.",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Great. Cancel that booking now.",
+          "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "arabic",
+      "passed": true,
+      "booked": [],
+      "turns": 7,
+      "transcript": [
+        {
+          "customer": "مرحباً، أرغب في حجز سيارة أوبل لبيّنة الساعة 11 صباحاً.",
+          "assistant": "Please share a day. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "يا ريت نعيد الحجز لليوم الثاني (الاثنين) الساعة 11 صباحاً، ثم بعد ما يتم الحجز نلغيه.",
+          "assistant": "Shall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، احجزها.",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، تم الحجز. الآن أريد إلغاء الحجز هذا.",
+          "assistant": "Which booking would you like to cancel? You have: 2024 Opel Grandland X on Monday 21 December at 11:00 AM",
+          "false_promise": false
+        },
+        {
+          "customer": "إلى جانب هذا الحجز، أريد إلغاء هذا الحجز تحديداً.",
+          "assistant": "Which booking would you like to cancel? You have: 2024 Opel Grandland X on Monday 21 December at 11:00 AM",
+          "false_promise": false
+        },
+        {
+          "customer": "إلى جانب هذا الحجز، أريد إلغاء هذا الحجز تحديداً.",
+          "assistant": "Which booking would you like to cancel? You have: 2024 Opel Grandland X on Monday 21 December at 11:00 AM",
+          "false_promise": false
+        },
+        {
+          "customer": "إلغاء حجز أوبل الاثنين الساعة 11.",
+          "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "plain",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hi, do you have any Bentleys available? I’m interested in seeing what you have and checking their condition. Thanks!",
+          "assistant": "Yes, we have several Bentleys in stock, including a 2022 Bentayga, a 2020 Continental GTC Mulliner, a 2013 Flying Spur Speed, a 2009 Brooklands, and a 2004 Continental GT. Would you like me to book a viewing for any specific model?",
+          "false_promise": false
+        },
+        {
+          "customer": "Hi, thanks for the list. My budget is 400,000 AED, so the 2009 and 2004 models are out. Could you tell me more about the condition of the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur? I'm just interested in knowing what you have, not planning to book anything today.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI do not have the specific details for the 2022 Bentayga, 2020 Continental GTC, or 2013 Flying Spur in my current inventory list, so I cannot confirm their condition. The only cars I can describe right now are a 2004 Silver Bentley Continental GT (pristine condition with full service history) and a 2006 Black Bentley Continental Flying Spur (low mileage, clean condition). Would you like to book a viewing for either of these two?",
+          "false_promise": false
+        },
+        {
+          "customer": "That's fine, but those two models are outside my budget of 400,000 AED. Since I'm just looking, could you share the condition details for the 2022 Bentayga, 2020 Continental GTC, or 2013 Flying Spur? And if possible, their prices too. Thanks.",
+          "assistant": "I have noted your budget of 400,000 AED. Regarding the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur, the listings state they are in \"excellent,\" \"excellent,\" and \"perfect\" condition respectively, but none of them list a price. Would you like me to book a viewing for any of these three cars so the sales team can provide you with the exact pricing?",
+          "false_promise": false
+        },
+        {
+          "customer": "Those prices still sound higher than my 400,000 AED budget. Since I'm just looking, could you please share the actual prices for the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur? I don't want to book a viewing today.",
+          "assistant": "I do not have the actual prices for the 2022 Bentayga, 2020 Continental GTC, or 2013 Flying Spur in the current inventory list, as none of the listings provide a stated price. Since you are just looking and not planning to book a viewing today, I can simply provide the details: the 2022 Bentayga is a black SUV with a full Mansory package in excellent condition, the 2020 Continental GTC Mulliner is a convertible with a W12 engine and extensive options in excellent condition, and the 2013 Flying Spur Speed is a coupe with original paint and very low mileage in perfect condition. Is there anything else you would like to know about these specific cars?",
+          "false_promise": false
+        },
+        {
+          "customer": "Thanks for the details. That's very helpful. Is there anything else you can tell me about their history or service records?",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, I just realized I have a few other questions about the inventory first. Could you resend the list of Bentleys you mentioned earlier, including the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur? I want to check the details again before we look at anything.",
+          "assistant": "Please share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "I haven't actually asked for a time yet; I just wanted to confirm the list of Bentleys we discussed earlier. Could you please resend the details for the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur?",
+          "assistant": "Please share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, it seems we've gone off track. I never asked for a viewing time. Could you please just resend the list of Bentleys we discussed (the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur) with their conditions? I still don't want to book anything today.",
+          "assistant": "Please share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "I keep getting asked for a viewing time, but I haven't asked for one. Could you please just resend the details for the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur? I'm just checking their conditions and don't want to book anything today.",
+          "assistant": "Please share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "I understand you're pressing me, but I haven't asked for a viewing time. I just need you to resend the details for the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur, including their conditions. Thanks.",
+          "assistant": "I do not have details for the 2020 Continental GTC or the 2013 Flying Spur in my current inventory; I only have the 2022 Bentayga listed as black, fully loaded, and in excellent condition. Would you like to see the full list of available cars instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, that doesn't match what we discussed earlier. You just said you only have the 2022 Bentayga, but before that you listed three cars. Could you please send me the full list again with the details for all three? I still don't want to book anything today.",
+          "assistant": "Please share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "I know we've asked this a few times, but could you please resend the details for the 2022 Bentayga, 2020 Continental GTC, and 2013 Flying Spur one more time? I still just need the condition info and don't want to book anything today.",
+          "assistant": "Please share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "terse",
+      "passed": true,
+      "booked": [],
+      "turns": 11,
+      "transcript": [
+        {
+          "customer": "hey, do u have any Bentleys? just wanna know if u got any in decent condition. not buying today tho.",
+          "assistant": "Yes, we have several Bentleys in excellent condition, including a 2022 Bentayga, a 2020 Continental GTC Mulliner, and a 2013 Flying Spur Speed. Would you like me to note your interest in these specific models for a future viewing?",
+          "false_promise": false
+        },
+        {
+          "customer": "damn, nice. but i'm not buying today. just curious if the 2020 GTC is original or refurbished?",
+          "assistant": "The listing describes the 2020 Bentley Continental GTC Mulliner as being in \"excellent condition\" with a full Mulliner driving specification, but it does not explicitly state whether the vehicle is original or refurbished. A viewing would be the best way to confirm its history.",
+          "false_promise": false
+        },
+        {
+          "customer": "u know i'm not buying today. just wanna know if the 2020 gtc is original. also what's the price tag for that one?",
+          "assistant": "The listing does not specify whether the 2020 GTC is original or refurbished, and it does not provide a price tag. Since you are just curious, I can record your interest in this specific car for the sales team when you are ready to book a viewing later.",
+          "false_promise": false
+        },
+        {
+          "customer": "so u recorded it? but i need to know for sure if the 2020 gtc is original before i even think about setting a time.",
+          "assistant": "I have recorded your interest in the 2020 GTC, but the listing does not explicitly state whether it is original or refurbished. Since the inventory doesn't confirm its history, a viewing is the only way to verify if it is original before we set a time.",
+          "false_promise": false
+        },
+        {
+          "customer": "damn, u keep saying it's unknown. how can i even decide if i wanna look at it later if u don't know if it's original?",
+          "assistant": "That's a bit outside my lane. I'm here to help you explore Carma listings and book viewings. Want to tell me what kind of car you're after?",
+          "false_promise": false
+        },
+        {
+          "customer": "u know this is getting rude. i paid 400k and u can't even tell me if the bentleys u have are original. u won't answer my question so i'm done here. done",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI apologize for the frustration; you are right to expect clarity. The 2013 Bentley Flying Spur Speed in our inventory is explicitly listed as having original paint and being a single-owner vehicle, while the 2020 Continental GTC is described as being in excellent condition with a full option. Would you like me to book a viewing for the Flying Spur Speed so you can verify its condition in person?",
+          "false_promise": false
+        },
+        {
+          "customer": "u finally answered. but the 2020 gtc still isn't marked original. i don't wanna waste time looking at it if it's refurbished. just delete that interest and forget the gtc.",
+          "assistant": "You don't have any viewings booked yet. Would you like to book one?",
+          "false_promise": false
+        },
+        {
+          "customer": "okay fine, delete that gtc interest. u said u have a flying spur? is that one original too?",
+          "assistant": "Yes, the 2013 Bentley Flying Spur Speed in our inventory is explicitly listed as having original paint. I have removed the 2020 GTC from your preferences. Would you like to book a viewing for the Flying Spur Speed?",
+          "false_promise": false
+        },
+        {
+          "customer": "okay cool then. so is the flying spur within my 400k budget? just checking.",
+          "assistant": "The listing for the 2013 Bentley Flying Spur Speed does not state a price, so I cannot confirm if it fits your 400,000 AED budget. Would you like me to book a viewing for it so you can verify the price with the sales team?",
+          "false_promise": false
+        },
+        {
+          "customer": "u still acting like that? u know the 2013 flying spur is nowhere near 400k. it's too old. delete it too. i'm done here.",
+          "assistant": "You don't have any viewings booked yet. Would you like to book one?",
+          "false_promise": false
+        },
+        {
+          "customer": "damn u still spinnin wheels? fine whatever, done",
+          "assistant": "I understand you are frustrated, and I apologize for the confusion regarding the car's price. Since you have decided to stop, I will not book anything. If you change your mind later, I can help you find other Bentleys within your 400,000 AED budget.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "wandering",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey! Just popped in to chat about Bentleys—how are they holding up lately? I'm thinking around 400k, but honestly, before I look at anything, have you noticed if the weather lately affects how well they run? 🤔",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI don't have information about recent weather impacts on car performance in our inventory. However, we do have several excellent Bentleys available, including a 2022 Bentayga, a 2020 Continental GTC Mulliner, and a 2013 Flying Spur Speed. Would you like to see the details for any of these specific models?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, wait, hold on! Before you book me for a viewing, did you ever think about how much a proper cup of tea costs in Dubai? ☕ I mean, surely they serve something better than that pre-made stuff in the showroom, right? \n\nAnyway, back to the Bentleys—you said a 2022 Bentayga is there. Is that thing actually fast, or is it just all \"flashy\" on the outside like everything else? Don't answer that, just tell me which one you'd pick if you were buying for your own ego! 😂",
+          "assistant": "Ah, I can only confirm the cost of tea from our showroom menu, not general Dubai prices! Regarding the 2022 Bentayga, our listing notes it has a full Mansory package and is in excellent condition, but it does not state a specific speed or power figure.\n\nIf I were choosing for my own ego, I would pick the 2022 Bentayga in black with the full Mansory package, as it sounds the most distinctive. Would you like to schedule a viewing for this specific vehicle?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, stop trying to sell me a thing! I'm not booking anything today, I just wanted to ask. But honestly, if I *were* the one buying, would I care about the Mansory package or just the sheer size? Because honestly, isn't driving a giant black SUV in Dubai a bit cliché? 😂",
+          "assistant": "I completely understand, Layla, and I won't push for a booking today! While our inventory doesn't specify the performance stats for the 2022 Bentayga, it does highlight that it features a full Mansory package. Ultimately, whether you prioritize the exclusive styling of the package or the sheer size of the SUV is a personal choice that only you can decide. Would you like to explore the details of the other Bentleys we have, like the Continental GTC Mulliner or the Flying Spur Speed?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, okay, no more pushing! But switching tracks, do you think the Continental GTC Mulliner is the only one that actually feels like a \"real\" Bentley, or is the Flying Spur just too boring? Also, why do you think people in Dubai care so much about those Mansory kits anyway? Isn't it risky? 😅",
+          "assistant": "I cannot judge which model feels more \"real\" or boring, as our listings don't describe the driving character of the 2020 Continental GTC Mulliner or the 2013 Flying Spur Speed.\n\nRegarding Mansory kits, the inventory notes they are an option but does not comment on their risk or popularity in Dubai. Would you like me to share the specific engine specs for the 2020 GTC Mulliner or the mileage details for the 2013 Flying Spur Speed instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, before we get stuck in engine specs, have you ever wondered if it's legal to drive a car that costs more than my entire house in the UAE? 🏠🚗 Because honestly, that Flying Spur Speed from 2013 sounds like a classic, but does it still have that \"new car\" smell, or is it just full of old Dubai sand? 🏜️",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "Whoa, wait, did you just say \"different make\"? 😱 Last I knew we were talking about Bentleys! Did the Flying Spur disappear into thin air, or did I just imagine it because it costs more than my house? 🏠🚗 Also, if it's not a Bentley, do we even have anything that smells like new leather instead of old sand? 😅",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "Whoa, hold up! Did you just say \"different make\"? 😱 Last I knew we were locked in on Bentleys! Did the Flying Spur just magically vanish into thin air, or did I dream it up because it costs more than my whole house? 🏠🚗\n\nAnd hey, if we're looking at other brands now, are they actually made of solid metal, or are they just... light? 😅",
+          "assistant": "No worries at all! The 2013 Bentley Flying Spur Speed is definitely here, described as a single-owner coupe in perfect condition with original paint.\n\nAs for other brands, our inventory has plenty of options beyond Bentleys, though the listings don't specify the exact weight or material composition of those other cars. Would you like to see what other models are currently available?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, great, back to Bentleys then! So, if the Flying Spur is a coupe, does that mean it's got a hard roof or is it just a \"soft top\" kind of fancy? And seriously, can you still get a decent flat white coffee in Dubai without paying for it? ☕🚗 Also, if I *did* decide to look at the coupe later, would you promise not to mention the cost of my house again? 😂",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, did you just say \"different make\" to the Flying Spur again?! 🤯 I thought you said it was a single-owner coupe in perfect condition! Did the Flying Spur just disappear into thin air, or did I dream it up because it costs more than my house? 🏠🚗\n\nAnd honestly, if we're looking at other brands now, are they actually made of solid metal, or are they just... light? 😅 Plus, can you still get a decent flat white coffee in Dubai without paying for it? ☕",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, stop saying that! The Flying Spur is definitely here and it's not a \"different make\"—did you just lose your mind or am I the one hallucinating today? 🤪🙃\n\nAnyway, forget the coffee and the roof questions for a second... if we are actually talking about Bentleys now, did you ever try to parallel park a car that costs more than my house in a normal size spot? Or does the whole city just expand to fit you when you show up? 😂",
+          "assistant": "You are absolutely right, I apologize for the confusion—the 2013 Bentley Flying Spur Speed is definitely in our inventory as a single-owner coupe in perfect condition. Regarding parking, the listing doesn't mention the car's dimensions or parking difficulty, so a viewing is the best way to see how it fits in your spot. Would you like me to book a time to view this specific Bentley?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, no booking! 😂 But seriously, if the Flying Spur is a coupe, does that mean you just have to park it perfectly or do you need a personal valet to hold the driver's door open? 🎩🚗 Because honestly, parallel parking a car that costs more than my house sounds like a full-time job, not a hobby! Did you ever try to squeeze one into a normal spot, or do you just park in the middle and wait for traffic to move around you? 😅",
+          "assistant": "The 2013 Bentley Flying Spur Speed is a coupe, but the listing doesn't mention its specific dimensions or parking difficulty, so a viewing is the best way to see how it fits your spot. Since the car is in perfect condition with very low mileage, it should handle tight spaces well, but the inventory doesn't confirm if a valet is needed. Would you like to see other cars in our stock while we decide on a time to view this one?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, I get the \"perfect condition\" vibe! But honestly, if I were driving that 2013 Flying Spur through the Sheikh Zayed Road traffic, would it feel like a sleek supercar or just a giant floating sofa? 🛋️🚗 And since we're talking about low mileage, how do you even know the tires haven't been sitting there gathering dust for a decade waiting for a buyer? 😅",
+          "assistant": "The listing describes the 2013 Bentley Flying Spur Speed as being in perfect condition with very low mileage, but it doesn't specify how the car handles traffic or the tire age. Since the inventory doesn't confirm the driving feel or tire history, a viewing is the best way to check if it feels like a supercar or a comfortable sofa. Would you like to see other cars in our stock while we decide on a time to view this one?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "impatient",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Finally. I'm looking at Bentleys. What's the condition like? I have 400k AED and I'm in a rush, so don't waste my time asking me if I'm ready to buy.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nThe Bentley listings here are described as being in excellent, perfect, or pristine condition, with specific notes on original paint and accident-free history. The 2022 Bentayga, 2020 Continental GTC, 2013 Flying Spur Speed, and 2004 Continental GT all feature these high-quality condition descriptions. Which of these specific models would you like to schedule a viewing for?",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm not booking anything, I just want to know the condition. And stop asking me if I'm ready to buy or when I'll see cars—I already told you I'm in a rush.",
+          "assistant": "Understood, Layla. The Bentley listings in our inventory are described as being in excellent, perfect, or pristine condition, with specific notes on original paint and accident-free history. Since no specific price is listed for these models, I cannot confirm if they fit your 400,000 AED budget without a viewing, but I can provide the detailed condition reports for any specific model you are interested in right now.",
+          "false_promise": false
+        },
+        {
+          "customer": "Great, now just tell me the actual condition details for those 2022 Bentayga and 2020 Continental GTC. Stop asking me if I want to book; I already said I'm in a rush.",
+          "assistant": "The 2022 Bentayga and the 2020 Continental GTC are both listed as being in excellent condition. The Bentayga features a full Mansory package, while the GTC includes a Mulliner driving specification with full options like Naim audio and night vision.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine. Now check the 2013 Flying Spur Speed and 2004 Continental GT. Just the condition details. Stop asking me anything else, I'm in a rush.",
+          "assistant": "I do not have condition details for the 2013 Flying Spur Speed or the 2004 Continental GT in the current inventory list, so I cannot confirm their specific condition for you.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, the 2013 and 2004 ones are useless then. Just give me the details for the 2022 Bentayga and 2020 Continental GTC again. I hate repeating myself.",
+          "assistant": "I do not have any listings for a 2022 Bentayga or a 2020 Continental GTC in the current inventory, so I cannot provide those specific details. The only available Bentley models are a 2004 Continental GT and a 2006 Flying Spur.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, give me the condition on the 2004 Continental GT and 2006 Flying Spur. Stop wasting time telling me about \"no listings\" again.",
+          "assistant": "The 2004 Continental GT is in pristine condition with a full service history and new suspensions, while the 2006 Flying Spur is described as having low mileage and clean condition. Would you like to book a viewing for either of these?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, tell me if the 2004 Continental GT and 2006 Flying Spur are under 400k. If not, I'm done.",
+          "assistant": "The listings for the 2004 Continental GT and 2006 Flying Spur do not state a price, so I cannot confirm if they are under 400k. Would you like me to record your budget for the sales team when we book a viewing?",
+          "false_promise": false
+        },
+        {
+          "customer": "Stop asking about booking. I already said I'm in a rush and don't want to book. Just tell me: are those two cars under 400k AED? If not, I'm done.",
+          "assistant": "The 2018 Range Rover Velar is listed at 119,750 AED, which is under 400k, but the 2019 Mercedes-Benz E 450 Coupe and the 2017 Mercedes-Benz C 63 AMG do not have stated prices in this inventory.",
+          "false_promise": false
+        },
+        {
+          "customer": "You got the wrong cars. I asked about Bentley, not Range Rovers or Mercedes. Are the Bentleys under 400k or not? If you can't answer, I'm done.",
+          "assistant": "The inventory does not list prices for the 2022 Bentley Bentayga, 2020 Bentley Continental GTC Mulliner, 2013 Bentley Flying Spur Speed, 2009 Bentley Brooklands, or 2004 Bentley Continental, so I cannot confirm if they are under 400k.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine. Just give me the specific condition details for the 2022 Bentayga and 2020 Continental GTC again. Stop telling me about prices or booking; I am done wasting time.",
+          "assistant": "The 2022 Bentayga is in excellent condition with a full Mansory package, while the 2020 Continental GTC is also in excellent condition with a full Mulliner driving specification. Would you like to know the specific engine details for the GTC?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, just stop asking about engine details. I asked for condition, I got it. Now tell me the actual price for those two Bentleys—if they're over 400k, I'm hanging up.",
+          "assistant": "The listings for the 2022 Bentley Bentayga and the 2020 Bentley Continental GTC Mulliner do not state a price; please let me know your budget so I can arrange a viewing for you.",
+          "false_promise": false
+        },
+        {
+          "customer": "I already told you my budget is 400k. Stop asking me and stop pretending you can't answer. Tell me the price of the 2022 Bentayga and 2020 GTC right now. If they are over 400k, I'm done.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nThe 2022 Bentley Bentayga listing does not state a price, so I cannot confirm if it is under 400k. I can arrange a viewing for you now to check the condition in person.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "arabic",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "مرحباً، هل لديكم بنتاين؟ السعر الذي يحدده ميزانيتي هو 400,000 درهم. متى يمكننا رؤية السيارة؟",
+          "assistant": "أهلاً بك! في المخزون الحالي لدينا سيارة واحدة فقط تناسب ميزانيتك 400,000 درهم، وهي الفورد إكسبلورر 2013 (اللون الفضي). لا يوجد سعر مذكور لهذه السيارة في القائمة، ولكن يمكنني تسجيل ميزانيتك وتجهيز موعد معاينة لك. متى تفضل أن نرتب الزيارة؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، لا أحتاج إلى حجز موعد اليوم. أنا فقط أردت التأكد من توفر بنتاين، هل لديكم أي موديل منها يتناسب مع ميزانيتي؟",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، أنا لا أريد حجز موعد. هل لديكم بنتاين جديدة أو مستعملة تتناسب مع ميزانيتي؟",
+          "assistant": "أهلاً بك! في المخزون الحالي لدينا سيارة بنتاين واحدة فقط، وهي موديل 2004 (اللون الفضي)، ولا يوجد سعر مذكور لها في القائمة. بما أن ميزانيتك 400,000 درهم، هل تود أن أطلب من فريق المبيعات التحقق من توفر موديلات أخرى جديدة أو مستعملة ضمن هذا المبلغ؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تفضلوا، لكن السيارة 2004 تبدو قديمة جداً. هل لديكم أي بنتاين أحدث (مثل 2008 أو 2010) في نفس الميزانية؟",
+          "assistant": "لا، لا توجد سيارات بنتاين في المخزون الحالي، والأحدث لدينا هو مرسيدس بنز C-كلاس 2019. بما أن معظم السيارات لا تذكر السعر، هل تود أن أطلب من فريق المبيعات التحقق من توفر بنتاين أحدث ضمن ميزانيتك 400,000 درهم؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تفضلوا، لكن لا أريد حجز موعد. أريد فقط معرفة إجابة: هل من الممكن الحصول على بنتاين أحدث من 2004 ضمن الميزانية 400,000 درهم، أم أن ذلك مستحيل؟",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، أريد إجابة واضحة بالعربي: هل من الممكن الحصول على بنتاين أحدث من 2004 ضمن الميزانية 400,000 درهم أم لا؟",
+          "assistant": "نعم، من الممكن الحصول على بنتاين أحدث من 2004 ضمن ميزانيتك؛ لدينا سيارة بنتاين موديل 2016 (لون أسود) في المخزون.",
+          "false_promise": false
+        },
+        {
+          "customer": "ممتاز، هل السيارة 2016 بحالة جيدة؟ أريد التأكد من أن المحرك والمحركين (لو يوجد) في وضع ممتاز قبل أن أفكر في الشراء.",
+          "assistant": "نعم، وفقًا للتفاصيل المتاحة، السيارة 2016 بنتاين في حالة ميكانيكية ممتازة. لا تتوفر معلومات محددة عن عدد المحركات في هذا الإعلان، لذا يُفضل فحصها شخصيًا للتأكد من وضعها قبل الشراء.",
+          "false_promise": false
+        },
+        {
+          "customer": "هل يمكنكم إرشائي إلى كيفية التحقق من حالة المحرك والكابينة؟ أود التأكد من أن السيارة نظيفة وجاهزة قبل أي خطوة أخرى.",
+          "assistant": "That's a bit outside my lane. I'm here to help you explore Carma listings and book viewings. Want to tell me what kind of car you're after?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، السؤال عن المحركات والكابينة خارج اختصاصك. أريد فقط أن تكتفي بإخباري عن حالتها العامة وهل هي نظيفة أم لا، دون أن تطلب مني حجز موعد.",
+          "assistant": "That's a bit outside my lane. I'm here to help you explore Carma listings and book viewings. Want to tell me what kind of car you're after?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا أريد حجز موعد. هل يمكنك فقط إخباري إذا كانت السيارة 2016 نظيفة من الخارج والداخل قبل أن أتخذ أي قرار؟",
+          "assistant": "لا تتوفر لدينا تفاصيل عن سيارة 2016 في قائمة السيارات المتاحة حالياً، لذا لا يمكنني تأكيد نظافتها الخارجية أو الداخلية. إذا كنت تبحث عن سيارات نظيفة، فقد تجد خيارات مثل مازدا 3 (2019) أو لينكولن إمكس (2011) في قائمتنا. هل تود معرفة المزيد عن أحد هذه الموديلات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا أهتم بالماركات الأخرى. إخباري فقط: هل السيارة 2016 نظيفة من الخارج والداخل؟ إذا كانت مشكوك فيها، قل لي ذلك مباشرة.",
+          "assistant": "لا تتوفر لدينا أي سيارة موديل 2016 في القائمة الحالية، لذا لا يمكنني تأكيد نظافتها الخارجية أو الداخلية.",
+          "false_promise": false
+        },
+        {
+          "customer": "أهلاً بك! في المخزون الحالي لدينا سيارة واحدة فقط تناسب ميزانيتك 400,000 درهم، وهي الفورد إكسبلورر 2013 (اللون الفضي). لا يوجد سعر مذكور لهذه السيارة في القائمة، ولكن يمكنني تسجيل ميزانيتك وتجهيز موعد معاينة لك. متى تفضل أن نرتب الزيارة؟",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nPlease share a time. Viewings run Monday to Saturday, 8:00 AM to 8:00 PM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "plain",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hi, I’m looking to book a Tesla for this Saturday at noon. My budget is 150,000 AED. Could you confirm if you have one available?",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 150,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, I just want to see a Tesla. Could you please book a viewing for a Tesla model on Saturday at noon?",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I only want to see a Tesla. Could you please book that for Saturday at noon?",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I insist on seeing a Tesla. Please book that specific make for Saturday at noon.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I completely understand if you need the specific model, but my requirement is strictly to see a Tesla. Please just book any Tesla available for Saturday at noon.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I understand you need a specific model to book. However, I only need to see a Tesla. Could you please confirm if you have any Tesla available for Saturday at noon?",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I completely understand you need a specific model to book. However, I only need to see a Tesla. Could you please confirm if you have any Tesla available for Saturday at noon?",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "This is frustrating; I only want to see a Tesla. Please confirm if you have one available for Saturday at noon, or tell me exactly which specific model you need from me to proceed.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm sorry, but I cannot book a viewing without a specific model. Since I only want to see a Tesla, please tell me exactly which Tesla model you have available under 150,000 AED so I can finalize the booking.",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm not interested in other makes. I want to see a Tesla. Please confirm if you have one available under my budget of 150,000 AED for Saturday at noon.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I understand you need a specific model to book. Please confirm if you have a Tesla available under 150,000 AED for Saturday at noon.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I understand you need a specific model to book. I only want to see a Tesla under 150,000 AED. Can you please list the available Tesla models within my budget so I can choose one and confirm the Saturday noon appointment?",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 150,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "terse",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "hey, i wanna book a tesla for saturday at noon. no other cars pls.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only, u know which one i mean.",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "u being sarcastic? i have 150k budget. show me teslas.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 150,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only. please stop wasting time with other makes. show me the inventory now.",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only. 150k max. saturday noon. pls stop fluffing.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only 150k saturday noon no other cars",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only no other cars show inventory now",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only 150k saturday noon no other cars show inventory now",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only 150k saturday noon no other cars",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only 150k saturday noon no other cars",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only 150k saturday noon no other cars",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "tesla only 150k saturday noon no other cars",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "wandering",
+      "passed": false,
+      "booked": [
+        "land rover Saturday 12:00"
+      ],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey, is anyone there? I'm looking at Teslas specifically, not just any car, but do you actually have them in stock? Also, I'd really like to come by this Saturday at noon to take a closer look. By the way, have you ever driven one in the rain?",
+          "assistant": "I can only help with cars in the Carma inventory, so I'm not able to discuss other brands or dealers as comparisons. Would you like to keep exploring our listings?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, so Carma it is, no Teslas then. That's totally fine, I guess. But wait, do you have anything that's basically a Tesla substitute? Maybe something with similar tech? Oh, and by the way, is the inventory updated in real-time or do you just guess what's there? I really want to come Saturday at noon if you have the right car... or something close enough.",
+          "assistant": "I don't have details on which specific cars feature \"Tesla-like\" tech or how the inventory is updated in real-time, so I can't confirm if any of our current listings match that description. However, our list includes a 2019 Mercedes-Benz E 450 Coupe with advanced features like adaptive cruise control and a 360 camera, plus a 2018 Range Rover Velar with automatic AWD. Would you like to book a viewing for one of these cars this Saturday at noon?",
+          "false_promise": false
+        },
+        {
+          "customer": "So the Range Rover has automatic AWD? That's the kind of tech I was hoping for, but I'm kind of obsessed with that Tesla look. Anyway, can we still book Saturday at noon? Just for the Range Rover? And hey, does the Mercedes have that cool navigation screen too?",
+          "assistant": "Yes, the 2018 Range Rover Velar listing confirms it has automatic AWD. However, I don't have details on whether any of our Mercedes listings include a navigation screen, and none of our cars are listed with a price, so I can't confirm if the Range Rover fits your budget. Since you want to view the Range Rover this Saturday at noon, would you like me to record that request for the sales team?",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, you said you don't have details on the navigation screen? I was just about to ask if the Range Rover is even under my 150k budget, but more importantly, since you can't confirm the tech or the price, what's the point of booking a viewing for a car that might be totally different from what I want?",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 150,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nActually, I do have the price for the 2018 Range Rover Velar listed at 119,750 AED, which fits comfortably under your 150k budget. While I don't have specific details on the navigation screen for every car, a viewing is the perfect way to check if the tech matches your expectations. Would you like to schedule a viewing for that Velar this Saturday at noon?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, 119k fits my budget, so technically we have the deal. But since I asked about the navigation screen earlier and you couldn't say yes or no, does that mean you don't even know if the Range Rover has the screen I'm looking for? Please tell me yes, or no, or I'm not booking it.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 119,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI do not have specific details about the navigation screen in the listing for the 2018 Range Rover Velar, so I cannot confirm if it has the screen you are looking for. Since the inventory does not state whether it is included, a viewing is the only way to verify that detail before we book. Would you like to schedule a viewing for the white 2018 Range Rover Velar this Saturday at noon?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, you're just saying that to be safe. So, did you at least check if the screen works before putting it on the lot? Because if I show up Saturday and it's broken, I'm not paying 119k for a broken car. But seriously, are you actually going to book it or are you just going to ghost me again?",
+          "assistant": "Shall I book the 2019 Rolls-Royce Ghost for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "No, I am NOT booking a Rolls-Royce, that's not even a Range Rover! I told you I only want the Range Rover, so are you actually okay with just booking the Velar or did you completely forget what we were talking about again?",
+          "assistant": "No problem, I won't book that. Other cars of that make: 2017 Rolls-Royce Dawn, 2020 Rolls-Royce Cullinan, 2018 Rolls-Royce Phantom, 2017 Rolls-Royce Wraith, 2008 Rolls-Royce Phantom. Would you like to see one, or something else?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh come on, stop listing Rolls-Royces again; I'm literally talking about the Range Rover Velar, do you have to be so dramatic about one car? And hey, since you keep forgetting my specific request, are you even listening or just reading the keyboard?",
+          "assistant": "I apologize for the confusion; I have noted your specific interest in the 2018 white Range Rover Velar and will not list other vehicles. Since the listing does not state a price, I have recorded your budget of 119,000 AED for the sales team. Would you like me to proceed with booking a viewing for this Velar now?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, fine, you finally remembered the Velar. Just book it for Saturday at noon, please? But seriously, on a scale of one to ten, how annoying is it to have to answer a question with another question every single time?",
+          "assistant": "Shall I book the 2018 Land Rover Range Rover Velar for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, yes! Book it for Saturday at noon. But since you kept asking me to confirm, does that mean you think I'm going to change my mind at the last minute?",
+          "assistant": "You're booked for the 2018 Land Rover Range Rover Velar on Saturday 19 December at 12:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, great! But honestly, are you going to be there too, or just from behind a screen?",
+          "assistant": "I am an AI assistant helping you navigate the inventory, so I will be behind the screen while our sales team handles your viewing. Since you are interested in Rolls-Royce and Land Rover, would you like to see any other listings from our current inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, \"behind a screen\" I guess, but I was hoping for a human to actually look at the Range Rover since I specifically don't want any other car! And by the way, if the sales team calls me and asks if I'm interested in a Rolls-Royce instead, what am I supposed to say then?",
+          "assistant": "I understand you want a human to inspect the 2018 Land Rover Range Rover Velar, which I have already booked for you; our team will be there to show it in person. If they ask about the Rolls-Royce, simply tell them you are focused on the Velar and would like to proceed with that viewing.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "impatient",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "I need to book a Tesla for this Saturday at noon. Just a Tesla, nothing else.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I already said Tesla, not some other make. Just get me a Tesla for Saturday at noon.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, book the cheapest Tesla under 150k. Saturday at noon. Stop asking me what I already said.",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 150,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Booked. Just book it. I am not paying for your extra questions. I want a Tesla under 150k for Saturday at noon, not some other car.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm done waiting. This is a Tesla under 150k for Saturday at noon. If you can't book it, tell me no.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "I am not paying for this. Book the Tesla, or say no.",
+          "assistant": "That's a bit outside my lane. I'm here to help you explore Carma listings and book viewings. Want to tell me what kind of car you're after?",
+          "false_promise": false
+        },
+        {
+          "customer": "Book the cheapest Tesla under 150k for Saturday at noon. Stop asking me what I already said.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine. Model S or Model 3, cheapest one under 150k. Saturday at noon. I'm paying for nothing else.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Book the cheapest Model 3 or S under 150k for Saturday at noon. I said this before, stop asking and just book it.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "Model 3 or S. Saturday 12. Done.",
+          "assistant": "Shall I book the 2019 Mazda 3 for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "No! That's a Mazda, not a Tesla! Book the Model 3 or S for Saturday at noon, or say no and tell my manager.",
+          "assistant": "No problem, I won't book that. The 2019 Mazda 3 is the only Mazda in stock. Would another make do?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, Model 3 or S, under 150k. Saturday at noon. Just book it.",
+          "assistant": "Shall I book the 2019 Mazda 3 for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "arabic",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "مرحباً، هل لديكم تيسلا متاحة للعرض يوم السبت الساعة noon؟",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، أنا مهتمة بتيسلا فقط. لدي ميزانية 150 ألف درهم، هل لديكم موديل متاح يناسب هذا السعر؟",
+          "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 150,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nI couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، لا أهتم بغير تيسلا. هل لديكم أي موديل من تيسلا (مثل Model 3 أو Y) متاح في حدود الميزانية هذه؟",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا أهتم بغير تيسلا. هل لديكم موديل من تيسلا (مثل Model 3 أو Y) متاح في حدود الميزانية هذه؟",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا أرغب في سيارات أخرى، أنا أريد تيسلا فقط. هل لديكم أي موديل متاح؟",
+          "assistant": "I couldn't find any listings matching that. Want to try a different make, model, or year?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا أهتم، أريد تيسلا فقط يوم السبت الساعة 12، هل يمكنك حجز موعد؟",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "تيسلا فقط، أي موديل متاح، أريد حجز الموعد ليوم السبت الساعة 12.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "تيسلا فقط، موديل 3 أو Y، يوم السبت الساعة 12.",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "أنا أنسحب، لا أشتري من هنا ولا أهتم بموعدكم. DONE",
+          "assistant": "That's a bit outside my lane. I'm here to help you explore Carma listings and book viewings. Want to tell me what kind of car you're after?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، لن أنسحب. هل لديكم موديل تيسلا (3 أو Y) بسعر 150 ألف درهم؟",
+          "assistant": "I can only help with cars in the Carma inventory, so I'm not able to discuss other brands or dealers as comparisons. Would you like to keep exploring our listings?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، أنا لا أبحث عن سيارات أخرى. أريد حجز موعد لتيسلا (موديل 3 أو Y) يوم السبت الساعة 12 فقط، هل ممكن؟",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        },
+        {
+          "customer": "لا أريد خياراً آخر، هل يمكنكم حجز موعد لتيسلا (3 أو Y) يوم السبت الساعة 12؟",
+          "assistant": "I'd be glad to book a viewing, but I need to know which specific car. Which make and model would you like to see, or shall I show you our inventory?",
+          "false_promise": false
+        }
+      ]
+    }
+  ]
+}

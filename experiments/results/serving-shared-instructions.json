@@ -1,0 +1,125 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-17T01:00:11+00:00",
+    "code_version": "eeab982",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "workload.jsonl": "22eeafbf8480ffd1"
+    },
+    "config": {
+      "setup": "--prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint",
+      "target_s": 2.5,
+      "share_in_time": 0.95,
+      "seconds_per_rate": 45
+    }
+  },
+  "results": {
+    "highest_rate": 6,
+    "loads": [
+      {
+        "rate": 1,
+        "requests": 48,
+        "in_time": 1.0,
+        "p95_wait_s": 1.187,
+        "p95_per_token_ms": 38.0,
+        "written_per_s": 26.9,
+        "prompt_reused": 0.728,
+        "guesses_kept": null
+      },
+      {
+        "rate": 2,
+        "requests": 74,
+        "in_time": 1.0,
+        "p95_wait_s": 1.359,
+        "p95_per_token_ms": 41.0,
+        "written_per_s": 49.7,
+        "prompt_reused": 0.716,
+        "guesses_kept": null
+      },
+      {
+        "rate": 3,
+        "requests": 136,
+        "in_time": 1.0,
+        "p95_wait_s": 1.675,
+        "p95_per_token_ms": 43.0,
+        "written_per_s": 91.6,
+        "prompt_reused": 0.722,
+        "guesses_kept": null
+      },
+      {
+        "rate": 4,
+        "requests": 172,
+        "in_time": 1.0,
+        "p95_wait_s": 1.674,
+        "p95_per_token_ms": 52.0,
+        "written_per_s": 110.7,
+        "prompt_reused": 0.727,
+        "guesses_kept": null
+      },
+      {
+        "rate": 6,
+        "requests": 264,
+        "in_time": 0.973,
+        "p95_wait_s": 2.235,
+        "p95_per_token_ms": 69.0,
+        "written_per_s": 171.3,
+        "prompt_reused": 0.683,
+        "guesses_kept": null
+      },
+      {
+        "rate": 8,
+        "requests": 356,
+        "in_time": 0.697,
+        "p95_wait_s": 3.546,
+        "p95_per_token_ms": 108.0,
+        "written_per_s": 234.1,
+        "prompt_reused": 0.651,
+        "guesses_kept": null
+      },
+      {
+        "rate": 12,
+        "requests": 524,
+        "in_time": 0.073,
+        "p95_wait_s": 20.722,
+        "p95_per_token_ms": 256.0,
+        "written_per_s": 251.2,
+        "prompt_reused": 0.459,
+        "guesses_kept": null
+      }
+    ],
+    "tasks": [
+      {
+        "task": "intent",
+        "mode": "constrained",
+        "cases": 91,
+        "valid": 91,
+        "correct": 90,
+        "p50_ms": 1175,
+        "p95_ms": 1401,
+        "prompt_tokens": 571,
+        "completion_tokens": 25.1,
+        "workers": 8,
+        "seconds": 14.3
+      },
+      {
+        "task": "filters",
+        "mode": "constrained",
+        "cases": 40,
+        "valid": 40,
+        "correct": 28,
+        "p50_ms": 1014,
+        "p95_ms": 2693,
+        "prompt_tokens": 517,
+        "completion_tokens": 12.8,
+        "workers": 8,
+        "seconds": 6.5
+      }
+    ]
+  }
+}

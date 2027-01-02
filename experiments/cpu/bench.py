@@ -32,12 +32,12 @@ CONVERSATION = [
 ]
 
 
-def start(model, cores):
+def start(model, cores, *extra):
     subprocess.run(["docker", "rm", "-f", CONTAINER], capture_output=True)
     subprocess.run(
         ["docker", "run", "-d", "--name", CONTAINER, "-p", "127.0.0.1:8002:8002", "--cpus", str(cores),
          "-v", f"{BASE_DIR}/data/models:/models:ro", IMAGE, "-m", f"/models/{model}.gguf", "--host", "0.0.0.0",
-         "--port", "8002", "--ctx-size", "16384", "--parallel", "4", "--threads", str(cores), "--jinja"],
+         "--port", "8002", "--ctx-size", "16384", "--parallel", "4", "--threads", str(cores), "--jinja", *extra],
         check=True, capture_output=True,
     )
     began = time.perf_counter()
@@ -52,9 +52,9 @@ def start(model, cores):
         time.sleep(1)
 
 
-def memory_gb():
+def memory_gb(container=CONTAINER):
     path = "/sys/fs/cgroup/memory.peak"
-    peak = subprocess.run(["docker", "exec", CONTAINER, "cat", path], capture_output=True, text=True, check=True)
+    peak = subprocess.run(["docker", "exec", container, "cat", path], capture_output=True, text=True, check=True)
     return round(int(peak.stdout) / 1e9, 2)
 
 
@@ -66,13 +66,15 @@ def conversation():
     memory.update_user(user, name="Layla")
     session, turns = uuid.uuid4().hex, []
     for message in CONVERSATION:
-        began, first = time.perf_counter(), None
+        began, first, cards = time.perf_counter(), None, None
         for event in stream_chat(session, user, message):
+            if event["type"] == "listings":
+                cards = round(time.perf_counter() - began, 2)
             if first is None and event["type"] == "token":
                 first = time.perf_counter() - began
         turns.append({
             "message": message, "intent": event["intent"], "degraded": event["degraded"],
-            "first_text_s": round(first, 2), "done_s": round(time.perf_counter() - began, 2),
+            "cards_s": cards, "first_text_s": round(first, 2), "done_s": round(time.perf_counter() - began, 2),
         })
     return turns
 

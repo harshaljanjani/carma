@@ -48,5 +48,6 @@ def test_a_new_version_is_compared_with_the_old_one_at_the_same_time(database):
         for release, degraded, first_text_ms in ((old, False, 12000), (good, False, 13000), (bad, True, 13000)):
             memory.record_turn(session, usual | {"release": release, "degraded": degraded, "first_text_ms": first_text_ms})
     assert compare(good, old, 5) == 0
+    assert compare(bad, bad, 5) == 0
     assert compare(bad, old, 5) == 1
     assert compare("never deployed", old, 5) == 2

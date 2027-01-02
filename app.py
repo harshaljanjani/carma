@@ -59,6 +59,10 @@ def stream_reply(payload, holder):
                 continue
             if event.get("type") == "token":
                 yield event["text"]
+            elif event.get("type") == "listings":
+                holder["listings"] = event["listings"]
+                with holder["cards"]:
+                    render_cards(event["listings"])
             elif event.get("type") == "final":
                 holder["listings"] = event.get("listings", [])
                 holder["bookings"] = event.get("bookings", [])
@@ -182,13 +186,14 @@ if prompt:
             "session_id": st.session_state.session_id,
             "message": prompt,
         }
-        holder = {"listings": []}
+        words, cards = st.container(), st.container()
+        holder = {"listings": [], "cards": cards}
         try:
-            reply = st.write_stream(stream_reply(payload, holder))
+            with words:
+                reply = st.write_stream(stream_reply(payload, holder))
         except Exception as exc:
             reply = f"I couldn't reach the backend at {BACKEND}. Is it running? ({exc})"
             st.markdown(reply)
-        render_cards(holder["listings"])
         render_bookings(holder.get("bookings", []))
         render_note(holder.get("degraded"))
         render_rating(holder.get("turn_id"))

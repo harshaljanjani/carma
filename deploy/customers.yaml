@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: customers
+  namespace: carma
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app: customers}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: customers
+          image: carma:first
+          command: [python, /scripts/customers.py, --url, "http://api:8000", --customers, "4", --seconds, "420"]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: scripts, mountPath: /scripts}]
+      volumes:
+        - {name: scripts, configMap: {name: customers}}

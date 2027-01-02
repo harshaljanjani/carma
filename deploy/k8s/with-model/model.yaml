@@ -1,0 +1,157 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: model
+spec:
+  selector: {app: model}
+  ports: [{port: 8002}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reader
+spec:
+  selector: {app: reader}
+  ports: [{port: 8003}]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: models
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 5Gi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-download
+  labels: {needs: internet}
+spec:
+  template:
+    metadata:
+      labels: {app: model-download}
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector: {matchLabels: {app: model}}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      containers:
+        - name: download
+          image: curlimages/curl:8.17.0
+          command: [sh, /scripts/download.sh]
+          env:
+            - {name: MODEL_REPO, value: unsloth/Qwen3.5-4B-GGUF}
+            - {name: MODEL_REVISION, value: e87f176479d0855a907a41277aca2f8ee7a09523}
+            - {name: MODEL_FILE, value: Qwen3.5-4B-Q4_K_M.gguf}
+            - {name: MODEL_SHA256, value: 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4}
+          volumeMounts: [{name: models, mountPath: /models}, {name: scripts, mountPath: /scripts}]
+        - name: download-reader
+          image: curlimages/curl:8.17.0
+          command: [sh, /scripts/download.sh]
+          env:
+            - {name: MODEL_REPO, value: unsloth/Qwen3.5-0.8B-GGUF}
+            - {name: MODEL_REVISION, value: 6ab461498e2023f6e3c1baea90a8f0fe38ab64d0}
+            - {name: MODEL_FILE, value: Qwen3.5-0.8B-Q8_0.gguf}
+            - {name: MODEL_SHA256, value: 0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c}
+          volumeMounts: [{name: models, mountPath: /models}, {name: scripts, mountPath: /scripts}]
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: models}}
+        - {name: scripts, configMap: {name: model-download}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: only-the-download-reaches-out
+spec:
+  podSelector:
+    matchLabels: {app: model-download}
+  policyTypes: [Egress]
+  egress:
+    - ports: [{port: 443, protocol: TCP}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: model}
+  template:
+    metadata:
+      labels: {app: model}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      initContainers:
+        - name: wait-for-download
+          image: curlimages/curl:8.17.0
+          command: [sh, -c, "until [ -f /models/Qwen3.5-4B-Q4_K_M.gguf ]; do sleep 5; done"]
+          volumeMounts: [{name: models, mountPath: /models}]
+      containers:
+        - name: model
+          image: ghcr.io/ggml-org/llama.cpp@sha256:7a29ee87450829dc927eca94657029b1a62c951acadc4587c91a786b6e7a2c5a
+          args: [-m, /models/Qwen3.5-4B-Q4_K_M.gguf, --host, 0.0.0.0, --port, "8002", --ctx-size, "16384", --parallel, "4", --cache-ram, "1024", --jinja]
+          ports: [{containerPort: 8002}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8002}
+            periodSeconds: 5
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          resources:
+            requests: {cpu: "2", memory: 5Gi}
+            limits: {memory: 7Gi}
+          volumeMounts: [{name: models, mountPath: /models, readOnly: true}]
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: models}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reader
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: reader}
+  template:
+    metadata:
+      labels: {app: reader}
+    spec:
+      automountServiceAccountToken: false
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector: {matchLabels: {app: model}}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      initContainers:
+        - name: wait-for-download
+          image: curlimages/curl:8.17.0
+          command: [sh, -c, "until [ -f /models/Qwen3.5-0.8B-Q8_0.gguf ]; do sleep 5; done"]
+          volumeMounts: [{name: models, mountPath: /models}]
+        - name: adapter
+          image: carma:dev
+          command: [cp, /app/training/reader.gguf, /adapter/]
+          volumeMounts: [{name: adapter, mountPath: /adapter}]
+      containers:
+        - name: reader
+          image: ghcr.io/ggml-org/llama.cpp@sha256:7a29ee87450829dc927eca94657029b1a62c951acadc4587c91a786b6e7a2c5a
+          args: [-m, /models/Qwen3.5-0.8B-Q8_0.gguf, --lora, /adapter/reader.gguf, --host, 0.0.0.0, --port, "8003", --ctx-size, "16384", --parallel, "4", --cache-ram, "0", --jinja]
+          ports: [{containerPort: 8003}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8003}
+            periodSeconds: 5
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          resources:
+            requests: {cpu: "1", memory: 1Gi}
+            limits: {memory: 2Gi}
+          volumeMounts: [{name: models, mountPath: /models, readOnly: true}, {name: adapter, mountPath: /adapter, readOnly: true}]
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: models}}
+        - {name: adapter, emptyDir: {}}

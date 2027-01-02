@@ -1,0 +1,95 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-17T01:48:44+00:00",
+    "code_version": "eeab982",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {
+      "workload.jsonl": "22eeafbf8480ffd1"
+    },
+    "config": {
+      "setup": "--max-num-seqs 64 --speculative-config {\"method\":\"dflash\",\"model\":\"z-lab/Qwen3.5-9B-DFlash@5fc3b3d474760f18c516db87d84c37edbfd3ede6\",\"num_speculative_tokens\":7}",
+      "target_s": 2.5,
+      "share_in_time": 0.95,
+      "seconds_per_rate": 45
+    }
+  },
+  "results": {
+    "highest_rate": 3,
+    "loads": [
+      {
+        "rate": 1,
+        "requests": 48,
+        "in_time": 1.0,
+        "p95_wait_s": 0.881,
+        "p95_per_token_ms": 27.0,
+        "written_per_s": 26.7,
+        "prompt_reused": 0.0,
+        "guesses_kept": 0.521
+      },
+      {
+        "rate": 2,
+        "requests": 74,
+        "in_time": 1.0,
+        "p95_wait_s": 0.959,
+        "p95_per_token_ms": 37.0,
+        "written_per_s": 50.7,
+        "prompt_reused": 0.0,
+        "guesses_kept": 0.48
+      },
+      {
+        "rate": 3,
+        "requests": 135,
+        "in_time": 1.0,
+        "p95_wait_s": 1.645,
+        "p95_per_token_ms": 46.0,
+        "written_per_s": 93.3,
+        "prompt_reused": 0.01,
+        "guesses_kept": 0.533
+      },
+      {
+        "rate": 4,
+        "requests": 172,
+        "in_time": 0.384,
+        "p95_wait_s": 6.021,
+        "p95_per_token_ms": 59.0,
+        "written_per_s": 108.6,
+        "prompt_reused": 0.0,
+        "guesses_kept": 0.539
+      }
+    ],
+    "tasks": [
+      {
+        "task": "intent",
+        "mode": "constrained",
+        "cases": 91,
+        "valid": 91,
+        "correct": 90,
+        "p50_ms": 2182,
+        "p95_ms": 2433,
+        "prompt_tokens": 571,
+        "completion_tokens": 25.1,
+        "workers": 8,
+        "seconds": 25.3
+      },
+      {
+        "task": "filters",
+        "mode": "constrained",
+        "cases": 40,
+        "valid": 40,
+        "correct": 28,
+        "p50_ms": 1642,
+        "p95_ms": 2343,
+        "prompt_tokens": 517,
+        "completion_tokens": 12.8,
+        "workers": 8,
+        "seconds": 9.1
+      }
+    ]
+  }
+}

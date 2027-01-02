@@ -1,0 +1,47 @@
+== a good version
+deployment.apps/api-new image updated
+deployment.apps/api-new scaled
+deployment "api-new" successfully rolled out
+0 turns on second, 27 on first
+too few to judge, each needs 30
+0 turns on second, 45 on first
+too few to judge, each needs 30
+6 turns on second, 61 on first
+too few to judge, each needs 30
+10 turns on second, 75 on first
+too few to judge, each needs 30
+11 turns on second, 94 on first
+too few to judge, each needs 30
+20 turns on second, 101 on first
+too few to judge, each needs 30
+33 turns on second, 105 on first
+no worse than the old version
+deployment.apps/api image updated
+deployment "api" successfully rolled out
+deployment.apps/api-new scaled
+deployment.apps/web image updated
+deployment "web" successfully rolled out
+deployment.apps/dealer image updated
+deployment "dealer" successfully rolled out
+released: second serves everyone
+== a version that stopped understanding searches
+deployment.apps/api-new image updated
+deployment.apps/api-new scaled
+deployment "api-new" successfully rolled out
+4 turns on broken, 160 on second
+too few to judge, each needs 30
+8 turns on broken, 179 on second
+too few to judge, each needs 30
+20 turns on broken, 191 on second
+too few to judge, each needs 30
+22 turns on broken, 211 on second
+too few to judge, each needs 30
+30 turns on broken, 230 on second
+- customers ask about different things than usual (shift 3.24, 0.25 is large)
+deployment.apps/api-new scaled
+rolled back: second keeps serving
+== what customers saw
+job.batch/customers condition met
+{"turns": 804, "failed": 0, "from_rules": 804, "median_start_s": 0.017, "p95_start_s": 0.022}
+== no pod can reach the internet
+all release checks passed

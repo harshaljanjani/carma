@@ -6,4 +6,5 @@ exec uv run --locked vllm serve "${GPU_MODEL:-RedHatAI/Qwen3.5-9B-quantized.w4a1
     --served-model-name carma --host 127.0.0.1 --port 8001 \
     --max-model-len 16384 --gpu-memory-utilization 0.85 \
     --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder \
+    --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
     --limit-mm-per-prompt '{"image":1}' --enable-prompt-tokens-details "$@"

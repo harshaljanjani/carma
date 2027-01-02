@@ -1,0 +1,105 @@
+{
+ "manifest": {
+  "ran_at": "2026-12-17T00:51:46+00:00",
+  "code_version": "eeab982",
+  "uncommitted_changes": true,
+  "python": "3.12.13",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "gpu": "NVIDIA L4, 595.58.03",
+  "packages": {
+   "openai": "3.66.0"
+  },
+  "data": {
+   "workload.jsonl": "22eeafbf8480ffd1"
+  },
+  "config": {
+   "setup": "no extra settings",
+   "target_s": 2.5,
+   "share_in_time": 0.95,
+   "seconds_per_rate": 45
+  }
+ },
+ "results": {
+  "highest_rate": 2,
+  "loads": [
+   {
+    "rate": 1,
+    "requests": 48,
+    "in_time": 1.0,
+    "p95_wait_s": 1.628,
+    "p95_per_token_ms": 47.0,
+    "written_per_s": 27.2,
+    "prompt_reused": 0.025,
+    "guesses_kept": null
+   },
+   {
+    "rate": 2,
+    "requests": 74,
+    "in_time": 1.0,
+    "p95_wait_s": 1.686,
+    "p95_per_token_ms": 49.0,
+    "written_per_s": 50.3,
+    "prompt_reused": 0.086,
+    "guesses_kept": null
+   },
+   {
+    "rate": 3,
+    "requests": 136,
+    "in_time": 0.934,
+    "p95_wait_s": 2.553,
+    "p95_per_token_ms": 68.0,
+    "written_per_s": 91.3,
+    "prompt_reused": 0.076,
+    "guesses_kept": null
+   },
+   {
+    "rate": 4,
+    "requests": 172,
+    "in_time": 0.686,
+    "p95_wait_s": 4.349,
+    "p95_per_token_ms": 131.0,
+    "written_per_s": 110.1,
+    "prompt_reused": 0.067,
+    "guesses_kept": null
+   },
+   {
+    "rate": 6,
+    "requests": 264,
+    "in_time": 0.277,
+    "p95_wait_s": 12.406,
+    "p95_per_token_ms": 337.0,
+    "written_per_s": 167.9,
+    "prompt_reused": 0.034,
+    "guesses_kept": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "intent",
+    "mode": "constrained",
+    "cases": 91,
+    "valid": 91,
+    "correct": 90,
+    "p50_ms": 2316,
+    "p95_ms": 2769,
+    "prompt_tokens": 571,
+    "completion_tokens": 25.1,
+    "workers": 8,
+    "seconds": 27.1
+   },
+   {
+    "task": "filters",
+    "mode": "constrained",
+    "cases": 40,
+    "valid": 40,
+    "correct": 28,
+    "p50_ms": 1563,
+    "p95_ms": 3649,
+    "prompt_tokens": 517,
+    "completion_tokens": 12.8,
+    "workers": 8,
+    "seconds": 9.2
+   }
+  ]
+ }
+}

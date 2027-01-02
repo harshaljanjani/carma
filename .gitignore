@@ -13,3 +13,4 @@ site/build/
 *.log
 .claude/
 eval/candidates.json
+public/

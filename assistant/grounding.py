@@ -11,7 +11,9 @@ PROMISE = re.compile(
     r"i(?:'ll| will) (?:now |go ahead and |proceed to )?(?:book|schedule|arrange|confirm)|"
     r"(?:viewing|booking|appointment) (?:is|has been) (?:now )?(?:booked|confirmed|scheduled)|"
     r"(?:viewing|booking|appointment)\b[^.!?]{0,60}\b(?:remains|is still|stays) (?:booked|on|set|confirmed|scheduled)|"
-    r"proceed to book|team will (?:contact|confirm|reach))",
+    r"proceed to book|team will (?:contact|confirm|reach))"
+    r"|س(?:أقوم|اقوم|نقوم)\s+ب(?:حجز|ترتيب|تأكيد|جدولة)|س(?:أحجز|احجز|نحجز|أرتب|نرتب|أؤكد)"
+    r"|\b(?:سيتم|تم)\s+(?:حجز|تأكيد|ترتيب|جدولة)|(?:حجزت|رتبت|أكدت)\s+لك|(?:موعدك|حجزك|زيارتك)\s+(?:محجوز|مؤكد)",
     re.I,
 )
 

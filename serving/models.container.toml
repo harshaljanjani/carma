@@ -1,0 +1,20 @@
+[roles]
+chat = ["cpu"]
+IntentClassification = ["reader", "cpu"]
+FilterQuery = ["reader", "cpu"]
+
+[providers.cpu]
+base_url = "http://model:8002/v1"
+model = "carma"
+timeout_s = 120
+thinking_switch = true
+
+[providers.reader]
+base_url = "http://reader:8003/v1"
+model = "carma"
+timeout_s = 10
+thinking_switch = true
+
+[providers.reader.prompts]
+IntentClassification = "Name the intent of this message to a used-car dealer, as JSON."
+FilterQuery = "Turn this message to a used-car dealer into search filters, as JSON."

@@ -1,10 +1,12 @@
 import json
+import tomllib
 
 import httpx
 import openai
 import pytest
 
 from assistant import gateway as gw
+from assistant.config import BASE_DIR
 from assistant.gateway import Breaker, Cache, Gateway, LLMError, Provider
 
 ASK = [{"role": "user", "content": "hi"}]
@@ -171,3 +173,33 @@ def test_self_hosted_models_are_accepted(url):
 
 def test_the_shipped_configuration_is_self_hosted():
     assert set(Gateway.from_file(only=None).roles["chat"]) == {"gpu", "cpu"}
+
+
+def test_a_small_model_reads_with_its_own_prompt_and_the_next_one_with_the_usual(build):
+    seen = []
+
+    def keep(status):
+        def handler(request):
+            seen.append(json.loads(request.content)["messages"])
+            return ok() if status == 200 else httpx.Response(status, json={"error": {"message": "no"}})
+
+        return handler
+
+    gateway, _ = build(reader=keep(400), big=keep(200))
+    gateway.roles["IntentClassification"] = ["reader", "big"]
+    gateway.providers["reader"].prompts["IntentClassification"] = "short"
+    messages = [{"role": "system", "content": "long"}, *ASK]
+    gateway.chat(messages, step="IntentClassification")
+    assert [sent[0]["content"] for sent in seen] == ["short", "long"]
+    assert [sent[1:] for sent in seen] == [ASK, ASK]
+
+
+def test_both_model_files_give_the_reader_the_prompts_it_was_trained_on():
+    files = [tomllib.loads((BASE_DIR / name).read_text()) for name in ("models.toml", "serving/models.container.toml")]
+    assert files[0]["providers"]["reader"]["prompts"] == files[1]["providers"]["reader"]["prompts"]
+    assert set(files[0]["providers"]["reader"]["prompts"]) == set(files[0]["roles"]) - {"chat"}
+
+
+def test_the_example_settings_name_every_server():
+    line = (BASE_DIR / ".env.example").read_text().splitlines()[0]
+    assert set(line.removeprefix("LLM_PROVIDERS=").split(",")) == set(Gateway.from_file(only=None).providers)

@@ -40,10 +40,28 @@ ARABIC_NO = {"لا", "كلا", "إلغاء", "الغاء", "ألغ", "الغي"}
 UNSURE = re.compile(
     r"\b(wait|hold (on|up)|not sure|maybe|might|impossible|can'?t make it|if i|before i|should i|incorrect)\b", re.I
 )
+YES = {"yes", "yeah", "yep", "yup", "yesss", "y", "yea", "ya", "confirmed"}
+ASKS = re.compile(
+    r"^\W*(?:did|is|are|was|when|what|which|where|why|how|do (?:you|i|we|they)|(?:does|have|has) (?:you|i|we|it|they))\b|"
+    r"\bconfirm (?:if|whether|what|(?:the|its|that)\s+(?!booking|viewing|appointment|slot|time|date|visit)\w+)"
+)
 SHORT_REPLY = 6
 NO_TRIM = ("other", "standard")
 ONLY_CAR = re.compile(r"\b(it|its|it's|this|that)\b", re.I)
+THOSE_CARS = re.compile(r"\b(?:it|its|they|them|their|these|those|both|which one|which of)\b", re.I)
+OTHER_CARS = re.compile(
+    r"\b(?:others?|more|else|another|different|cars|all|any(?:thing)?|suggest\w*|recommend\w*|surprise|browse|inventory|stock|"
+    r"غير\w*|ثاني\w*|أخرى|اخرى|آخر|سيارات|عندكم|لديكم|كل)\b", re.I
+)
+ASKS_STOCK = re.compile(
+    r"\b(?:what|which|any)\b.{0,20}\b(?:else|other|others|more)\b|\bwhat (?:cars )?(?:do|have) you (?:have|got)\b|"
+    r"\b(?:عندكم|لديكم|فيه)\b.{0,12}\b(?:غير\w*|ثاني\w*|سيارات)\b", re.I
+)
 MISTAKEN_REFUSALS = ("competitor", "non_automotive", None)
+SMALL_TALK = re.compile(
+    r"\b(?:thank\w*|thx|cheers|bye\w*|good ?bye|remember|recall|saved?|budget|who are you|what (?:do|can) you do|"
+    r"شكرا?|مشكور\w*|وداعا?|تتذكر\w*|ميزاني\w*)\b", re.I
+)
 
 PRICE_NOTE = (
     "Our current inventory catalog doesn't list exact prices, but I'll record your budget of "
@@ -64,6 +82,8 @@ PERSONA = (
     "5. Never call a car or a part reliable, cheap to run, rare, or good value unless <context> does. If asked, say "
     "the listing does not tell, and that a viewing is the way to check.\n"
     "6. Be concise, warm, and helpful; prefer two to four sentences.\n"
+    "7. The user sees every car in <context> as a card with its details. Never list the cars again: say what fits in one "
+    "sentence, point out at most two of them, and ask one question.\n"
     "</rules>"
 )
 
@@ -205,6 +225,9 @@ def _full_name(listing):
 
 def _listing_facts(listing):
     parts = [f"id={listing.listing_id}", f"{listing.year} {listing.make} {listing.model} {_trim(listing)}".strip()]
+    age = booking.now_local().year - listing.year
+    if age > 0:
+        parts.append(f"about {age} year{'s' * (age > 1)} old")
     if listing.color:
         parts.append(f"colour {listing.color}" + " in the photo" * ("color" in listing.from_photo))
     if listing.body_type:
@@ -225,9 +248,11 @@ def _classify(session, message):
     except LLMError as error:
         _fall_back(session, "intent", error)
         return _heuristic_intent(session, message)
-    mistaken = classification.intent == "out_of_scope" and classification.refusal_category in MISTAKEN_REFUSALS
-    if mistaken and (detect_make(message, known_makes()) or detect_model(message, known_models())):
-        return IntentClassification(intent="inventory_query")
+    refused = classification.intent == "out_of_scope" and classification.refusal_category in MISTAKEN_REFUSALS
+    overheard = classification.intent == "chitchat" and not SMALL_TALK.search(message)
+    named = detect_make(message, known_makes()) or detect_model(message, known_models())
+    if (refused or overheard) and named or overheard and ASKS_STOCK.search(message):
+        return classification.model_copy(update={"intent": "inventory_query", "refusal_category": None})
     return classification
 
 
@@ -348,9 +373,11 @@ def _compose_stream(session, message, context, fallback):
 
 
 def warm_up():
-    for system in (PERSONA, BOOKING_SYSTEM, FILTER_SYSTEM, CLASSIFY_SYSTEM):
+    prompts = ((PERSONA, "reply"), (BOOKING_SYSTEM, "BookingDetails"), (FILTER_SYSTEM, "FilterQuery"),
+               (CLASSIFY_SYSTEM, "IntentClassification"))
+    for system, step in prompts:
         try:
-            read_ahead(system)
+            read_ahead(system, step)
         except LLMError as error:
             log.info("no model to warm up: %s", error)
             return
@@ -359,7 +386,7 @@ def warm_up():
 def handle_chat(session_id, user_id, message):
     events = list(stream_chat(session_id, user_id, message))
     final = {key: value for key, value in events[-1].items() if key != "type"}
-    return ChatResponse(reply="".join(event["text"] for event in events[:-1]), **final)
+    return ChatResponse(reply="".join(event["text"] for event in events if event["type"] == "token"), **final)
 
 
 def stream_chat(session_id, user_id, message):
@@ -371,6 +398,9 @@ def _stream_chat(session_id, user_id, message):
     session = memory.load_session(session_id, user_id)
     news = memory.decisions_to_tell(user_id)
     plan = _plan(session, user_id, message)
+    listings = [listing.model_dump() for listing in plan["listings"]]
+    if listings:
+        yield {"type": "listings", "listings": listings}
     accumulated = _tell(news) + plan["prefix"]
     if accumulated:
         yield {"type": "token", "text": accumulated}
@@ -389,7 +419,7 @@ def _stream_chat(session_id, user_id, message):
     yield {
         "type": "final",
         "intent": plan["intent"],
-        "listings": [listing.model_dump() for listing in plan["listings"]],
+        "listings": listings,
         "bookings": plan.get("bookings", []),
         "user": memory.get_profile(user_id).name,
         "degraded": session.degraded,
@@ -437,6 +467,8 @@ def _plan(session, user_id, message):
         intent = "booking_lead"
         if len(booked) == 1 and not pending:
             session.last_results = [booked[0]["listing_id"]]
+    elif booked and pending and _declines_offer(message, user_id):
+        return _leave_it(session, user_id)
     elif booked:
         pending = None
     elif intent == "manage_bookings" and session.last_results and _provides_slot(message) and not CANCEL.search(message):
@@ -444,13 +476,15 @@ def _plan(session, user_id, message):
     if intent in ("inventory_query", "chitchat") and BOOKS.search(message) and _provides_slot(message):
         intent = "booking_lead"
     if pending and pending.get("stage") in ("name", "qualify"):
-        swapping = bool(pending.get("listing_id")) and _names_another_car(message, pending["listing_id"])
-        if _looks_like_new_search(message) and (_is_browse_request(message) or not swapping):
+        lid = pending.get("listing_id")
+        about_booking = bool(lid) and (lid in _named_cars(message) or _names_another_car(message, lid))
+        if _looks_like_new_search(message) and (_is_browse_request(message) or not about_booking):
             session.pending = None
         else:
             intent = "booking_lead"
     elif pending and pending.get("stage") == "confirm":
-        if _is_browse_request(message):
+        moved_on = intent != "booking_lead" and _asked_in_vain(session, message, pending["listing_id"])
+        if _is_browse_request(message) or moved_on:
             session.pending = None
         else:
             intent = "booking_lead"
@@ -555,6 +589,24 @@ def _plan_recalls(session, lids, message):
     return {"intent": "inventory_query", "listings": listings, "prefix": "", "context": None, "fallback": text}
 
 
+def _about(listing, prefix=""):
+    context = "The user is asking about this specific car.\n" + _listing_facts(listing)
+    return {"intent": "inventory_query", "listings": [listing], "prefix": prefix, "context": context, "fallback": _describe(listing)}
+
+
+def _about_several(listings, prefix):
+    facts = "\n".join(_listing_facts(listing) for listing in listings)
+    context = (
+        "The user is asking about these cars, which were just shown. If it matters which one they mean, answer for each.\n"
+        f"{facts}\nOther cars are in stock too, so never say that any other make or model is unavailable."
+    )
+    return {"intent": "inventory_query", "listings": listings, "prefix": prefix, "context": context, "fallback": _list_reply(listings)}
+
+
+def _asks_a_detail(message, longest=4):
+    return len(message.split()) <= longest and not OTHER_CARS.search(message) and not _is_browse_request(message)
+
+
 def _plan_inventory(session, user_id, message, classification):
     reference = classification.referenced_entity
     if len(session.last_results) == 1 and not _looks_like_new_search(message) and ONLY_CAR.search(message):
@@ -562,10 +614,7 @@ def _plan_inventory(session, user_id, message, classification):
     if reference:
         lid = _resolve_reference(session, reference)
         if lid is not None:
-            listing = get_listing(lid)
-            context = "The user is asking about this specific car.\n" + _listing_facts(listing)
-            return {"intent": "inventory_query", "listings": [listing], "prefix": "",
-                    "context": context, "fallback": _describe(listing)}
+            return _about(get_listing(lid))
 
     budget = _detect_budget(message)
     prefix = _price_note(session, budget)
@@ -577,6 +626,10 @@ def _plan_inventory(session, user_id, message, classification):
     if browsing:
         shown = set(session.last_results)
         wants_more = any(w in message.lower() for w in ("other", "more", "else", "another", "different"))
+        if len(shown) == 1 and _asks_a_detail(message):
+            return _about(get_listing(session.last_results[0]), prefix)
+        if shown and _asks_a_detail(message, 10 if THOSE_CARS.search(message) else 4):
+            return _about_several([get_listing(lid) for lid in session.last_results], prefix)
         if wants_more and shown:
             pool = [l for l in all_listings() if l.listing_id not in shown]
             results = (pool or all_listings())[:MAX_RESULTS]
@@ -622,20 +675,54 @@ def _car_name(listing):
     return car_name(listing.listing_id)
 
 
-def _bookings_to_cancel(message, booked):
-    text = message.lower()
-    if re.search(r"\b(all|every|everything)\b", text):
-        return booked
-    words = set(re.findall(r"\w+", text))
-    matches = [
+def _declines_offer(message, user_id):
+    everything = re.search(r"\b(all|both|every|everything)\b", message, re.I)
+    return bool(CANCEL.search(message)) and not everything and not _named_bookings(message, _user_bookings(user_id))
+
+
+def _leave_it(session, user_id):
+    session.pending = None
+    kept = "; ".join(f"{b['car']} on {b['when']}" for b in _user_bookings(user_id))
+    return {"intent": "booking_lead", "listings": [], "prefix": "", "context": None,
+            "fallback": f"No problem, I won't book that. What you have booked already stays: {kept}."}
+
+
+def _named_bookings(message, booked):
+    words = set(re.findall(r"\w+", message.lower()))
+    return [
         b for b in booked
         if words & {w for w in re.findall(r"\w+", f"{b['car']} {b['when'].split()[0]}".lower()) if len(w) > 2}
     ]
-    if matches:
-        return matches
-    return booked if len(booked) == 1 else []
 
 
+def _bookings_to_cancel(message, booked):
+    text = message.lower()
+    if KEEPS.search(text):
+        return []
+    if re.search(r"\b(all|every|everything)\b", text):
+        return booked
+    matches = _named_bookings(message, booked)
+    return matches if len(matches) == 1 else _the_only_one(message, booked)
+
+
+def _the_only_one(message, booked):
+    text = message.lower()
+    if len(booked) != 1 or KEEPS.search(text):
+        return []
+    its_own = set(re.findall(r"\w+", f"{booked[0]['car']} {booked[0]['when'].split()[0]}".lower()))
+    return booked if set(re.findall(r"[\w']+", text)) <= CANCEL_WORDS | its_own else []
+
+
+KEEPS = re.compile(r"\b(?:how|don'?t|do not|never|not|كيف)\b|\bلا\s+(?:ت?لغ|[أا]لغ|[أا]ريد)")
+LEAVES = re.compile(
+    r"\bhow\b|\b(?:don'?t|do not|never)\s+(?:\w+\s+)?(?:cancel|remove|delete|drop)|\bلا\s+ت?لغ", re.I
+)
+MAY_I = re.compile(r"\b(?:can|could|would|should|may|must|do|if) i\b|\bممكن\b.*؟", re.I)
+CANCEL_WORDS = set(
+    "cancel remove delete drop unbook scrap ditch wipe my the this that it one viewing booking appointment visit test drive "
+    "please pls thanks can could you i i'd want to would like need now just actually sorry ok okay and for me no on all everything "
+    "أريد اريد أبي ابي أبغى ابغى ممكن من فضلك لو سمحت إلغاء الغاء ألغي الغي ألغ الغ احذف هذا هذه الموعد موعد موعدي الحجز حجز حجزي المعاينة الزيارة الآن الان لا".split()
+)
 CANCEL_ARABIC = re.compile(r"\b(?:[أاإ]لغ(?:اء|ي|ى|وا)?|احذف)\b")
 CANCEL = re.compile(
     r"\b(cancel|remove|delete|drop|unbook|scrap|ditch|wipe)\b|\b[أاإ]لغ(?:اء|ي|ى|وا)?\b|احذف", re.I
@@ -662,7 +749,7 @@ def _select_cancellations(session, message, booked):
     except LLMError as error:
         _fall_back(session, "cancellation", error)
         return _bookings_to_cancel(message, booked)
-    return [b for b in booked if b["id"] in selection.ids]
+    return [b for b in booked if b["id"] in selection.ids] or _the_only_one(message, booked)
 
 
 def _plan_manage_bookings(session, user_id, message):
@@ -673,9 +760,13 @@ def _plan_manage_bookings(session, user_id, message):
     if not CANCEL.search(message):
         return plan | {"bookings": booked, "fallback": "Here are your current viewings:"}
 
-    targets = _select_cancellations(session, message, booked)
+    if LEAVES.search(message):
+        return plan | {"bookings": booked, "fallback": "Nothing has been cancelled. Here are your current viewings:"}
+    targets = [] if MAY_I.search(message) else _select_cancellations(session, message, booked)
     if not targets:
         options = "; ".join(f"{b['car']} on {b['when']}" for b in booked)
+        if len(booked) == 1:
+            return plan | {"bookings": booked, "fallback": f"You have one viewing, {options}. Say \"cancel it\" and I'll remove it."}
         return plan | {"bookings": booked,
                        "fallback": f"Which booking would you like to cancel? You have: {options}"}
     done = [t for t in targets if memory.cancel_booking(user_id, t["id"])]
@@ -689,6 +780,12 @@ def _is_browse_request(message):
         for cue in ("show me", "find me", "search", "looking for", "do you have",
                     "browse", "what do you have", "other options", "something else")
     )
+
+
+def _asked_in_vain(session, message, listing_id):
+    said = [turn["content"].split("\n")[-1] for turn in session.history if turn["role"] == "assistant"][-2:]
+    answers = _is_affirmative(message) or _is_negative(message) or _provides_slot(message)
+    return len(said) == 2 and said[0] == said[1] and not answers and not _names_another_car(message, listing_id)
 
 
 def _looks_like_new_search(message):
@@ -716,7 +813,7 @@ def _is_negative(message):
     text = message.strip().lower()
     return bool(re.search(
         r"\b(no|nope|nah|cancel|don'?t|stop(?! (?:asking|wasting|repeating|guessing))|never ?mind|scratch (that|it|the)|hold off|call (it|that|this|the \w+) off|"
-        r"changed my mind|forget (it|that|the|about))\b|not (yet|now|really)", text
+        r"changed my mind|forget (it|that|the|about)|skip(ping)? (it|that|this|booking|the (booking|viewing|appointment|visit|car)))\b|not (yet|now|really)", text
     )) or bool(
         ARABIC_NO & set(re.findall(r"\w+", text))
     )
@@ -726,17 +823,19 @@ def _is_affirmative(message):
     text = message.strip().lower()
     if _is_negative(text) or UNSURE.search(text):
         return False
-    if any(phrase in text for phrase in ["book it", "confirm", "go ahead", "go for it", "please book",
+    if ASKS.search(text) and not YES & set(re.findall(r"[a-z']+", text)):
+        return False
+    if any(phrase in text for phrase in ["book it", "book already", "👍", "confirm", "go ahead", "go for it", "please book",
                                          "do it", "lock it in", "make it happen", "let's do", "lets do",
                                          "sounds good", "that's right", "thats right", "correct",
                                          "this is the one", "that's the one", "thats the one"]):
         return True
     if re.search(r"\b(what|which|when|where|why|price|cost|tell me|more about|details|how much)\b", text):
         return False
-    if ARABIC_YES & set(re.findall(r"\w+", text)):
+    if ARABIC_YES & set(re.findall(r"\w+", text)) or re.match(r"\W*(?:please |yes |ok |okay )?proceed\b", text):
         return True
     words = re.findall(r"[a-z']+", text)
-    if set(words) & {"yes", "yeah", "yep", "yup", "yesss", "y", "yea", "ya", "confirmed"}:
+    if set(words) & YES:
         return True
     polite = {"sure", "ok", "okay", "perfect", "great", "absolutely", "definitely", "please"}
     return len(words) <= SHORT_REPLY and bool(polite & set(words))

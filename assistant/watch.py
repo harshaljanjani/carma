@@ -40,14 +40,14 @@ def surprising(hits, total, usual):
     return middle - 1.64 * math.sqrt(middle * (1 - middle) / (total + 4)) > usual
 
 
-def problems(now, usual, slowest_allowed=SLOW_FIRST_TEXT_MS):
+def problems(now, usual, slowest_allowed=SLOW_FIRST_TEXT_MS, most=2):
     if len(now) < LEAST_TURNS:
         return []
     found = []
     for field, (meaning, allowed) in RATES.items():
         hits = sum(turn[field] for turn in now)
         before = sum(turn[field] for turn in usual) / len(usual) if len(usual) >= LEAST_TURNS else 0
-        normal = min(max(allowed, before), 2 * allowed)
+        normal = min(max(allowed, before), most * allowed)
         if surprising(hits, len(now), normal):
             found.append(f"{hits} of {len(now)} replies {meaning} (up to {normal:.0%} is normal)")
     slow = p95([turn["first_text_ms"] for turn in now])
@@ -67,7 +67,7 @@ def compare(new, old, minutes):
         print(f"too few to judge, each needs {LEAST_TURNS}")
         return 2
     allowed = max(SLOW_FIRST_TEXT_MS, SLOWER_THAN_OLD * p95([turn["first_text_ms"] for turn in usual]))
-    found = problems(now, usual, allowed)
+    found = problems(now, usual, allowed, most=math.inf)
     print("\n".join(f"- {line}" for line in found) or "no worse than the old version")
     return int(bool(found))
 

@@ -51,10 +51,16 @@ class Provider:
     timeout_s: float = 30
     retries: int = 1
     thinking_switch: bool = False
+    prompts: Dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self):
         if not is_self_hosted(self.base_url):
             raise ValueError(f"{self.name}: {self.base_url} is not self-hosted; Carma never calls a hosted model")
+
+    def messages(self, step, messages):
+        if step not in self.prompts:
+            return messages
+        return [{"role": "system", "content": self.prompts[step]}, *messages[1:]]
 
 
 @dataclass
@@ -150,10 +156,10 @@ class Gateway:
             )
         return self.clients[provider.name]
 
-    def _candidates(self, role):
-        names = self.roles.get(role, [])
+    def _candidates(self, step, role):
+        names = self.roles.get(step) or self.roles.get(role)
         if not names:
-            raise LLMUnavailable(f"No model is configured for {role}")
+            raise LLMUnavailable(f"No model is configured for {step}")
         return [self.providers[name] for name in names]
 
     def _options(self, provider, options, thinking):
@@ -175,7 +181,7 @@ class Gateway:
 
     def _open(self, step, role, send):
         problems = []
-        for provider in self._candidates(role):
+        for provider in self._candidates(step, role):
             breaker = self.breakers[provider.name]
             for attempt in range(1, provider.retries + 2):
                 if not breaker.allows():
@@ -223,7 +229,7 @@ class Gateway:
 
         def send(provider, call, start):
             response = self._client(provider).chat.completions.create(
-                model=provider.model, messages=messages, **self._options(provider, options, thinking)
+                model=provider.model, messages=provider.messages(step, messages), **self._options(provider, options, thinking)
             )
             self._finish(call, start, response.usage)
             choice = response.choices[0]

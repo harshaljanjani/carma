@@ -15,7 +15,7 @@ services:
       interval: 3s
       retries: 20
 
-  model-files:
+  model-files: &download
     image: curlimages/curl:8.17.0
     user: root
     entrypoint: ["sh", "/download.sh"]
@@ -25,14 +25,40 @@ services:
       MODEL_FILE: ${CPU_MODEL_FILE:-Qwen3.5-4B-Q4_K_M.gguf}
       MODEL_SHA256: ${CPU_MODEL_SHA256:-00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4}
     volumes:
-      - ./serving/download.sh:/download.sh:ro
+      - ./deploy/k8s/with-model/download.sh:/download.sh:ro
       - ./data/models:/models
+
+  reader-files:
+    <<: *download
+    environment:
+      MODEL_REPO: unsloth/Qwen3.5-0.8B-GGUF
+      MODEL_REVISION: 6ab461498e2023f6e3c1baea90a8f0fe38ab64d0
+      MODEL_FILE: Qwen3.5-0.8B-Q8_0.gguf
+      MODEL_SHA256: 0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c
+
+  reader:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:7a29ee87450829dc927eca94657029b1a62c951acadc4587c91a786b6e7a2c5a
+    command: >-
+      -m /models/Qwen3.5-0.8B-Q8_0.gguf --lora /adapter/reader.gguf --host 0.0.0.0 --port 8003
+      --ctx-size 16384 --parallel 4 --cache-ram 0 --jinja
+    ports:
+      - "127.0.0.1:8003:8003"
+    volumes:
+      - ./data/models:/models:ro
+      - ./training/reader.gguf:/adapter/reader.gguf:ro
+    depends_on:
+      reader-files:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8003/health"]
+      interval: 5s
+      retries: 60
 
   model:
     image: ghcr.io/ggml-org/llama.cpp@sha256:7a29ee87450829dc927eca94657029b1a62c951acadc4587c91a786b6e7a2c5a
     command: >-
       -m /models/${CPU_MODEL_FILE:-Qwen3.5-4B-Q4_K_M.gguf} --host 0.0.0.0 --port 8002
-      --ctx-size 16384 --parallel 4 --jinja
+      --ctx-size 16384 --parallel 4 --cache-ram 1024 --jinja
     ports:
       - "127.0.0.1:8002:8002"
     volumes:
@@ -44,6 +70,78 @@ services:
       test: ["CMD", "curl", "-sf", "http://localhost:8002/health"]
       interval: 5s
       retries: 60
+
+  api:
+    build:
+      context: .
+      args:
+        RELEASE: ${CARMA_RELEASE:-dev}
+    image: carma:${CARMA_RELEASE:-dev}
+    profiles: [app]
+    environment:
+      DATABASE_URL: postgresql://carma:carma@db:5432/carma
+      CARMA_SECRET: ${CARMA_SECRET:-}
+      CARMA_STAFF_KEY: ${CARMA_STAFF_KEY:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db:
+        condition: service_healthy
+      model:
+        condition: service_healthy
+      reader:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 20
+
+  web:
+    image: carma:${CARMA_RELEASE:-dev}
+    profiles: [app]
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      BACKEND_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  dealer:
+    image: carma:${CARMA_RELEASE:-dev}
+    profiles: [app]
+    command: streamlit run dealer.py --server.port 8502 --server.address 0.0.0.0 --server.headless true
+    environment:
+      BACKEND_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8502:8502"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  dashboards:
+    image: grafana/otel-lgtm:0.43.0@sha256:6e5adca86c16a083ab3b0b64a2b023e0edf2ab4aafd2135482fabc2e0e443de2
+    profiles: [observe]
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - ./serving/grafana/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/carma.yaml:ro
+      - ./serving/grafana/carma.json:/otel-lgtm/carma.json:ro
 
 volumes:
   db:

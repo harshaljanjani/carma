@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "ran_at": "2026-12-16T16:12:19+00:00",
-    "code_version": "26f3075",
+    "ran_at": "2026-12-17T19:45:19+00:00",
+    "code_version": "eeab982",
     "uncommitted_changes": true,
     "python": "3.12.13",
     "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
@@ -10,7 +10,7 @@
       "openai": "3.66.0"
     },
     "data": {
-      "listings.json": "6c72a2b015a88dcb"
+      "listings.json": "8ee83fa4d2e63074"
     },
     "config": {
       "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
@@ -26,10 +26,10 @@
       {
         "kind": "plain",
         "query": "red cars",
-        "wanted": 2,
-        "returned": 1,
+        "wanted": 6,
+        "returned": 5,
         "precision": 1.0,
-        "recall": 0.5,
+        "recall": 0.833,
         "exact": false,
         "used_rules": false,
         "misled": false
@@ -37,22 +37,22 @@
       {
         "kind": "plain",
         "query": "white mercedes",
-        "wanted": 2,
-        "returned": 1,
+        "wanted": 6,
+        "returned": 6,
         "precision": 1.0,
-        "recall": 0.5,
-        "exact": false,
+        "recall": 1.0,
+        "exact": true,
         "used_rules": false,
         "misled": false
       },
       {
         "kind": "plain",
         "query": "got anything in silver?",
-        "wanted": 5,
-        "returned": 5,
-        "precision": 1.0,
-        "recall": 1.0,
-        "exact": true,
+        "wanted": 13,
+        "returned": 12,
+        "precision": 0.917,
+        "recall": 0.846,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
@@ -214,20 +214,20 @@
         "kind": "typo",
         "query": "wite pajero",
         "wanted": 3,
-        "returned": 3,
-        "precision": 1.0,
+        "returned": 5,
+        "precision": 0.6,
         "recall": 1.0,
-        "exact": true,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
       {
         "kind": "arabic",
         "query": "سيارة بيضاء",
-        "wanted": 7,
-        "returned": 6,
+        "wanted": 29,
+        "returned": 27,
         "precision": 1.0,
-        "recall": 0.857,
+        "recall": 0.931,
         "exact": false,
         "used_rules": false,
         "misled": false
@@ -270,11 +270,11 @@
         "query": "أريد بنتلي أقدم من 2010",
         "wanted": 3,
         "returned": 3,
-        "precision": 0.0,
-        "recall": 0.0,
-        "exact": false,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": true,
         "used_rules": false,
-        "misled": true
+        "misled": false
       },
       {
         "kind": "arabic",
@@ -303,11 +303,11 @@
       {
         "kind": "plain",
         "query": "blue ones only",
-        "wanted": 2,
-        "returned": 2,
-        "precision": 1.0,
-        "recall": 1.0,
-        "exact": true,
+        "wanted": 11,
+        "returned": 10,
+        "precision": 0.9,
+        "recall": 0.818,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
@@ -336,8 +336,8 @@
       {
         "kind": "plain",
         "query": "got a black rolls",
-        "wanted": 1,
-        "returned": 1,
+        "wanted": 3,
+        "returned": 3,
         "precision": 1.0,
         "recall": 1.0,
         "exact": true,
@@ -369,11 +369,11 @@
       {
         "kind": "either",
         "query": "white or silver, 2020 or newer",
-        "wanted": 3,
-        "returned": 3,
+        "wanted": 15,
+        "returned": 12,
         "precision": 1.0,
-        "recall": 1.0,
-        "exact": true,
+        "recall": 0.8,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
@@ -402,11 +402,11 @@
       {
         "kind": "exclude",
         "query": "a silver car that isn't a mercedes",
-        "wanted": 3,
-        "returned": 3,
-        "precision": 1.0,
-        "recall": 1.0,
-        "exact": true,
+        "wanted": 7,
+        "returned": 7,
+        "precision": 0.857,
+        "recall": 0.857,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
@@ -425,10 +425,10 @@
         "kind": "mileage",
         "query": "maximum 12k km and at least a 2020",
         "wanted": 7,
-        "returned": 7,
-        "precision": 1.0,
-        "recall": 1.0,
-        "exact": true,
+        "returned": 0,
+        "precision": null,
+        "recall": 0.0,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
@@ -490,11 +490,11 @@
       {
         "kind": "arabic",
         "query": "سيارة فضية",
-        "wanted": 5,
-        "returned": 5,
-        "precision": 1.0,
-        "recall": 1.0,
-        "exact": true,
+        "wanted": 13,
+        "returned": 12,
+        "precision": 0.917,
+        "recall": 0.846,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
@@ -534,8 +534,8 @@
       {
         "kind": "arabic",
         "query": "مرسيدس لكن ليس اسود",
-        "wanted": 20,
-        "returned": 20,
+        "wanted": 16,
+        "returned": 16,
         "precision": 1.0,
         "recall": 1.0,
         "exact": true,
@@ -580,11 +580,11 @@
       {
         "kind": "plain",
         "query": "which cars are gray",
-        "wanted": 3,
-        "returned": 3,
+        "wanted": 10,
+        "returned": 8,
         "precision": 1.0,
-        "recall": 1.0,
-        "exact": true,
+        "recall": 0.8,
+        "exact": false,
         "used_rules": false,
         "misled": false
       },
@@ -668,10 +668,10 @@
       {
         "kind": "exclude",
         "query": "white car, anything except mitsubishi",
-        "wanted": 4,
-        "returned": 3,
+        "wanted": 26,
+        "returned": 24,
         "precision": 1.0,
-        "recall": 0.75,
+        "recall": 0.923,
         "exact": false,
         "used_rules": false,
         "misled": false
@@ -767,10 +767,10 @@
       {
         "kind": "arabic",
         "query": "سيارة حمراء",
-        "wanted": 2,
-        "returned": 1,
+        "wanted": 6,
+        "returned": 5,
         "precision": 1.0,
-        "recall": 0.5,
+        "recall": 0.833,
         "exact": false,
         "used_rules": false,
         "misled": false

@@ -6,9 +6,10 @@ from .schemas import FilterQuery
 from .text import tokens
 from .vocab import find_bodies, find_colors
 
+NOTHING_BUT = re.compile(r"\bnothing\s+(?:else\s+)?(?:but|except(?:\s+for)?|other\s+than|than)\b", re.I)
 NEGATION = re.compile(
     r"\b(?:(?:anything|everything|any\s+\w+|all)\s+(?:but|except)|except(?:\s+for)?|excluding|other\s+than|"
-    r"apart\s+from|besides|without|neither|nor|don'?t\s+want|(?:is|are|was|were)n'?t|do\s+not\s+want|not|"
+    r"apart\s+from|besides|without|nothing|avoid|hate(?!\s+to\b)|dislike|neither|nor|don'?t\s+want|(?:is|are|was|were)n'?t|do\s+not\s+want|not|"
     r"no(?!\s+(?:more|less|later|earlier|older|newer)\b))\b",
     re.I,
 )
@@ -17,6 +18,9 @@ CLAUSE_END = re.compile(r"[,;.!?]|\b(?:but|show|give|find|instead|only|just|unde
 YEAR = r"(19[5-9]\d|20[0-4]\d)"
 KM = r"(\d[\d,]*(?:\.\d+)?)\s*(k|thousand)?\s*(?:kms?|kilomet\w*)\b"
 NOT_ENGLISH = re.compile(r"[\u0600-\u06ff]")
+ARABIC_NOT = re.compile(r"\b(?:و?غير|ما|عدا|إلا|الا|ليس|ليست|بدون|مو|مب|مش|لا)\b")
+BLANKS = {"", "any", "all", "none", "null", "unknown", "n/a", "other", "car", "cars"}
+BRING_OR_SUV = re.compile(r"\bجيب\b")
 DISTANCE = re.compile(r"\d\s*kms?\b|\bkms?\b|kilomet|mile|driven|clock|odometer|\bdone\b", re.I)
 ZERO_KM = re.compile(r"\b(?:zero|0)\s*(?:kms?|kilomet\w*)\b", re.I)
 
@@ -50,6 +54,7 @@ def known_models():
 
 def split_negation(message):
     wanted, unwanted, position = [], [], 0
+    message = NOTHING_BUT.sub("only", message)
     match = NEGATION.search(message)
     while match:
         wanted.append(message[position : match.start()])
@@ -102,9 +107,25 @@ def _merge(first, second):
     return list(dict.fromkeys([*first, *second]))
 
 
-def with_rules(query, message):
-    if NOT_ENGLISH.search(message):
+def _with_arabic_names(query, message):
+    sure = "jeep" in query.make or len(message.split()) <= 2
+    named = detect_makes(message if sure else BRING_OR_SUV.sub(" ", message), known_makes())
+    if not named or ARABIC_NOT.search(message) or query.exclude_make:
         return query
+    return query.model_copy(update={"make": named if len(named) >= len(query.make) else _merge(named, query.make)})
+
+
+def _without_blanks(query):
+    return query.model_copy(update={
+        field: [value for value in getattr(query, field) if value.strip().lower() not in BLANKS]
+        for field in ("make", "model", "color", "body_type", "keywords")
+    })
+
+
+def with_rules(query, message):
+    query = _without_blanks(query)
+    if NOT_ENGLISH.search(message):
+        return _with_arabic_names(query, message)
     rules = parse_query(message)
     changes = {}
     phrase = rules.year_min != rules.year_max

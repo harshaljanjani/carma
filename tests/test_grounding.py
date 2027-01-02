@@ -23,6 +23,10 @@ def test_numbers_and_colors_must_come_from_the_facts(reply, problems):
 @pytest.mark.parametrize(
     ("text", "promise"),
     [
+        ("سأقوم بحجز موعد زيارتها لك السبت الساعة 1 ظهراً", True),
+        ("تم حجز موعدك يوم السبت", True),
+        ("لم يتم حجز أي موعد", False), ("لقد تم حجز موعدك", True), ("سيتم حجز موعدك", True),
+        ("هل تريد حجز موعد لزيارة السيارة؟", False),
         ("I'll book a viewing for Friday.", True),
         ("Our team will contact you shortly.", True),
         ("Would you like me to book a viewing?", False),

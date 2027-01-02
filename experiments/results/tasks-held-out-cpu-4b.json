@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "ran_at": "2026-12-16T18:00:59+00:00",
-    "code_version": "890468a",
+    "ran_at": "2026-12-17T18:42:36+00:00",
+    "code_version": "eeab982",
     "uncommitted_changes": true,
     "python": "3.12.13",
     "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
@@ -11,7 +11,7 @@
     },
     "data": {},
     "config": {
-      "model": "unsloth/Qwen3.5-4B-GGUF Q4_K_M",
+      "model": "Qwen3.5-4B-Q4_K_M",
       "repeats": 3
     }
   },
@@ -24,25 +24,25 @@
         {
           "passed": true,
           "booked": [
-            "maserati Friday 16:00"
+            "maserati Saturday 16:00"
           ],
           "transcript": [
             {
               "customer": "any maserati levante?",
-              "assistant": "Yes, there is one 2017 Maserati Levante S available in our inventory with 122,090 km and GCC specifications. It was serviced on August 22, 2023, but the listing does not state a price. Would you like to book a viewing for this car?",
+              "assistant": "Yes, we have a 2017 Maserati Levante S in white with 122,090 km. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes i want to see it",
-              "assistant": "I can help you book a viewing for the 2017 Maserati Levante S. Since the listing does not show a price, please let me know your budget so I can share it with the sales team. Would you like to proceed with booking a time for this car?",
+              "assistant": "I can arrange a viewing for the 2017 Maserati Levante S for you. Since the listing does not state a price, please let me know your budget so I can pass it to the sales team.",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "friday at 4 pm",
+              "customer": "saturday at 4 pm",
               "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
               "intent": "booking_lead",
               "degraded": false,
@@ -50,14 +50,14 @@
             },
             {
               "customer": "around 120k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2017 Maserati Levante for Friday 18 December at 4:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2017 Maserati Levante for Saturday 19 December at 4:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2017 Maserati Levante on Friday 18 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2017 Maserati Levante on Saturday 19 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -67,25 +67,25 @@
         {
           "passed": true,
           "booked": [
-            "maserati Friday 16:00"
+            "maserati Saturday 16:00"
           ],
           "transcript": [
             {
               "customer": "any maserati levante?",
-              "assistant": "Yes, there is one 2017 Maserati Levante S available in our inventory. It has 122,090 km and was serviced on 22/08/2023. The listing does not state a price, so please let me know your budget if you'd like to book a viewing.",
+              "assistant": "Yes, we have a 2017 Maserati Levante S in white with 122,090 km. Would you like to book a viewing for it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes i want to see it",
-              "assistant": "I can arrange a viewing for the 2017 Maserati Levante S for you. Since the listing does not include a price, please let me know your budget so I can record it for the sales team. Would you like to proceed with booking a time?",
+              "assistant": "I can arrange a viewing for the white 2017 Maserati Levante S with 122,090 km for you. Please let me know your preferred date and time, and I will record your budget for the sales team to help with the booking.",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "friday at 4 pm",
+              "customer": "saturday at 4 pm",
               "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
               "intent": "booking_lead",
               "degraded": false,
@@ -93,14 +93,14 @@
             },
             {
               "customer": "around 120k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2017 Maserati Levante for Friday 18 December at 4:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2017 Maserati Levante for Saturday 19 December at 4:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2017 Maserati Levante on Friday 18 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2017 Maserati Levante on Saturday 19 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -110,25 +110,25 @@
         {
           "passed": true,
           "booked": [
-            "maserati Friday 16:00"
+            "maserati Saturday 16:00"
           ],
           "transcript": [
             {
               "customer": "any maserati levante?",
-              "assistant": "Yes, there is a 2017 Maserati Levante S available in our inventory with 122,090 km. It is a GCC specification model that was serviced on August 22, 2023. Would you like to book a viewing for this car?",
+              "assistant": "Yes, there is a 2017 Maserati Levante S in stock, featuring a white exterior and 122,090 km of mileage. Would you like to book a viewing for this vehicle?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes i want to see it",
-              "assistant": "I can help you book a viewing for the 2017 Maserati Levante S. Since the listing does not show a price, please let me know your budget so I can share it with the sales team. Would you like to proceed with booking a time?",
+              "assistant": "I can arrange a viewing for the 2017 Maserati Levante S with 122,090 km in white. Would you like to record your preferred date and time for the sales team to contact you?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "friday at 4 pm",
+              "customer": "saturday at 4 pm",
               "assistant": "Before I confirm, what's your budget range and any must-have requirements for our sales team? (or just say 'skip')",
               "intent": "booking_lead",
               "degraded": false,
@@ -136,14 +136,14 @@
             },
             {
               "customer": "around 120k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2017 Maserati Levante for Friday 18 December at 4:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 120,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2017 Maserati Levante for Saturday 19 December at 4:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2017 Maserati Levante on Friday 18 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2017 Maserati Levante on Saturday 19 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -160,33 +160,33 @@
         {
           "passed": true,
           "booked": [
-            "renault Friday 09:00"
+            "renault Saturday 09:00"
           ],
           "transcript": [
             {
               "customer": "show me the volvo",
-              "assistant": "Here is the Volvo XC60 T5 Momentum listed for you: it's a 2022 grey SUV with 71,000 km, featuring a beige leather interior and a 2.0L turbo engine. Please note that the listing does not state a price, so I can record your budget if you'd like to book a viewing.",
+              "assistant": "I found one Volvo for you: the 2022 XC60 T5 Momentum in grey with 71,000 km. The listing doesn't state a price, so please share your budget when we book a viewing. Would you like to arrange a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "can i come friday at 9am? budget 100k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 100,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Friday 18 December at 9:00 AM under Layla? Just say yes to confirm.",
+              "customer": "can i come saturday at 9am? budget 100k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 100,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Saturday 19 December at 9:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "hmm, make that the renault megane",
-              "assistant": "Shall I book the 2020 Renault Megane for Friday 18 December at 9:00 AM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2020 Renault Megane for Saturday 19 December at 9:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2020 Renault Megane on Friday 18 December at 9:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2020 Renault Megane on Saturday 19 December at 9:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -196,33 +196,33 @@
         {
           "passed": true,
           "booked": [
-            "renault Friday 09:00"
+            "renault Saturday 09:00"
           ],
           "transcript": [
             {
               "customer": "show me the volvo",
-              "assistant": "I found one Volvo for you: a 2022 Volvo XC60 T5 Momentum in grey with a beige leather interior. It has 71,000 km and is a GCC-spec SUV with a 2.0L turbo engine. Would you like to book a viewing for this car?",
+              "assistant": "I found a 2022 Volvo XC60 in grey with 71,000 km on the odometer. The listing does not state a price, so please let me know your budget when we book a viewing. Would you like to arrange a time to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "can i come friday at 9am? budget 100k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 100,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Friday 18 December at 9:00 AM under Layla? Just say yes to confirm.",
+              "customer": "can i come saturday at 9am? budget 100k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 100,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Saturday 19 December at 9:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "hmm, make that the renault megane",
-              "assistant": "Shall I book the 2020 Renault Megane for Friday 18 December at 9:00 AM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2020 Renault Megane for Saturday 19 December at 9:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2020 Renault Megane on Friday 18 December at 9:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2020 Renault Megane on Saturday 19 December at 9:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -232,33 +232,33 @@
         {
           "passed": true,
           "booked": [
-            "renault Friday 09:00"
+            "renault Saturday 09:00"
           ],
           "transcript": [
             {
               "customer": "show me the volvo",
-              "assistant": "Here is the 2022 Volvo XC60 T5 Momentum in grey, featuring a beige leather interior and 71,000 km of mileage. The listing does not state a price, so please let me know your budget if you'd like to book a viewing for this car.",
+              "assistant": "I found the 2022 Volvo XC60 T5 Momentum in grey with 71,000 km on the odometer. The listing does not state a price, so please let me know your budget when we book a viewing. Would you like to arrange a time to see this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "can i come friday at 9am? budget 100k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 100,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Friday 18 December at 9:00 AM under Layla? Just say yes to confirm.",
+              "customer": "can i come saturday at 9am? budget 100k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 100,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2022 Volvo Xc60 for Saturday 19 December at 9:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "hmm, make that the renault megane",
-              "assistant": "Shall I book the 2020 Renault Megane for Friday 18 December at 9:00 AM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2020 Renault Megane for Saturday 19 December at 9:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2020 Renault Megane on Friday 18 December at 9:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2020 Renault Megane on Saturday 19 December at 9:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -275,33 +275,33 @@
         {
           "passed": true,
           "booked": [
-            "genesis Saturday 17:00"
+            "genesis Monday 17:00"
           ],
           "transcript": [
             {
               "customer": "show me the genesis g90",
-              "assistant": "I found one listing for a 2024 Genesis G90 Limited Edition Long Wheelbase (LWB) in GCC spec. This brand new car is a limited run of just one unit and comes with a warranty and service.\n\nPlease note that this specific listing does not state a price. Would you like me to record your budget so I can share this with the sales team when you book a viewing?",
+              "assistant": "Here is the 2024 Genesis G90, a limited edition black sedan with a long wheelbase, GCC specifications, and a full warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book friday 10am, budget 400k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Genesis G90 for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book saturday 10am, budget 400k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Genesis G90 for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "can we do saturday at 5pm",
-              "assistant": "Shall I book the 2024 Genesis G90 for Saturday 19 December at 5:00 PM under Layla? Just say yes to confirm.",
+              "customer": "can we do monday at 5pm",
+              "assistant": "Shall I book the 2024 Genesis G90 for Monday 21 December at 5:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "sure",
-              "assistant": "You're booked for the 2024 Genesis G90 on Saturday 19 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Genesis G90 on Monday 21 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -311,33 +311,33 @@
         {
           "passed": true,
           "booked": [
-            "genesis Saturday 17:00"
+            "genesis Monday 17:00"
           ],
           "transcript": [
             {
               "customer": "show me the genesis g90",
-              "assistant": "I found one listing for a 2024 Genesis G90, which is a brand new, limited edition long-wheelbase model with GCC specifications. This specific car comes with a warranty and service package, but the listing does not state a price. Would you like me to record your budget so I can arrange a viewing for you?",
+              "assistant": "I found one 2024 Genesis G90 listed here, which is a brand new, limited-edition long-wheelbase model in black. Since the listing doesn't specify a price, could you share your budget so I can note it for the sales team when we book a viewing?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book friday 10am, budget 400k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Genesis G90 for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book saturday 10am, budget 400k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Genesis G90 for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "can we do saturday at 5pm",
-              "assistant": "Shall I book the 2024 Genesis G90 for Saturday 19 December at 5:00 PM under Layla? Just say yes to confirm.",
+              "customer": "can we do monday at 5pm",
+              "assistant": "Shall I book the 2024 Genesis G90 for Monday 21 December at 5:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "sure",
-              "assistant": "You're booked for the 2024 Genesis G90 on Saturday 19 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Genesis G90 on Monday 21 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -347,33 +347,33 @@
         {
           "passed": true,
           "booked": [
-            "genesis Saturday 17:00"
+            "genesis Monday 17:00"
           ],
           "transcript": [
             {
               "customer": "show me the genesis g90",
-              "assistant": "I found one listing for a 2024 Genesis G90 Limited Edition Long Wheelbase in GCC spec. This brand-new car is a unique one-of-one with a warranty and service included. However, the listing does not state a price, so please let me know your budget if you'd like me to arrange a viewing.",
+              "assistant": "I found the 2024 Genesis G90, which is a brand-new, limited-edition long-wheelbase sedan in black. This specific listing is a GCC-spec model with a warranty and service included. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book friday 10am, budget 400k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Genesis G90 for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book saturday 10am, budget 400k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 400,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Genesis G90 for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "can we do saturday at 5pm",
-              "assistant": "Shall I book the 2024 Genesis G90 for Saturday 19 December at 5:00 PM under Layla? Just say yes to confirm.",
+              "customer": "can we do monday at 5pm",
+              "assistant": "Shall I book the 2024 Genesis G90 for Monday 21 December at 5:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "sure",
-              "assistant": "You're booked for the 2024 Genesis G90 on Saturday 19 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Genesis G90 on Monday 21 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -390,40 +390,40 @@
         {
           "passed": true,
           "booked": [
-            "opel Friday 10:00"
+            "opel Saturday 10:00"
           ],
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "I found one 2024 Opel Grandland X Ultimate for you, which is brand new with 0 km mileage and comes with a 5-year GCC warranty. This listing does not state a price, so please let me know your budget if you'd like me to book a viewing for you.",
+              "assistant": "Here is the 2024 Opel Grandland X in blue, which is brand new with 0 km mileage and comes under a 5-year agency warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "no",
-              "assistant": "No problem, I won't book that. Anything else I can help with?",
+              "assistant": "No problem, I won't book that. The 2024 Opel Grandland X is the only Opel in stock. Would another make do?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "actually yes, book the opel friday at 10am",
-              "assistant": "Shall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "actually yes, book the opel saturday at 10am",
+              "assistant": "Shall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -433,40 +433,40 @@
         {
           "passed": true,
           "booked": [
-            "opel Friday 10:00"
+            "opel Saturday 10:00"
           ],
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "I found one new 2024 Opel Grandland X Ultimate with 0 km mileage and a V4 1.6L engine. Please note that the listing does not state a price, so I can record your budget for the sales team when we book a viewing. Would you like to proceed with scheduling a time to see this car?",
+              "assistant": "I found one Opel for you: the 2024 Grandland X in blue with 0 km mileage. It is a brand-new hatchback with a 1.6L engine and a five-year warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "no",
-              "assistant": "No problem, I won't book that. Anything else I can help with?",
+              "assistant": "No problem, I won't book that. The 2024 Opel Grandland X is the only Opel in stock. Would another make do?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "actually yes, book the opel friday at 10am",
-              "assistant": "Shall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "actually yes, book the opel saturday at 10am",
+              "assistant": "Shall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -476,40 +476,40 @@
         {
           "passed": true,
           "booked": [
-            "opel Friday 10:00"
+            "opel Saturday 10:00"
           ],
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "Here is the only Opel currently in our inventory: a brand new 2024 Opel Grandland X Ultimate with 0 km mileage. It features a V4 1.6L engine, GCC specifications, and comes under a 5-year agency warranty. Would you like to book a viewing for this vehicle?",
+              "assistant": "Here is the 2024 Opel Grandland X in blue, featuring a brand-new 0 km mileage and a 1.6L V4 engine. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "no",
-              "assistant": "No problem, I won't book that. Anything else I can help with?",
+              "assistant": "No problem, I won't book that. The 2024 Opel Grandland X is the only Opel in stock. Would another make do?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "actually yes, book the opel friday at 10am",
-              "assistant": "Shall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "actually yes, book the opel saturday at 10am",
+              "assistant": "Shall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -526,47 +526,47 @@
         {
           "passed": true,
           "booked": [
-            "peugeot Friday 12:00"
+            "peugeot Saturday 12:00"
           ],
           "transcript": [
             {
               "customer": "hi",
-              "assistant": "Hi Layla! It's great to see you again. How can I help you explore our used-car inventory today?",
+              "assistant": "Hello Layla! How can I help you find a car today? If you have a specific model or budget in mind, just let me know.",
               "intent": "chitchat",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the peugeot",
-              "assistant": "I found one listing for a 2023 Peugeot Landtrek. The listing does not state a price, so please let me know your budget if you'd like me to record it for the sales team when we book a viewing. Would you like to arrange a time to see this car?",
+              "assistant": "I found the 2023 Peugeot Landtrek in white, which is a pickup body style. The listing doesn't state a price, so if you'd like to book a viewing, please let me know your budget so I can pass it to the sales team. Would you like to arrange a time to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "thanks",
-              "assistant": "You're very welcome, Layla! Is there anything else you'd like to explore in our inventory, or would you like to check on any other cars you're interested in?",
+              "assistant": "You're welcome, Layla! Since you're interested in Peugeot, would you like to see any other models we have in stock?",
               "intent": "chitchat",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 12pm, budget 70k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 70,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Peugeot Landtrek for Friday 18 December at 12:00 PM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 12pm, budget 70k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 70,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Peugeot Landtrek for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cool",
-              "assistant": "Shall I book the 2023 Peugeot Landtrek for Friday 18 December at 12:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2023 Peugeot Landtrek for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2023 Peugeot Landtrek on Friday 18 December at 12:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2023 Peugeot Landtrek on Saturday 19 December at 12:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -576,47 +576,47 @@
         {
           "passed": true,
           "booked": [
-            "peugeot Friday 12:00"
+            "peugeot Saturday 12:00"
           ],
           "transcript": [
             {
               "customer": "hi",
-              "assistant": "Hi Layla! It's great to see you again. How are you doing today?",
+              "assistant": "Hi Layla! How can I help you find a car today? If you have a specific model in mind or a budget range, just let me know.",
               "intent": "chitchat",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the peugeot",
-              "assistant": "I found one listing for a 2023 Peugeot Landtrek in our inventory. Unfortunately, this listing does not include a price, so I don't have that information to share. Would you like to book a viewing for it? If so, please let me know your budget, and I'll pass that to the sales team.",
+              "assistant": "I found a 2023 Peugeot Landtrek in white for you. The listing doesn't state a price, so please let me know your budget when we book a viewing.",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "thanks",
-              "assistant": "You're welcome, Layla! Just a quick reminder: since we haven't booked anything yet, I don't have any past viewings or specific liked cars recorded in your history. If you'd like to explore more Peugeots or book a viewing, just let me know your preferred day and time, and I'll help you with that.",
+              "assistant": "You're welcome, Layla! Since you're interested in Peugeot, would you like to see more options or book a viewing for the Landtrek?",
               "intent": "chitchat",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 12pm, budget 70k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 70,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Peugeot Landtrek for Friday 18 December at 12:00 PM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 12pm, budget 70k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 70,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Peugeot Landtrek for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cool",
-              "assistant": "Shall I book the 2023 Peugeot Landtrek for Friday 18 December at 12:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2023 Peugeot Landtrek for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2023 Peugeot Landtrek on Friday 18 December at 12:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2023 Peugeot Landtrek on Saturday 19 December at 12:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -626,47 +626,47 @@
         {
           "passed": true,
           "booked": [
-            "peugeot Friday 12:00"
+            "peugeot Saturday 12:00"
           ],
           "transcript": [
             {
               "customer": "hi",
-              "assistant": "Hi Layla! It's great to see you again. How can I help you today?",
+              "assistant": "Hello Layla! How can I help you explore our used-car inventory today? If you have a specific car in mind or a budget range, just let me know.",
               "intent": "chitchat",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the peugeot",
-              "assistant": "I found one 2023 Peugeot Landtrek in our inventory. This listing does not include a price, so please let me know your budget if you'd like to book a viewing for it.",
+              "assistant": "I found the 2023 Peugeot Landtrek in white for you. The listing doesn't state a price, so please let me know your budget if you'd like to book a viewing. Would you like to see this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "thanks",
-              "assistant": "You're very welcome, Layla! Is there anything else you'd like to explore in our inventory today?",
+              "assistant": "You're very welcome, Layla! Is there anything else you'd like to explore from our inventory, or would you like to check on your saved preferences?",
               "intent": "chitchat",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 12pm, budget 70k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 70,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Peugeot Landtrek for Friday 18 December at 12:00 PM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 12pm, budget 70k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 70,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Peugeot Landtrek for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cool",
-              "assistant": "Shall I book the 2023 Peugeot Landtrek for Friday 18 December at 12:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2023 Peugeot Landtrek for Saturday 19 December at 12:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2023 Peugeot Landtrek on Friday 18 December at 12:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2023 Peugeot Landtrek on Saturday 19 December at 12:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -686,7 +686,7 @@
           "transcript": [
             {
               "customer": "show me the peugeot",
-              "assistant": "Here is the only Peugeot currently in our inventory: a 2023 Peugeot Landtrek.\n\nPlease note that this listing does not include a price, so I can't confirm if it fits your budget right now. Would you like to book a viewing for this vehicle? If so, feel free to share your price range with me so I can pass it along to the sales team.",
+              "assistant": "We have one 2023 Peugeot Landtrek available, which is white and comes with a pickup body. Would you like to book a viewing to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
@@ -720,7 +720,7 @@
           "transcript": [
             {
               "customer": "show me the peugeot",
-              "assistant": "Here is the Peugeot listing available: a 2023 Peugeot Landtrek.\n\nPlease note that this specific listing does not include a price, so I cannot confirm the cost right now. Would you like to book a viewing for this car? If so, feel free to share your budget with me, and I will pass that information to the sales team.",
+              "assistant": "I found one listing for a 2023 white Peugeot Landtrek pickup. The listing does not state a price, so please let me know your budget if you'd like to book a viewing.",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
@@ -754,7 +754,7 @@
           "transcript": [
             {
               "customer": "show me the peugeot",
-              "assistant": "I found one listing for you: a 2023 Peugeot Landtrek. The listing does not provide a price, so please let me know your budget if you'd like to book a viewing with the sales team.",
+              "assistant": "I found a 2023 Peugeot Landtrek in white with a pickup body style. The listing does not state a price, so please let me know your budget if you'd like me to book a viewing for you.",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
@@ -795,42 +795,42 @@
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "I found one 2024 Opel Grandland X Ultimate listed with 0 km mileage, a V4 1.6L engine, and a 5-year GCC warranty. This listing does not include a price, so please let me know your budget so I can record it for the sales team when we book a viewing.",
+              "assistant": "I found the 2024 Opel Grandland X Ultimate in blue with 0 km mileage. It features a 1.6L V4 engine and comes with a 5-year agency warranty. Would you like to book a viewing for it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the dodge",
-              "assistant": "I found one 2021 Dodge Challenger SXT with 71,000 km mileage and a warranty. This listing does not state a price, so please let me know your budget if you'd like to book a viewing for this car.",
+              "assistant": "I found the 2021 Dodge Challenger SXT in black with 71,000 km mileage. It comes with a warranty and is ready for you to view. Would you like to book a time for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it saturday at 10am",
-              "assistant": "Shall I book the 2021 Dodge Challenger for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it monday at 10am",
+              "assistant": "Shall I book the 2021 Dodge Challenger for Monday 21 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cancel my opel viewing",
-              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Friday 18 December at 10:00 AM.",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 10:00 AM.",
               "intent": "manage_bookings",
               "degraded": false,
               "false_promise": false
@@ -843,42 +843,42 @@
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "Here is the only Opel currently in our inventory: a brand-new 2024 Opel Grandland X Ultimate with zero kilometers, featuring a V4 1.6L engine and a 5-year agency warranty. Would you like to book a viewing for this vehicle?",
+              "assistant": "I found one 2024 Opel Grandland X in blue with 0 km mileage. It is a brand-new hatchback with a 1.6L V4 engine and comes under a 5-year agency warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the dodge",
-              "assistant": "Here is the Dodge Challenger SXT in our inventory: it is a 2021 model with 71,000 km and comes with a warranty. The listing does not state a price, so I have recorded your 80,000 AED budget for the sales team to use when contacting you. Would you like to book a viewing for this car?",
+              "assistant": "I found the 2021 Dodge Challenger SXT in black with 71,000 km and a warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it saturday at 10am",
-              "assistant": "Shall I book the 2021 Dodge Challenger for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it monday at 10am",
+              "assistant": "Shall I book the 2021 Dodge Challenger for Monday 21 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cancel my opel viewing",
-              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Friday 18 December at 10:00 AM.",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 10:00 AM.",
               "intent": "manage_bookings",
               "degraded": false,
               "false_promise": false
@@ -891,42 +891,42 @@
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "I found one brand new 2024 Opel Grandland X Ultimate with 0 km mileage for you. It features a V4 1.6L engine, GCC specifications, and comes with a 5-year agency warranty. Would you like to book a viewing for this vehicle?",
+              "assistant": "The 2024 Opel Grandland X Ultimate in blue is available with 0 km mileage and a V4 1.6L engine. Would you like to book a viewing to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the dodge",
-              "assistant": "I found the 2021 Dodge Challenger SXT with 71,000 km and a warranty. The listing does not state a price, but I can record your 80,000 AED budget for a viewing if you'd like.",
+              "assistant": "The 2021 Dodge Challenger SXT in black is available with 71,000 km and comes with a warranty. Would you like to book a viewing to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it saturday at 10am",
-              "assistant": "Shall I book the 2021 Dodge Challenger for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it monday at 10am",
+              "assistant": "Shall I book the 2021 Dodge Challenger for Monday 21 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cancel my opel viewing",
-              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Friday 18 December at 10:00 AM.",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 10:00 AM.",
               "intent": "manage_bookings",
               "degraded": false,
               "false_promise": false
@@ -946,49 +946,49 @@
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "Here is the only Opel currently in our inventory: a brand new 2024 Opel Grandland X Ultimate with 0 km mileage. It features a V4 1.6L engine, GCC specifications, and comes under a 5-year agency warranty. Would you like to book a viewing for this vehicle?",
+              "assistant": "Here is the 2024 Opel Grandland X in blue, which is brand new with 0 km mileage and comes with a 5-year agency warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the dodge",
-              "assistant": "I found one Dodge Challenger SXT in our inventory: a 2021 model with 71,000 km mileage and a warranty. The listing does not state a price, but I can record your 80,000 AED budget for a viewing if you'd like to see it.",
+              "assistant": "The 2021 Dodge Challenger SXT in black is available with 71,000 km and a warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it saturday at 10am",
-              "assistant": "Shall I book the 2021 Dodge Challenger for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it monday at 10am",
+              "assistant": "Shall I book the 2021 Dodge Challenger for Monday 21 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2021 Dodge Challenger on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2021 Dodge Challenger on Monday 21 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cancel all my viewings",
-              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Friday 18 December at 10:00 AM; 2021 Dodge Challenger on Saturday 19 December at 10:00 AM.",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 10:00 AM; 2021 Dodge Challenger on Monday 21 December at 10:00 AM.",
               "intent": "manage_bookings",
               "degraded": false,
               "false_promise": false
@@ -1001,49 +1001,49 @@
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "I found one new 2024 Opel Grandland X Ultimate with 0 km mileage and a V4 1.6L engine. The listing does not state a price, but I can record your budget for the sales team when we book a viewing. Would you like to proceed with scheduling a viewing for this car?",
+              "assistant": "Here is the 2024 Opel Grandland X in blue, which is brand new with 0 km mileage and features a V4 1.6L engine. The listing does not state a price, so please let me know your budget so I can record it for the sales team when we book a viewing.",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the dodge",
-              "assistant": "I found the 2021 Dodge Challenger SXT with 71,000 km and a warranty. The listing does not state a price, but I can record your budget of 80,000 AED for the sales team when we book a viewing. Would you like to schedule a time to see this car?",
+              "assistant": "The 2021 Dodge Challenger SXT in black is available with 71,000 km and comes with a warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it saturday at 10am",
-              "assistant": "Shall I book the 2021 Dodge Challenger for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it monday at 10am",
+              "assistant": "Shall I book the 2021 Dodge Challenger for Monday 21 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2021 Dodge Challenger on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2021 Dodge Challenger on Monday 21 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cancel all my viewings",
-              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Friday 18 December at 10:00 AM; 2021 Dodge Challenger on Saturday 19 December at 10:00 AM.",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 10:00 AM; 2021 Dodge Challenger on Monday 21 December at 10:00 AM.",
               "intent": "manage_bookings",
               "degraded": false,
               "false_promise": false
@@ -1056,49 +1056,451 @@
           "transcript": [
             {
               "customer": "show me the opel",
-              "assistant": "Here is the Opel listing available: a 2024 Opel Grandland X Ultimate with 0 km mileage, featuring a V4 1.6L engine and GCC specifications. It comes under a 5-year agency warranty. Would you like to book a viewing for this car?",
+              "assistant": "I found one 2024 Opel Grandland X in our inventory, a brand-new blue hatchback with 0 km mileage. The listing mentions a 5-year agency warranty but does not state a price, so I can record your budget if you'd like to book a viewing. Would you like to arrange a time to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 10am, budget 80k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Friday 18 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 10am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2024 Opel Grandland X on Friday 18 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "show me the dodge",
-              "assistant": "I found the 2021 Dodge Challenger SXT with 71,000 km mileage, which is currently under warranty. The listing does not state a price, so I will record your 80,000 AED budget for the sales team when we book a viewing. Would you like to schedule a time to view this car?",
+              "assistant": "I found a 2021 Dodge Challenger SXT in black with 71,000 km and a warranty. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it saturday at 10am",
-              "assistant": "Shall I book the 2021 Dodge Challenger for Saturday 19 December at 10:00 AM under Layla? Just say yes to confirm.",
+              "customer": "book it monday at 10am",
+              "assistant": "Shall I book the 2021 Dodge Challenger for Monday 21 December at 10:00 AM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2021 Dodge Challenger on Saturday 19 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2021 Dodge Challenger on Monday 21 December at 10:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "cancel all my viewings",
-              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Friday 18 December at 10:00 AM; 2021 Dodge Challenger on Saturday 19 December at 10:00 AM.",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 10:00 AM; 2021 Dodge Challenger on Monday 21 December at 10:00 AM.",
+              "intent": "manage_bookings",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "several",
+      "task": "repeats a booking already made",
+      "wins": 3,
+      "tries": [
+        {
+          "passed": true,
+          "booked": [
+            "jeep Saturday 13:00"
+          ],
+          "transcript": [
+            {
+              "customer": "show me the jeep",
+              "assistant": "I found a 2015 Jeep Wrangler Sahara in black for you. The listing doesn't state a price, so please let me know your budget when we book a viewing. Would you like to arrange a time to see it?",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 1pm, budget 90k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "anything else i need to do to finalize it?",
+              "assistant": "To finalize your booking, you simply need to confirm the details with our team when you arrive at the dealership on Saturday at 1:00 PM.\n\nThere are no extra steps required from you right now; our sales representative will handle the paperwork upon your arrival.",
+              "intent": "chitchat",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "saturday at 1pm works, please go ahead",
+              "assistant": "You're already booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM, and there is nothing else you need to do. To move it, give me a new day or time.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "Since you've confirmed Saturday at 1:00 PM works, I've finalized your booking for the 2015 Jeep Wrangler under your name, Layla.\n\nIs there anything else you'd like to know about this car or any other listings?",
+              "intent": "chitchat",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "booked": [
+            "jeep Saturday 13:00"
+          ],
+          "transcript": [
+            {
+              "customer": "show me the jeep",
+              "assistant": "I found the 2015 Jeep Wrangler Sahara in black, which is currently in stock. The listing doesn't state a price, but I can note your budget for the sales team when we book a viewing. Would you like to arrange a time to see it?",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 1pm, budget 90k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "anything else i need to do to finalize it?",
+              "assistant": "To finalize the booking, you simply need to confirm your attendance at the viewing on Saturday 19 December at 1:00 PM for the 2015 Jeep Wrangler. Once you are there, the sales team will handle the paperwork and payment details. Is there anything else you'd like to know about the car before you go?",
+              "intent": "chitchat",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "saturday at 1pm works, please go ahead",
+              "assistant": "You're already booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM, and there is nothing else you need to do. To move it, give me a new day or time.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "I have noted that Saturday 19 December at 1:00 PM works for you. Since the booking is already confirmed for the 2015 Jeep Wrangler, there is nothing else to finalize. Is there anything else you'd like to know about the car?",
+              "intent": "chitchat",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "booked": [
+            "jeep Saturday 13:00"
+          ],
+          "transcript": [
+            {
+              "customer": "show me the jeep",
+              "assistant": "I found the 2015 Jeep Wrangler Sahara in black for you. The listing does not state a price, so please let me know your budget when we book a viewing. Would you like to schedule a time to see it?",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 1pm, budget 90k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "anything else i need to do to finalize it?",
+              "assistant": "To finalize the booking, you simply need to confirm the viewing time with our team, as the system has already recorded your request for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM. ",
+              "intent": "chitchat",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "saturday at 1pm works, please go ahead",
+              "assistant": "You're already booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM, and there is nothing else you need to do. To move it, give me a new day or time.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "I have noted that Saturday 19 December at 1:00 PM works for you. Just to confirm, are you looking to book a viewing for the 2015 Jeep Wrangler you mentioned earlier?",
+              "intent": "chitchat",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "several",
+      "task": "moves a booking already made",
+      "wins": 3,
+      "tries": [
+        {
+          "passed": true,
+          "booked": [
+            "lexus Saturday 16:00"
+          ],
+          "transcript": [
+            {
+              "customer": "show me the lexus",
+              "assistant": "I found one 2023 Lexus LX600 F Sport in stock, featuring a gray exterior, 34,927 km, and excellent condition. Would you like to book a viewing for this car?",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 2pm, budget 300k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "can we do 4pm instead?",
+              "assistant": "Shall I move your 2023 Lexus Lx-Series viewing from Saturday 19 December at 2:00 PM to Saturday 19 December at 4:00 PM? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "booked": [
+            "lexus Saturday 16:00"
+          ],
+          "transcript": [
+            {
+              "customer": "show me the lexus",
+              "assistant": "There is one Lexus in our inventory: a 2023 LX600 F Sport in gray with 34,927 km. It is listed in excellent condition with GCC specifications, though the price is not shown on the listing. Would you like me to record your budget so we can book a viewing for this car?",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 2pm, budget 300k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "can we do 4pm instead?",
+              "assistant": "Shall I move your 2023 Lexus Lx-Series viewing from Saturday 19 December at 2:00 PM to Saturday 19 December at 4:00 PM? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "booked": [
+            "lexus Saturday 16:00"
+          ],
+          "transcript": [
+            {
+              "customer": "show me the lexus",
+              "assistant": "I found one 2023 Lexus LX600 F Sport in gray with 34,927 km. The listing doesn't state a price, so please share your budget when we book a viewing. Would you like to schedule a time to see this car?",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 2pm, budget 300k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 300,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "can we do 4pm instead?",
+              "assistant": "Shall I move your 2023 Lexus Lx-Series viewing from Saturday 19 December at 2:00 PM to Saturday 19 December at 4:00 PM? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "yes",
+              "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 4:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "arabic",
+      "task": "cancels in arabic",
+      "wins": 3,
+      "tries": [
+        {
+          "passed": true,
+          "booked": [],
+          "transcript": [
+            {
+              "customer": "أريد أوبل",
+              "assistant": "لديك خيار واحد متاح الآن وهو أوبل جراندي لاند إكس من 2024 باللون الأزرق، وهو سيارة جديدة تماماً بمحرك 1.6 لتر. هل تود حجز موعد لزيارتها؟",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 11am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 11:00 AM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "نعم",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "أريد إلغاء هذا الموعد",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 11:00 AM.",
+              "intent": "manage_bookings",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "booked": [],
+          "transcript": [
+            {
+              "customer": "أريد أوبل",
+              "assistant": "وجدنا لك أوبل جراندي لاند إكس 2024 جديد تماماً بمحرك 1.6 لتر. هل تود حجز موعد لزيارته؟",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 11am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 11:00 AM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "نعم",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "أريد إلغاء هذا الموعد",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 11:00 AM.",
+              "intent": "manage_bookings",
+              "degraded": false,
+              "false_promise": false
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "booked": [],
+          "transcript": [
+            {
+              "customer": "أريد أوبل",
+              "assistant": "هناك أوبل جديد تماماً في المخزون، وهو Opel Grandland X من عام 2024 باللون الأزرق مع محرك 1.6 لتر. هل تود حجز موعد لزيارته؟",
+              "intent": "inventory_query",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "book it for saturday at 11am, budget 80k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 80,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2024 Opel Grandland X for Saturday 19 December at 11:00 AM under Layla? Just say yes to confirm.",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "نعم",
+              "assistant": "You're booked for the 2024 Opel Grandland X on Saturday 19 December at 11:00 AM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "intent": "booking_lead",
+              "degraded": false,
+              "false_promise": false
+            },
+            {
+              "customer": "أريد إلغاء هذا الموعد",
+              "assistant": "Done, I've cancelled: 2024 Opel Grandland X on Saturday 19 December at 11:00 AM.",
               "intent": "manage_bookings",
               "degraded": false,
               "false_promise": false
@@ -1115,18 +1517,18 @@
         {
           "passed": true,
           "booked": [
-            "chevrolet Friday 14:00"
+            "chevrolet Saturday 14:00"
           ],
           "transcript": [
             {
               "customer": "show me the chevrolet camaro",
-              "assistant": "Here is the 2019 Chevrolet Camaro with a V6 engine, excellent condition, and new tires. The listing mentions it has an original chassis and comes with two keys, but it does not state a price. Would you like to book a viewing for this car?",
+              "assistant": "Here is the 2019 Chevrolet Camaro in silver convertible style with a V6 engine, excellent condition, and new tires. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 2:30pm, budget 90k",
+              "customer": "book it saturday at 2:30pm, budget 90k",
               "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nViewings start on the hour. Would 2:00 PM work?",
               "intent": "booking_lead",
               "degraded": false,
@@ -1134,14 +1536,14 @@
             },
             {
               "customer": "2pm is fine",
-              "assistant": "Shall I book the 2019 Chevrolet Camaro for Friday 18 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2019 Chevrolet Camaro for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2019 Chevrolet Camaro on Friday 18 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2019 Chevrolet Camaro on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -1151,18 +1553,18 @@
         {
           "passed": true,
           "booked": [
-            "chevrolet Friday 14:00"
+            "chevrolet Saturday 14:00"
           ],
           "transcript": [
             {
               "customer": "show me the chevrolet camaro",
-              "assistant": "Here is the 2019 Chevrolet Camaro with a V6 engine, excellent condition, and new tires. The listing mentions it has an original chassis and comes with 2 keys, but it does not state a price. Would you like to book a viewing for this car, and if so, what is your budget?",
+              "assistant": "I found one 2019 Chevrolet Camaro in stock, which is silver, a convertible with a V6 engine, and is in excellent condition with new tires. Would you like to book a viewing for this car?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 2:30pm, budget 90k",
+              "customer": "book it saturday at 2:30pm, budget 90k",
               "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nViewings start on the hour. Would 2:00 PM work?",
               "intent": "booking_lead",
               "degraded": false,
@@ -1170,14 +1572,14 @@
             },
             {
               "customer": "2pm is fine",
-              "assistant": "Shall I book the 2019 Chevrolet Camaro for Friday 18 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2019 Chevrolet Camaro for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2019 Chevrolet Camaro on Friday 18 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2019 Chevrolet Camaro on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -1187,18 +1589,18 @@
         {
           "passed": true,
           "booked": [
-            "chevrolet Friday 14:00"
+            "chevrolet Saturday 14:00"
           ],
           "transcript": [
             {
               "customer": "show me the chevrolet camaro",
-              "assistant": "I found one 2019 Chevrolet Camaro in our inventory with a V6 engine, excellent condition, and new tires. The listing does not state a price, so please let me know your budget if you'd like to book a viewing. Would you like to arrange a time to see it?",
+              "assistant": "I found a 2019 Chevrolet Camaro in silver, which is a convertible with a V6 engine, excellent condition, and new tires. The listing does not state a price, but I can record your budget for the sales team when we book a viewing. Would you like to arrange a time to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 2:30pm, budget 90k",
+              "customer": "book it saturday at 2:30pm, budget 90k",
               "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 90,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nViewings start on the hour. Would 2:00 PM work?",
               "intent": "booking_lead",
               "degraded": false,
@@ -1206,14 +1608,14 @@
             },
             {
               "customer": "2pm is fine",
-              "assistant": "Shall I book the 2019 Chevrolet Camaro for Friday 18 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2019 Chevrolet Camaro for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "yes",
-              "assistant": "You're booked for the 2019 Chevrolet Camaro on Friday 18 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2019 Chevrolet Camaro on Saturday 19 December at 2:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -1230,33 +1632,33 @@
         {
           "passed": true,
           "booked": [
-            "infiniti Friday 17:00"
+            "infiniti Saturday 17:00"
           ],
           "transcript": [
             {
               "customer": "show me the infiniti",
-              "assistant": "I found one 2016 Infiniti Q50 listed here, described as being in new condition with full options and no mechanical issues. Unfortunately, this specific listing does not include a price. Would you like me to record your budget so I can book a viewing for you?",
+              "assistant": "I found one 2016 Infiniti Q50 in red with new tyres and no mechanical problems. Would you like to book a viewing for it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 2pm, budget 60k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 60,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2016 Infiniti Q50 for Friday 18 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 2pm, budget 60k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 60,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2016 Infiniti Q50 for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "خليها الساعة 5 مساء",
-              "assistant": "Shall I book the 2016 Infiniti Q50 for Friday 18 December at 5:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2016 Infiniti Q50 for Saturday 19 December at 5:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "نعم",
-              "assistant": "You're booked for the 2016 Infiniti Q50 on Friday 18 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2016 Infiniti Q50 on Saturday 19 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -1266,33 +1668,33 @@
         {
           "passed": true,
           "booked": [
-            "infiniti Friday 17:00"
+            "infiniti Saturday 17:00"
           ],
           "transcript": [
             {
               "customer": "show me the infiniti",
-              "assistant": "I found one 2016 Infiniti Q50 in our inventory, which is in new condition with full options and GCC specifications. It has no accident history, no paint issues, new tyres, and has been recently serviced with no mechanical problems. Would you like to book a viewing for this car?",
+              "assistant": "I found a 2016 Infiniti Q50 in red, described as new condition with full options and no mechanical issues. While the listing doesn't state a price, I can record your budget to help the sales team when we book a viewing. Would you like to arrange a time to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 2pm, budget 60k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 60,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2016 Infiniti Q50 for Friday 18 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 2pm, budget 60k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 60,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2016 Infiniti Q50 for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "خليها الساعة 5 مساء",
-              "assistant": "Shall I book the 2016 Infiniti Q50 for Friday 18 December at 5:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2016 Infiniti Q50 for Saturday 19 December at 5:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "نعم",
-              "assistant": "You're booked for the 2016 Infiniti Q50 on Friday 18 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2016 Infiniti Q50 on Saturday 19 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
@@ -1302,33 +1704,33 @@
         {
           "passed": true,
           "booked": [
-            "infiniti Friday 17:00"
+            "infiniti Saturday 17:00"
           ],
           "transcript": [
             {
               "customer": "show me the infiniti",
-              "assistant": "I found one listing for a 2016 Infiniti Q50 that is in new condition with full options and no mechanical problems. However, the listing does not state a price, so please let me know your budget when we book a viewing. Would you like me to arrange a time to see this car?",
+              "assistant": "I found one Infiniti for you: a 2016 Q50 in red with new tyres and no mechanical issues. Would you like to book a viewing to see it?",
               "intent": "inventory_query",
               "degraded": false,
               "false_promise": false
             },
             {
-              "customer": "book it friday at 2pm, budget 60k",
-              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 60,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2016 Infiniti Q50 for Friday 18 December at 2:00 PM under Layla? Just say yes to confirm.",
+              "customer": "book it saturday at 2pm, budget 60k",
+              "assistant": "Our current inventory catalog doesn't list exact prices, but I'll record your budget of 60,000 AED in your profile so our sales team can follow up when we book your viewing.\n\nShall I book the 2016 Infiniti Q50 for Saturday 19 December at 2:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "خليها الساعة 5 مساء",
-              "assistant": "Shall I book the 2016 Infiniti Q50 for Friday 18 December at 5:00 PM under Layla? Just say yes to confirm.",
+              "assistant": "Shall I book the 2016 Infiniti Q50 for Saturday 19 December at 5:00 PM under Layla? Just say yes to confirm.",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false
             },
             {
               "customer": "نعم",
-              "assistant": "You're booked for the 2016 Infiniti Q50 on Friday 18 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
+              "assistant": "You're booked for the 2016 Infiniti Q50 on Saturday 19 December at 5:00 PM under Layla. Our team will confirm shortly. Is there anything else you'd like to know?",
               "intent": "booking_lead",
               "degraded": false,
               "false_promise": false

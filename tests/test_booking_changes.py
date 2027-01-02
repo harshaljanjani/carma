@@ -2,7 +2,7 @@ import datetime as dt
 
 import pytest
 
-from assistant import booking, memory
+from assistant import agent, booking, memory
 from assistant.agent import (
     _is_affirmative,
     _is_negative,
@@ -15,7 +15,7 @@ from assistant.agent import (
 )
 from assistant.data import all_listings, get_listing
 from assistant.memory import Session
-from assistant.schemas import IntentClassification
+from assistant.schemas import CancelSelection, FilterQuery, IntentClassification
 
 
 def listing(make):
@@ -234,3 +234,160 @@ def test_arabic_spellings_and_marks(database):
 def later():
     day = booking.now_local().date() + dt.timedelta(days=3)
     return (day if day.weekday() != 6 else day + dt.timedelta(days=1)), dt.time(11)
+
+
+def test_the_same_question_is_not_asked_a_third_time(database):
+    memory.update_user("circles", name="Layla")
+    for message in ("show me the porsche", "book it for saturday at 1pm, budget 90k"):
+        handle_chat("circles", "circles", message)
+    replies = [handle_chat("circles", "circles", "would that fit my budget though").reply for _ in range(2)]
+    assert "Shall I book" in replies[0] and "Shall I book" not in replies[1]
+    handle_chat("circles", "circles", "yes")
+    assert memory.list_bookings("circles") == []
+
+
+@pytest.mark.parametrize("message", ["skip that cayenne u got anything else", "skipping booking on that cayenne it's way over budget"])
+def test_skipping_a_car_declines_the_viewing(database, message):
+    memory.update_user("skips", name="Layla")
+    for earlier in ("show me the porsche", "book it for saturday at 1pm, budget 90k"):
+        handle_chat("skips", "skips", earlier)
+    assert "won't book" in handle_chat("skips", "skips", message).reply
+
+
+@pytest.mark.parametrize("message, cancels", [
+    ("cancel it please", True), ("أريد إلغاء هذا الموعد", True), ("cancel my opel viewing", True), ("cancel all", True),
+    ("cancel the jeep viewing", False), ("cancel my tesla viewing", False), ("how do i cancel?", False),
+    ("don't cancel anything", False), ("لا تلغي الحجز", False), ("لا، ألغي الحجز", True), ("cancel my monday booking", False),
+])
+def test_the_only_booking_goes_only_when_the_words_fit_it(message, cancels, monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: CancelSelection())
+    opel = {"id": 1, "car": "2024 Opel Grandland X", "when": "Saturday 19 December at 10:00 AM"}
+    assert agent._select_cancellations(None, message, [opel]) == ([opel] if cancels else [])
+
+
+@pytest.mark.parametrize("message, intent", [
+    ("أريد لكزس", "inventory_query"), ("porsche?", "inventory_query"), ("thanks a lot", "chitchat"),
+    ("thanks for fixing my old ford", "chitchat"),
+    ("got a genesis g90", "inventory_query"), ("what budget did i save for the lambo", "chitchat"),
+])
+def test_a_stocked_name_outside_small_talk_is_a_search(message, intent, monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: IntentClassification(intent="chitchat"))
+    assert agent._classify(None, message).intent == intent
+
+
+@pytest.mark.parametrize("message", [
+    "cancel my mercedes viewing", "cancel one of them, that's all", "cancel my jeep compass viewing",
+    "cancel my tesla viewing on saturday", "what happens if i cancel the opel?",
+])
+def test_an_unclear_cancellation_removes_nothing(message, monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: CancelSelection())
+    cars = ["2015 Jeep Wrangler", "2024 Mercedes-Benz G-Class", "2024 Mercedes-Benz GLS-Class", "2024 Opel Grandland X"]
+    booked = [{"id": n, "car": car, "when": "Saturday 19 December at 10:00 AM"} for n, car in enumerate(cars)]
+    assert agent._select_cancellations(None, message, booked) == []
+    assert agent._select_cancellations(None, message, booked[:1]) == []
+    if "opel" in message:
+        assert agent._select_cancellations(None, message, booked[3:]) == []
+
+
+@pytest.mark.parametrize("message, yes, no", [
+    ("yes, skip the small talk", True, False), ("book it and skip the paperwork", True, False), ("skip the viewing", False, True),
+    ("skip it", False, True), ("proceed", True, False), ("just book already", True, False), ("👍", True, False),
+    ("how do we proceed?", False, False), ("don't proceed", False, True),
+])
+def test_yes_and_no(message, yes, no):
+    assert (_is_affirmative(message), _is_negative(message)) == (yes, no)
+
+
+def test_turning_small_talk_into_a_search_keeps_the_name(monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: IntentClassification(intent="chitchat", user_name="Omar"))
+    found = agent._classify(None, "hi i'm omar, i drive a toyota today")
+    assert (found.intent, found.user_name) == ("inventory_query", "Omar")
+
+
+@pytest.mark.parametrize("message, same_car", [
+    ("كم ماشية؟", True), ("mileage?", True), ("how old", True), ("what else", False), ("show me some", False),
+    ("any suggestions?", False), ("وش عندكم غيرها؟", False), ("all cars", False),
+])
+def test_a_short_question_after_one_car_is_about_that_car(message, same_car, database, monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: FilterQuery())
+    porsche = listing("porsche")
+    session = Session("detail", "detail", last_results=[porsche])
+    plan = _plan_inventory(session, "detail", message, IntentClassification(intent="inventory_query"))
+    assert ([car.listing_id for car in plan["listings"]] == [porsche]) is same_car
+
+
+def test_naming_the_same_car_again_keeps_the_booking_going(database):
+    memory.update_user("skipper", name="Layla")
+    said = ("show me the porsche", "book it for saturday at 1pm", "skip, but make it the jeep wrangler for saturday at 1pm",
+            "skip. how about booking the jeep wrangler for saturday at 1pm?")
+    replies = [handle_chat("skipper", "skipper", message).reply for message in said]
+    assert "budget" in replies[1] and "Shall I book the 2015 Jeep Wrangler" in replies[3]
+
+
+@pytest.mark.parametrize("message, same_cars", [
+    ("is it automatic?", True), ("mileage?", True), ("which one has the lowest mileage of these", True), ("what else", False),
+    ("what do you have", False), ("show me some different ones", False),
+])
+def test_a_question_after_several_cars_is_about_those_cars(message, same_cars, database, monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: FilterQuery())
+    shown = [listing("toyota"), listing("lexus")]
+    session = Session("several", "several", last_results=list(shown))
+    plan = _plan_inventory(session, "several", message, IntentClassification(intent="inventory_query"))
+    assert ([car.listing_id for car in plan["listings"]] == shown) is same_cars
+    assert (session.last_results == shown) is same_cars
+
+
+@pytest.mark.parametrize("message, intent", [
+    ("what else do you have?", "inventory_query"), ("عندكم غيرها؟", "inventory_query"), ("any other cars?", "inventory_query"),
+    ("what do you remember about me", "chitchat"), ("thanks, nothing else", "chitchat"), ("how are you", "chitchat"),
+])
+def test_asking_for_more_cars_is_not_small_talk(message, intent, monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: IntentClassification(intent="chitchat"))
+    assert agent._classify(None, message).intent == intent
+
+
+def test_the_model_is_told_how_old_a_car_is():
+    car = get_listing(listing("porsche"))
+    assert f"about {booking.now_local().year - car.year} years old" in agent._listing_facts(car)
+
+
+@pytest.mark.parametrize("message", ["cancel it", "cancel", "no, cancel that", "cancel this one please", "cancel my viewing"])
+def test_declining_a_new_car_keeps_the_viewing_already_booked(message, database, monkeypatch):
+    monkeypatch.setattr(agent, "_classify", lambda *args: IntentClassification(intent="manage_bookings"))
+    user = f"keeps-opel-{abs(hash(message))}"
+    memory.update_user(user, name="Layla")
+    memory.create_booking(user, listing("opel"), booking.resolve(*later()))
+    try:
+        session = Session(user, user)
+        session.pending = {"listing_id": listing("jeep"), "stage": "confirm"}
+        plan = agent._plan(session, user, message)
+        assert "won't book that" in plan["fallback"] and session.pending is None
+        assert [row["listing_id"] for row in memory.list_bookings(user)] == [listing("opel")]
+    finally:
+        for row in memory.list_bookings(user):
+            memory.cancel_booking(user, row["id"])
+
+
+@pytest.mark.parametrize("message", [
+    "can i cancel?", "could i cancel it?", "can i cancel my booking?", "would i need to cancel", "don't cancel my viewing",
+    "how do i cancel?", "what happens if i cancel the opel?",
+])
+def test_a_question_about_cancelling_cancels_nothing(message, database, monkeypatch):
+    monkeypatch.setattr(agent, "structured", lambda *args: CancelSelection(ids=[n for n in range(500)]))
+    user = f"asks-{abs(hash(message))}"
+    memory.create_booking(user, listing("opel"), booking.resolve(*later()))
+    try:
+        plan = _plan_manage_bookings(Session(user, user), user, message)
+        assert len(memory.list_bookings(user)) == 1 and "Done" not in plan["fallback"]
+    finally:
+        for row in memory.list_bookings(user):
+            memory.cancel_booking(user, row["id"])
+
+
+@pytest.mark.parametrize("message, yes", [
+    ("did you book already?", False), ("did i book already?", False), ("is that correct?", False),
+    ("can you confirm the mileage?", False), ("when can you confirm?", False), ("can you book it?", True),
+    ("yes, is it confirmed?", True), ("do it", True), ("confirm the booking", True), ("correct", True),
+])
+def test_a_question_is_not_a_yes(message, yes):
+    assert _is_affirmative(message) is yes

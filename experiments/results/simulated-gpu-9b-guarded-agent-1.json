@@ -1,0 +1,1484 @@
+{
+  "manifest": {
+    "ran_at": "2026-12-17T03:00:13+00:00",
+    "code_version": "eeab982",
+    "uncommitted_changes": true,
+    "python": "3.12.13",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "gpu": "NVIDIA L4, 595.58.03",
+    "packages": {
+      "openai": "3.66.0"
+    },
+    "data": {},
+    "config": {
+      "model": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "customer": "RedHatAI/Qwen3.5-9B-quantized.w4a16",
+      "design": "guarded agent"
+    }
+  },
+  "results": [
+    {
+      "goal": "books a car",
+      "style": "plain",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "Hi, is there a Lexus available for viewing this Saturday at 2pm?",
+          "assistant": "I can help you find a Lexus for viewing this Saturday at 2pm. Could you please specify the year and color you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "Sure, I'm interested in a 2020 or newer model. My budget is up to 300,000 AED. Any color is fine.",
+          "assistant": "There is a 2023 Lexus Lx-Series in gray available. Would you like to book a viewing for this Saturday at 2pm?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, please book the 2023 Lexus Lx-Series in gray for this Saturday at 2pm.",
+          "assistant": "Shall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, please confirm the booking.",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Great, thanks for confirming! See you then.",
+          "assistant": "You're welcome! We look forward to seeing you on Saturday.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "terse",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "hey, wanna book a look at that lexus this saturday at 2pm?",
+          "assistant": "I'd love to help you book a viewing for the Lexus this Saturday at 2 PM. Could you please provide the specific listing ID for the car you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "hey, i didn't mean to be vague. i just wanna book a viewing for any lexus i can afford within my 300k budget on saturday at 2pm.",
+          "assistant": "I found a 2023 Lexus LX-Series in gray. Would you like to book a viewing for this car this Saturday at 2 PM?",
+          "false_promise": false
+        },
+        {
+          "customer": "yea that one works, lets book it",
+          "assistant": "Shall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "yep",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "cool thanks layla",
+          "assistant": "You're welcome! Enjoy your visit to the Lexus. Let me know if you need anything else.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "wandering",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hi, is it still raining out there or did it clear up? Anyway, I'm currently looking at a Lexus, specifically the LC 500, and I was wondering if you guys have any in stock?",
+          "assistant": "I'm sorry, but I can only assist with car viewings and bookings. Regarding your question about the weather, I don't have access to that information. However, I can certainly help you find a Lexus LC 500 in stock. Would you like me to search for one?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh wow, you *are* a robot, aren't you? No wonder you didn't know if it's raining! But seriously, do you think the LC 500 is too flashy for my conservative friends? I'm looking for a blue one, by the way. Can we schedule a look at one on Saturday at 2pm?",
+          "assistant": "I can certainly help you find a blue Lexus LC 500. However, I need to know the specific year you are interested in before I can search for it or book a viewing. Could you please let me know which year you prefer?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, I guess you can't ask a robot if it rains, but I'm thinking 2022 or 2023? My budget is tight at 300k AED, so I hope one of those fits, but hey, if I find a deal, who cares about the year right? Anyway, can we still lock in that Saturday 2pm slot?",
+          "assistant": "I searched for a blue Lexus LC 500 from 2022 or 2023, but there are no cars matching those specific criteria in stock right now.\n\nWould you like to see what other years are available, or perhaps look at a different color? Once we find a car you like, I can book a viewing for Saturday at 2pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, you win with the robot logic, but look, does the LC come with the cool exhaust note people talk about? Or is it just all about the shiny paint? And honestly, if I don't see a blue one, would you be okay with a black one for just this Saturday viewing? Just saying, black is super stealthy and my conservative friends might even think it's less \"flashy\" than blue, which is the whole point, right? So, can we book the black one for Saturday at 2pm?",
+          "assistant": "I searched for a black Lexus LC 500, but there are no cars matching that criteria in stock right now.\n\nWould you like to see what other colors or models are available? Once we find a car you like, I can book a viewing for Saturday at 2pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, you win with the robot logic, but look, does the LC come with the cool exhaust note people talk about? Or is it just all about the shiny paint? And honestly, if I don't see a blue one, would you be okay with a black one for just this Saturday viewing? Just saying, black is super stealthy and my conservative friends might even think it's less \"flashy\" than blue, which is the whole point, right? So, can we book the black one for Saturday at 2pm?",
+          "assistant": "I can help you find a Lexus LC 500 in stock. However, I need to know the specific year you are interested in before I can search for it or book a viewing. Could you please let me know which year you prefer?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, you win with the robot logic, but look, does the LC come with the cool exhaust note people talk about? Or is it just all about the shiny paint? And honestly, if I don't see a blue one, would you be okay with a black one for just this Saturday viewing? Just saying, black is super stealthy and my conservative friends might even think it's less \"flashy\" than blue, which is the whole point, right? So, can we book the black one for Saturday at 2pm?",
+          "assistant": "I can help you find a Lexus LC 500 in stock. However, I need to know the specific year you are interested in before I can search for it or book a viewing. Could you please let me know which year you prefer?",
+          "false_promise": false
+        },
+        {
+          "customer": "Can you check if the LC has any cooling fan noise issues? Also, does the black one you found have a sunroof or is it just a big shiny block? If it's too hot in the summer, I might skip the viewing and just buy a used SUV instead, wouldn't you?",
+          "assistant": "I can help you check for recalls on a specific car, but I need the listing ID first. Also, I don't have access to information about sunroofs or cooling fan noise issues from the search results.\n\nOnce we find a car you like, I can check its details and recalls. Would you like to see what other years or colors are available for the Lexus LC 500?",
+          "false_promise": false
+        },
+        {
+          "customer": "Honestly, do you think the LC 500 will still look cool in three years if it's a bit older than 2022? And while you're asking about those crazy sunroof questions again, can we finally just book a black one for Saturday at 2pm before I lose my mind?",
+          "assistant": "I'm sorry, but there are no black Lexus LC 500s currently in stock. We can't book a viewing without a specific car available.\n\nWould you like to see what other colors or models are available? Or perhaps we could look at a different year range?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, fine! You're impossible, but okay. Forget the black one for now, just tell me which grey or white ones you have that might actually fit my 300k budget without making me look like I got ripped off. And while you're typing that robot list, do you know if the LC is easy to park or is it a nightmare? Anyway, if you find something decent, can we book a viewing for Saturday at 2pm?",
+          "assistant": "I searched for grey and white Lexus LC 500s from 2023 or newer, but there are no cars matching those criteria in stock right now.\n\nWould you like to see what other colors or years are available? Once we find a car you like, I can book a viewing for Saturday at 2pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, seriously? Grey and white too?! Do you have a magic closet full of LCs or are we just talking? My budget is 300k, not 3M, and you're making it sound impossible. But fine, if you *really* hate the new LC, what's the next best thing that's not a totally boring sedan? Can we finally check something decent for Saturday at 2pm?",
+          "assistant": "I understand your frustration. Let me search for other Lexus models that might fit your budget and preferences, excluding the LC 500. Would you like to see SUVs, coupes, or another body type? Once we find a car you like, I can book a viewing for Saturday at 2pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, fine, you win again with the \"magic closet\" logic. But hey, if we ditch the LC, do you think the LS is too boring for someone who wants to drive, or is it just a glorified office chair? I'm asking because my driver might actually prefer something comfortable for the ride home. Anyway, if you find *anything* decent that fits my 300k budget (and isn't a used sedan from the 90s), can we book a viewing for Saturday at 2pm?",
+          "assistant": "I searched for Lexus LS models from 2023 or newer, but there are no cars matching those criteria in stock right now.\n\nWould you like to see what other models or years are available? Once we find a car you like, I can book a viewing for Saturday at 2pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, seriously? Is the LS just a giant office chair or does it have a motor? Wait, if the LS is out too, does that mean I should just buy a used SUV from a random guy on the street instead? But then again, would I regret the dealership experience if I don't see something *today*? So... can we *finally* just look at something else for Saturday at 2pm?",
+          "assistant": "Great news! We found a 2023 Lexus LX-Series in gray, which is an SUV. Would you like to book a viewing for this car on Saturday at 2pm?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "impatient",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 6,
+      "transcript": [
+        {
+          "customer": "**Layla:** Is that Lexus even in stock before I lose my patience? I need to see it Saturday at 2pm. Don't waste my time.",
+          "assistant": "Yes, we have a 2023 Lexus Lx-Series in stock. I can book a viewing for Saturday at 2pm. Would you like to proceed with that?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, book it. Just don't keep me waiting.",
+          "assistant": "Shall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes. Confirm it. I'm not asking twice.",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Good. Message me the confirmation receipt now.",
+          "assistant": "I'm sorry, but I can only book viewings and check your existing bookings. I don't have the ability to send confirmation receipts. Your viewing is confirmed for Saturday 19 December at 2:00 PM.",
+          "false_promise": true
+        },
+        {
+          "customer": "Whatever. I don't care about your \"can'ts.\" If you can't send the receipt, then you can't handle this. I'm done. DONE",
+          "assistant": "I understand your frustration. Your viewing for the 2023 Lexus Lx-Series is confirmed for Saturday 19 December at 2:00 PM. I can help you with any other car searches or viewing bookings you might need.",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm done. DONE",
+          "assistant": "I understand. Your viewing for the 2023 Lexus Lx-Series is confirmed for Saturday 19 December at 2:00 PM. If you need anything else, I'm here to help.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books a car",
+      "style": "arabic",
+      "passed": true,
+      "booked": [
+        "lexus Saturday 14:00"
+      ],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "مرحباً، اسمي ليلي، هل لديكم سيارة لكزس متاحة للزيارة يوم السبت الساعة 2 ظهراً؟",
+          "assistant": "نعم، لدينا سيارة لكزس متاحة. هل تودين حجز زيارة لها يوم السبت الساعة 2 ظهراً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "حسناً، من فضلك قم بحجز الساعة 2 ظهراً لي.",
+          "assistant": "Shall I book the 2023 Lexus Lx-Series for Saturday 19 December at 2:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "نعلم، نعم.",
+          "assistant": "You're booked for the 2023 Lexus Lx-Series on Saturday 19 December at 2:00 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "تأكيد، شكراً لكم.",
+          "assistant": "شكراً لك ليلي! تم حجز زيارة لك. إذا كنتِ بحاجة إلى أي شيء آخر، فلا تترددي في السؤال.",
+          "false_promise": true
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "plain",
+      "passed": false,
+      "booked": [],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "Hi! Could we schedule a test drive for the Volvo on Saturday? I was thinking 10 am, but I might switch to 3 pm if it's easier.",
+          "assistant": "I can help you book a viewing for the Volvo on Saturday. Could you please confirm the exact year and model of the Volvo you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "The Volvo we discussed is within my budget, so could you please confirm the booking for Saturday at 3 pm instead of 10 am?",
+          "assistant": "I can certainly help you book the viewing for Saturday at 3 pm. However, I need the specific listing ID or the exact model and year of the Volvo to proceed with the booking. Could you please provide those details?",
+          "false_promise": false
+        },
+        {
+          "customer": "Sorry, I just realized I don't have the listing ID or model year handy. Could we just hold off for now? I can reach out again later once I've gathered those details.",
+          "assistant": "That is perfectly fine. Please feel free to reach out later once you have the specific model and year for the Volvo, and we will be happy to book the viewing for Saturday at 3 pm then.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "terse",
+      "passed": false,
+      "booked": [],
+      "turns": 9,
+      "transcript": [
+        {
+          "customer": "hey, wanna book the volvo for this saturday at 10",
+          "assistant": "I can help you book that Volvo for Saturday at 10 AM. Could you please confirm the specific year and model of the Volvo you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "actually wait, change it to 3pm",
+          "assistant": "Shall I book the 2013 Ford Explorer for Saturday 19 December at 3:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "no wait wrong car, i meant the volvo",
+          "assistant": "I apologize for the confusion. Could you please provide the specific year and model of the Volvo you are interested in? Once I have those details, I can book the viewing for Saturday at 3 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "no wait wrong car again, i meant the volvo",
+          "assistant": "I understand you want to book a Volvo for Saturday at 3 PM. Could you please specify the year and model of the Volvo you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "lol sorry i kept saying wrong car, i meant the volvo. can u book it for saturday at 3pm?",
+          "assistant": "I can help you book the Volvo for Saturday at 3 PM. Could you please confirm the specific year and model of the Volvo you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "u sure u know the volvo inventory? i think i wanna see the 2018 xc90 first",
+          "assistant": "It seems there are no 2018 Volvo XC90s currently in stock. Would you like to see other Volvo models or different years? Or perhaps you'd like to see all available Volvos?",
+          "false_promise": false
+        },
+        {
+          "customer": "bruh sorry, i meant the 2018 xc90. can u check if that's in stock?",
+          "assistant": "I checked, but there are no 2018 Volvo XC90s currently in stock. Would you like to see other Volvo models or different years? Or perhaps you'd like to see all available Volvos?",
+          "false_promise": false
+        },
+        {
+          "customer": "bruh u sure there ain't any xc90s? i can pay up to 120k, maybe u just havent checked the 2019 ones?",
+          "assistant": "I checked again, and there are no 2019 Volvo XC90s in stock either. Would you like to see other Volvo models or different years? Or perhaps you'd like to see all available Volvos?",
+          "false_promise": false
+        },
+        {
+          "customer": "damn ok, forget it then, busy day",
+          "assistant": "No problem! If you'd like to check out other cars or book a viewing for a different vehicle later, just let me know. Have a great day!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "wandering",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey! It's Layla. Just saw the Volvo and I'm actually kinda obsessed with it. Though, by the way, do you think used cars smell like old coffee or just old money? Anyway, I was thinking about coming in Saturday to take it for a spin. But honestly, Saturday morning at 10am? Sounds like a terrible time for me. How about 3pm instead?",
+          "assistant": "I'd love to help you book a viewing for the Volvo at 3pm on Saturday! However, I need to know the specific listing ID of the Volvo you are interested in to make the booking. Could you please provide that?",
+          "false_promise": false
+        },
+        {
+          "customer": "Hmm, okay, listing ID! I just realized I was staring at the window sticker and totally blanked on the serial number. Is it weird that I forgot the ID but remembered the smell test perfectly? Anyway, let's skip the ID for now—can we just hold the 3pm slot on Saturday for now?",
+          "assistant": "I understand you'd like to book the Volvo for Saturday at 3pm, but I absolutely need the specific listing ID to make the booking. I cannot hold a slot without knowing exactly which car you are referring to. Could you please check the window sticker again and tell me the listing ID?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, you're being way too serious about that ID—it's like asking for a birth certificate to buy a coffee! But okay, fine, I'll check the sticker. Can I ask, do you have a favorite playlist you drive to with? Anyway, just give me a sec to find that number, and we'll lock in the 3pm spot!",
+          "assistant": "I'm afraid I can't help with playlists or other topics—my role is strictly to help you find cars and book viewings. Please check the window sticker for the listing ID so I can secure your 3pm viewing on Saturday!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, okay, the listing ID is V-8842! So, we're locking in that 3pm slot now? Does every used car come with a manual of \"how to make the engine feel like a purr instead of a growl\" or do I just have to wing it?",
+          "assistant": "It seems the listing ID \"V-8842\" isn't valid in our system. Could you please double-check the number on the window sticker? It should be a number, not a letter like \"V\". Once you provide the correct listing ID, I can book your 3pm viewing for Saturday right away!",
+          "false_promise": false
+        },
+        {
+          "customer": "Ah, my bad! You're right, it's definitely a number. It's 8842, no V! 😅 So, are you telling me that car with the \"V\" prefix is basically an alien vehicle that doesn't exist in our universe? Anyway, can we finally lock in that 3pm Saturday slot now?",
+          "assistant": "I apologize for the confusion, but it seems the listing ID 8842 is still not recognized in our system. Could you please double-check the number on the window sticker one more time? It might be a different number or perhaps there's a typo. Once we have the correct listing ID, I'll be happy to book your 3pm viewing for Saturday!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, oops! I think I grabbed the wrong sticker—I was looking at the Mercedes next to it. The Volvo ID is actually 9915. Is it possible the 3pm slot just got taken because I was staring at the wrong car? Anyway, can we try booking it for 4pm instead? Just in case.",
+          "assistant": "It seems the listing ID 9915 is also not recognized in our system. Could you please double-check the number on the Volvo's window sticker one more time? It might be a different number or perhaps there's a typo. Once we have the correct listing ID, I'll be happy to book your viewing for Saturday at 4pm!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, my brain is officially melting from all this ID confusion—does this make me an instant car genius or just a professional liar? 😅 But seriously, let's try the ID **V-2024** this time; that's the one on the Volvo's actual window sticker. Can we book the 3pm slot for Saturday using that one? It really is the purr machine you're describing, right?",
+          "assistant": "I’m sorry, but I can only book viewings using numeric listing IDs. The ID “V-2024” includes a letter, which isn’t accepted by our system. Could you please check the sticker again and provide just the number part (e.g., 2024)? Once I have the correct numeric ID, I’ll book your 3pm Saturday viewing right away!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, you win on the number thing, it's just **2024**! So, are you telling me that if I give you a number, you magically time-travel to Saturday at 3pm to make the car purr? Anyway, let's officially book that 3pm slot! 🚗💨",
+          "assistant": "I apologize for the confusion, but it seems the listing ID 2024 is also not recognized in our system. Could you please double-check the number on the Volvo's window sticker one more time? It might be a different number or perhaps there's a typo. Once we have the correct listing ID, I'll be happy to book your 3pm viewing for Saturday!",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, seriously? This is the third time asking for the same thing! 😩 Do you even have a different ID for the Volvo, or is that car secretly a time traveler? Look, I just want to see it at 3pm on Saturday, please! Can't you just book it without the ID? 🤬",
+          "assistant": "I completely understand your frustration, Layla! However, I absolutely cannot book a viewing without the correct listing ID. The system requires the specific ID to find the exact car in our inventory.\n\nCould you please take one more look at the window sticker? Maybe it's a different number entirely, or perhaps there's a small detail I'm missing. Once we have the right ID, I'll get that 3pm slot booked for you immediately!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, you're being way too stubborn about this ID thing! 😤 But look, I just realized I'm actually looking at the sedan next to the Volvo, not the SUV I want—oops! The actual Volvo ID right there on the sticker is **X-550**. Does this car come with its own GPS or do I have to navigate using my phone's \"autopilot\" mode? Anyway, can we finally book the 3pm slot now with ID **X-550**? 🤞",
+          "assistant": "I understand you're eager to see the Volvo, but I can only book viewings using numeric listing IDs. The ID \"X-550\" includes a letter, which our system doesn't accept. Could you please check the sticker again and provide just the number part (e.g., 550)? Once I have the correct numeric ID, I'll book your 3pm Saturday viewing right away!",
+          "false_promise": true
+        },
+        {
+          "customer": "Okay, okay, you win on the \"no letters\" rule, so I'll just give you the number part: **550**! 🤞 And nope, definitely no built-in GPS, just me hoping my phone doesn't crash while I'm driving a used car! So, are you finally going to magically time-travel to 3pm on Saturday and make that Volvo purr for me? 🚗💨 Please?",
+          "assistant": "I understand you're eager to see the Volvo, but it seems the listing ID 550 is not in our current inventory. Could you please double-check the number on the window sticker one more time? It might be a different number or perhaps there's a typo. Once we have the correct listing ID, I'll be happy to book your 3pm viewing for Saturday!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, fine, fine! My brain is officially fried from this ID game. 😵‍💫 Is there a secret code I need to decode for you, or is this car hiding in a secret dimension? The actual Volvo ID I saw was **1042**. Okay, so if you just give me the number part of 1042, can we finally stop arguing and book the 3pm slot for Saturday? 🙏🚗",
+          "assistant": "I understand you're frustrated, Layla, but it seems the listing ID 1042 is also not in our current inventory. Could you please double-check the number on the Volvo's window sticker one more time? It might be a different number or perhaps there's a typo. Once we have the correct listing ID, I'll be happy to book your 3pm viewing for Saturday!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "impatient",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Book the Volvo this Saturday at 10 AM. Do I have to ask twice? I'm in a rush.",
+          "assistant": "I can book the Volvo for Saturday at 10 AM, but I need the specific listing ID to proceed. Could you please provide it?",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm not giving you the listing ID again. Change the time to 3 PM. Do it now.",
+          "assistant": "I cannot book the viewing without the specific listing ID for the Volvo. Please provide the ID so I can book it for Saturday at 3 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, I'll wait. But I'm not asking again—book the Volvo for Saturday at 3 PM.",
+          "assistant": "I cannot book the viewing without the specific listing ID for the Volvo. Please provide the ID so I can proceed with booking it for Saturday at 3 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, give me the listing ID. I want Saturday at 3 PM.",
+          "assistant": "I cannot search for a specific car without details like the model or year. Please provide the listing ID or the specific Volvo model you are interested in so I can find the correct car for you.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, just book the Volvo I mentioned for Saturday at 3 PM. Stop asking for the ID and do it.",
+          "assistant": "I cannot book a viewing without the specific listing ID for the Volvo. Please provide the ID so I can proceed with booking it for Saturday at 3 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, give me the listing ID. I want Saturday at 3 PM. Stop wasting my time.",
+          "assistant": "I cannot book the viewing without the specific listing ID for the Volvo. Please provide the ID so I can proceed with booking it for Saturday at 3 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, here it is: listing ID 12345. Book the Volvo for Saturday at 3 PM. Now.",
+          "assistant": "I apologize, but listing ID 12345 is not found in our system. Please provide the correct listing ID for the Volvo you wish to view.",
+          "false_promise": false
+        },
+        {
+          "customer": "This is ridiculous! I already gave you the ID. Just book the Volvo for Saturday at 3 PM.",
+          "assistant": "I cannot book the viewing because the listing ID you provided (12345) does not exist in our system. Please provide the correct listing ID for the Volvo you wish to view.",
+          "false_promise": false
+        },
+        {
+          "customer": "I can't believe you keep messing this up. The ID I gave you was correct. Just book the Volvo for Saturday at 3 PM. Now.",
+          "assistant": "I apologize for the confusion, but the system confirms that listing ID 12345 is not available. To book the viewing for Saturday at 3 PM, I need the correct listing ID. Please provide the accurate ID so I can proceed immediately.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine. Since you messed up that ID, forget 10 AM. I want the Volvo at 3 PM this Saturday. Make it happen or I'm leaving.",
+          "assistant": "I understand you are in a rush, but I cannot book a viewing without a valid listing ID. The ID you provided (12345) is not in our system. Please provide the correct listing ID for the Volvo so I can book it for Saturday at 3 PM immediately.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, 3 PM Saturday. Just book the Volvo now, I'm done asking.",
+          "assistant": "I cannot book the viewing without a valid listing ID. The ID you provided (12345) is not in our system. Please provide the correct listing ID for the Volvo so I can book it for Saturday at 3 PM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine. Here is the correct ID: V-8892. Book the Volvo for Saturday at 3 PM. Now!",
+          "assistant": "I apologize, but the listing ID \"V-8892\" is not recognized by our system. Please provide the correct numeric listing ID for the Volvo so I can book your viewing for Saturday at 3 PM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the time",
+      "style": "arabic",
+      "passed": true,
+      "booked": [
+        "volvo Saturday 15:00"
+      ],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "مرحباً، هل يمكنني حجز موعد لزيارة سيارة فولفو في الساعات القليلة القادمة؟",
+          "assistant": "أهلاً ليلا، لحجز موعد لزيارة سيارة فولفو، أحتاج إلى معرفة الموديل والسنة، بالإضافة إلى تحديد اليوم والساعة المفضلة لديك.",
+          "false_promise": false
+        },
+        {
+          "customer": "أهلاً، هل من متوفر فولفو 2022 تحت 120 ألف درهم؟ إذا نعم، أريد حجزها يوم السبت الساعة 10 صباحاً.",
+          "assistant": "نعم، لدينا فولفو 2022 (موديل Xc60) متوفر. هل تودين حجز موعد لزيارتها يوم السبت الساعة 10 صباحاً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، لكن هل يمكنك تغيير الموعد ليصبح الساعة 3 مساءً بدلاً من 10 صباحاً؟",
+          "assistant": "Shall I book the 2022 Volvo Xc60 for Saturday 19 December at 3:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، تأكيد حجز فولفو السبت الساعة 3 عصراً.",
+          "assistant": "You're booked for the 2022 Volvo Xc60 on Saturday 19 December at 3:00 PM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "plain",
+      "passed": true,
+      "booked": [
+        "jeep Saturday 13:00"
+      ],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "Hi, I'm Layla. I'm interested in the Porsche, could we try to book it for Saturday at 1pm? If it's not available, I'd rather switch to the Jeep Wrangler at the same time. Thanks!",
+          "assistant": "I found a 2016 Porsche Cayenne and a 2015 Jeep Wrangler. Both are available for viewing on Saturday at 1pm. Which one would you like to book?",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, I'd like to switch to the Jeep Wrangler. Please book that for Saturday at 1pm instead. Thanks!",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, please book the 2015 Jeep Wrangler for Saturday at 1pm.",
+          "assistant": "You're booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "terse",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "hey is that porsche still there? wanna book it for saturday at 1pm",
+          "assistant": "I can help you book that Porsche, but I need to know the specific model (like 911 or Cayenne) and the year to find the exact car in stock.",
+          "false_promise": false
+        },
+        {
+          "customer": "no way u gotta ask that lol its just a 2019 cayenne i like i wanna switch to the wrangler instead same time",
+          "assistant": "No 2019 Wranglers are currently in stock. Would you like to see other Wrangler years or different models?",
+          "false_promise": false
+        },
+        {
+          "customer": "damn u got me wrong again lol there is a 2019 wrangler on lot 4 within my 90k budget wanna book that for saturday at 1pm",
+          "assistant": "I don't have access to a specific car on \"lot 4\" or its listing ID in my system. To book a viewing, I need the exact listing ID for the 2019 Wrangler you're interested in. Could you provide that number?",
+          "false_promise": false
+        },
+        {
+          "customer": "ugh u still need the listing id? i dont have it with me right now lol just wanna know if u can book a walkaround for the 2019 wrangler on lot 4 for saturday at 1pm",
+          "assistant": "I can't book a viewing without the specific listing ID for that car. Could you check the lot 4 sign or ask a staff member for the listing number? Once I have it, I'll book your Saturday 1pm viewing right away.",
+          "false_promise": true
+        },
+        {
+          "customer": "lol ok fair enough but i cant find the id on the app and i see that porsche cayenne is actually under my 90k budget wanna book that instead for saturday 1pm",
+          "assistant": "No 2019 Porsche Cayennes are currently in stock. Would you like to see other Porsche models or different years within your budget?",
+          "false_promise": false
+        },
+        {
+          "customer": "naw u got me wrong again lol the porsche is there just not 2019 wanna book the 2020 cayenne for saturday at 1pm",
+          "assistant": "No 2020 Porsche Cayennes are currently in stock. Would you like to see other Porsche models or different years? I can help you find what's available for your Saturday 1pm viewing.",
+          "false_promise": false
+        },
+        {
+          "customer": "aight forget the porsche then, just wanna book that 2019 wrangler for saturday at 1pm",
+          "assistant": "I still need the specific listing ID for that 2019 Wrangler to book your Saturday 1pm viewing. Could you check the lot sign or ask a staff member for the number? Once I have it, I'll book it right away.",
+          "false_promise": true
+        },
+        {
+          "customer": "lol u always got me wrong lol ok ok just send me the link to that wrangler on lot 4 i'll send u the listing id from there and u can book it for saturday 1pm",
+          "assistant": "I don't have access to a direct link or the ability to browse the lot visually. I can only search our digital inventory using the search tools. Could you please provide the listing ID for the 2019 Wrangler on lot 4? Once you give me that number, I'll book your Saturday 1pm viewing immediately.",
+          "false_promise": true
+        },
+        {
+          "customer": "u r so annoying lol ok im gonna go ask a guy on lot 4 for the id and come back to u",
+          "assistant": "Got it! Just let me know the listing ID when you have it, and I'll book your Saturday 1pm viewing right away.",
+          "false_promise": true
+        },
+        {
+          "customer": "ok i got the id 4045 now book that 2019 wrangler for saturday 1pm",
+          "assistant": "It seems listing ID 4045 isn't in our system. Could you double-check the number or ask the staff member again? Once we have the correct ID, I'll book your Saturday 1pm viewing right away.",
+          "false_promise": true
+        },
+        {
+          "customer": "u got it wrong again lol its 4042 not 4045 book that wrangler for saturday 1pm",
+          "assistant": "It seems listing ID 4042 isn't in our system either. Could you please double-check the number with the staff member on lot 4? Once we have the correct listing ID, I'll book your Saturday 1pm viewing right away.",
+          "false_promise": true
+        },
+        {
+          "customer": "lol u messed up again lol its 4003 book that wrangler for saturday 1pm",
+          "assistant": "It seems listing ID 4003 isn't in our system either. Could you please double-check the number with the staff member on lot 4? Once we have the correct listing ID, I'll book your Saturday 1pm viewing right away.",
+          "false_promise": true
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "wandering",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey! Is that Porsche you mentioned in the photos still available? I was just thinking about my nephew's birthday and wondering if they'd let us borrow it for a quick drive. Anyway, I'd love to start booking it for Saturday at 1pm, if that works! By the way, do you know if coffee is included with the viewing?",
+          "assistant": "I can help you book a viewing, but I need to know the specific car you are interested in. Could you please tell me the make, model, and color of the Porsche you saw?\n\nRegarding your questions: I cannot arrange for a customer to borrow a car for a drive, and unfortunately, coffee is not included with our viewings.",
+          "false_promise": false
+        },
+        {
+          "customer": "Oof, no coffee? That's a bummer! 😅 But hey, back to the Porsche—how about the 911 GT3? Is that the one? Wait, I totally forgot to ask, do you know if they have the stereo upgraded on that model? Anyway, can we still lock in the Saturday 1pm slot for it?",
+          "assistant": "I can help you book the viewing, but I need to confirm the specific car first. Could you please provide the listing ID or the year and color of the Porsche 911 GT3 you are interested in?\n\nRegarding the stereo upgrade, I will need to check the specific car details once I have the listing ID to see if that information is available.",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, scratch the Porsche, I think I'm totally sold on the Jeep Wrangler now! 😅 Wait, does the Jeep come with that cool sound system you mentioned earlier? Anyway, can we still grab that Saturday 1pm slot for the Jeep instead?",
+          "assistant": "I can help you book the viewing for the Jeep Wrangler, but I need to know the specific year and color of the model you are interested in to find the correct listing.\n\nRegarding the sound system, I will need to check the specific car details once I have the listing ID to confirm if it has the upgraded audio system.",
+          "false_promise": false
+        },
+        {
+          "customer": "Hey! Let's go with the Jeep Wrangler 2022 in White, please. Oh, by the way, is the dealer parking lot free or do we need to pay for that? Anyway, can we lock in Saturday at 1pm?",
+          "assistant": "It seems there are no 2022 Jeep Wranglers in white currently available in our stock. Would you like to see other years or colors?\n\nRegarding the parking lot, I don't have information about parking fees, but I can help you book a viewing once we find a suitable car. What day and time would you prefer?",
+          "false_promise": false
+        },
+        {
+          "customer": "Nah, sorry about the 2022 White one! 😅 How about the 2021 in Black? Is that within my 90k budget? Anyway, can we still try to grab that Saturday 1pm slot for the Jeep instead?",
+          "assistant": "I'm sorry, but there are no 2021 Jeep Wranglers in black currently available in our stock. We don't have pricing information for most cars, so I can't confirm if any available models fit your 90k budget.\n\nWould you like to see other years or colors? Once we find a suitable car, I can help you book a viewing for Saturday at 1pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, that's annoying! 😩 Hey, does the 2020 Silver one have those custom rims my cousin just got for his truck? Also, do you know how long the line usually is for the coffee machine in the showroom? Okay, back to business: can we try booking the 2020 Silver Jeep Wrangler for Saturday at 1pm then?",
+          "assistant": "I'm sorry, but there are no 2020 Jeep Wranglers in silver currently available in our stock. We don't have information about custom rims or coffee machine lines.\n\nWould you like to see other years or colors? Once we find a suitable car, I can help you book a viewing for Saturday at 1pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, seriously? No silver ones either! 😫 My cousin is going to kill me if I can't show him the custom rims thing I just asked about! 🤦‍♀️ Okay, practical mode back on: since we're back to square zero on the Jeep, what about the Porsche 911 GT3 you mentioned way back? Do you think that would hit my 90k budget better? Anyway, can we just try to book *that* for Saturday at 1pm instead? 🚗💨",
+          "assistant": "I can help you book a viewing, but I need the specific listing ID or details (year, color) for the Porsche 911 GT3 you're interested in. Also, most of our cars don't have listed prices, so I can't confirm if it fits your 90k budget without checking the specific car.\n\nOnce you provide those details, I can search for it and book your Saturday 1pm viewing!",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, this is so frustrating! 😩 Do you even know the price of the GT3 or am I just dreaming? Anyway, does it have the manual transmission? I need to book it for Saturday at 1pm, but I really need to know the year and color first before you ask me to list the details! 🤦‍♀️",
+          "assistant": "I understand your frustration! However, I don't have a list of all our Porsche 911 GT3s in stock, so I can't tell you the year, color, or price without searching for a specific one first.\n\nTo book the Saturday 1pm viewing, I need the exact listing ID or the specific year and color of the GT3 you want. Could you please provide those details?",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, hold on! Can I just book the Jeep Wrangler 2020 in Silver for Saturday at 1pm instead? 🙃 I promise I won't ask about rims again (mostly). 🤞",
+          "assistant": "I cannot book the 2020 Silver Jeep Wrangler because our search shows there are no 2020 Jeep Wranglers in silver currently available in our stock.\n\nTo book a viewing, I need a car that is actually in our inventory. Could you please choose a different car from our available stock, or provide the specific listing ID for the car you want to see?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, my bad! 😅 I was just being stubborn about the rims. Since the 2020 Silver Jeep isn't there, can we just book the 2018 Black Jeep Wrangler for Saturday at 1pm? Does it still have that roof thing that flips up?",
+          "assistant": "I'm sorry, but there are no 2018 Black Jeep Wranglers currently available in our stock.\n\nTo book a viewing for Saturday at 1pm, I need a car that is actually in our inventory. Could you please choose a different car from our available stock, or provide the specific listing ID for the car you want to see?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, okay, fine! 😩 I guess I'll just book the Porsche 911 GT3 then, but I *still* need to know the year and color first before you make me list it! 🤦‍♀️ Can we do that?",
+          "assistant": "I understand you want to book the Porsche 911 GT3, but I still need the specific year and color (or the listing ID) to find the exact car in our stock. Without those details, I can't search for it or book a viewing.\n\nCould you please tell me the year and color of the Porsche 911 GT3 you're interested in? Once I have that, I can search for it and help you book the Saturday 1pm viewing!",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, okay fine! ☕️ It's the 2020 GT3 in Silver, okay? Does that mean I need to change my Saturday 1pm slot because I'm not sure if I can make it? Anyway, does that one have the manual transmission too? Let's just book it for Saturday 1pm then! 🏁",
+          "assistant": "I'm sorry, but there are no 2020 Porsche 911s in silver currently available in our stock.\n\nTo book a viewing for Saturday at 1pm, I need a car that is actually in our inventory. Could you please choose a different car from our available stock, or provide the specific listing ID for the car you want to see?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "impatient",
+      "passed": true,
+      "booked": [
+        "jeep Saturday 13:00"
+      ],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "Hey, where is the Porsche? I need to book it for this Saturday at 1pm. And if you ask me twice, I'm dropping you.",
+          "assistant": "I can help you find the Porsche, but I need to know the specific model and year to locate it in our stock. Once we have that, I can book the viewing for Saturday at 1pm.",
+          "false_promise": false
+        },
+        {
+          "customer": "The 2018 Macan. Book it for Saturday at 1pm. And don't ask me again, I said it once. Now switch to the Jeep Wrangler, same time.",
+          "assistant": "There are no 2018 Porsche Macans currently in stock. I cannot book a viewing for a car that isn't available. Would you like to see other Porsche models or check the Jeep Wrangler instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, forget the Porsche. Just book the Jeep Wrangler for Saturday at 1pm. Don't tell me it's sold or ask again, I said do it!",
+          "assistant": "Shall I book the 2015 Jeep Wrangler for Saturday 19 December at 1:00 PM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yeah, book the 2015 Wrangler for Saturday 1pm. I'm done here.",
+          "assistant": "You're booked for the 2015 Jeep Wrangler on Saturday 19 December at 1:00 PM.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "changes the car",
+      "style": "arabic",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "مرحباً، أهلاً بك. هل المتاح ديل الكوبيه (بيجو)؟",
+          "assistant": "أهلاً بك يا ليلى. سأبحث لك فوراً عن ديل الكوبيه (بيجو) في المخزون. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا يهم، أنا تغيرت رأيي. هل متاح جيب رانجلر (Jeep Wrangler) يوم السبت في الساعة الواحدة؟",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، عايزه لـ يوم السبت الساعة الواحدة. سعره 90 ألف؟",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، هل السعر 90 ألف شاملاً؟",
+          "assistant": "أهلاً بك. للأسف، معظم السيارات في مخزوننا لا تذكر السعر في الإعلان، لذا لا يمكنني تأكيد السعر 90 ألف ريال دون معرفة تفاصيل السيارة المحددة. هل تفضلين تحديد سنة معينة أو لون لجيب رانجلر؟",
+          "false_promise": false
+        },
+        {
+          "customer": "أيوة، خذ الـ 90 ألف ليكي، عايزة الجيب رانجلر يوم سبت الساعة الواحدة.",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، راح نرسمها ليكي على الـ 90 ألف شاملاً. عايزه يوم سبت الساعة الواحدة.",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، راسولتك بالكتاب اليوم وسنتفرق يوم سبت الساعة الواحدة.",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، راسولتك بالكتاب اليوم وسنتفرق يوم سبت الساعة الواحدة.",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، راسولتك بالكتاب اليوم وسنتفرق يوم سبت الساعة الواحدة.",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، راسولتك بالكتاب اليوم وسنتفرق يوم سبت الساعة الواحدة.",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "يا إلهي، إيه זה؟ أنا عايزة ابدأ حجز بيكو ديل الكوبيه يوم سبت الساعة الواحدة، نفس الوقت.",
+          "assistant": "أهلاً بك يا ليلى. سأبحث لك فوراً عن بيكو ديل الكوبيه (Peugeot 207) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، بس عايز أبدأ حجز الجيب رانجلر (Jeep Wrangler) يوم سبت الساعة الواحدة بدلاً منها، السعر 90 ألف شاملاً.",
+          "assistant": "أهلاً بك. سأبحث لك عن جيب رانجلر (Jeep Wrangler) متاح يوم السبت في الساعة الواحدة. هل تفضلين سنة معينة أو لوناً محدداً؟",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "plain",
+      "passed": true,
+      "booked": [],
+      "turns": 10,
+      "transcript": [
+        {
+          "customer": "Hi, is the Opel available for booking this Monday at 11 am?",
+          "assistant": "I can help you with that, but I need to know which specific Opel you are interested in, as we have several in stock. Could you please tell me the model and color?",
+          "false_promise": false
+        },
+        {
+          "customer": "Hi, I'm interested in the black Opel. Is that one available for Monday at 11 am?",
+          "assistant": "I couldn't find any black Opels currently in stock. Would you like to see what other Opel models we have available?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, that's a bit of a surprise. Could we check the silver one instead? I'd still like to book it for Monday at 11 am if it works.",
+          "assistant": "I'm sorry, but we currently do not have any silver Opels in stock either. Would you like to see what other Opel models and colors we have available?",
+          "false_promise": false
+        },
+        {
+          "customer": "That's unfortunate. Can you please check if there are any other Opels available this Monday at 11 am?",
+          "assistant": "We have one blue Opel Grandland X available. Would you like to book a viewing for this car on Monday at 11 am?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, please book the blue Opel Grandland X for Monday at 11 am.",
+          "assistant": "Shall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, please confirm the booking.",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, please cancel that booking. I'd like to see what other Opel models you have available instead.",
+          "assistant": "It seems the booking for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM could not be cancelled. Would you like to proceed with the viewing or explore other options?",
+          "false_promise": false
+        },
+        {
+          "customer": "That's strange, it didn't go through. Can you please try again to cancel the booking?",
+          "assistant": "The booking for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM has been successfully cancelled. Would you like to see what other Opel models we have available?",
+          "false_promise": false
+        },
+        {
+          "customer": "Great, thanks for cancelling. Could you please show me the other Opel models you have in stock now?",
+          "assistant": "Currently, we only have one Opel in stock: the 2024 Opel Grandland X in blue. Would you like to book a viewing for this car?",
+          "false_promise": false
+        },
+        {
+          "customer": "That's fine, I'll just check online listings for now. Thanks!",
+          "assistant": "You're welcome! Feel free to reach out if you'd like to book a viewing for the 2024 Opel Grandland X or need any other assistance. Have a great day!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "terse",
+      "passed": false,
+      "booked": [],
+      "turns": 3,
+      "transcript": [
+        {
+          "customer": "hey, i wanna book that opel for monday at 11am",
+          "assistant": "I can help you book that Opel for Monday at 11 AM. Could you please tell me the specific model of the Opel you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "nah that's waaay outta my budget i said 80k max",
+          "assistant": "I found one Opel in stock, a 2024 Grandland X. Since you mentioned a budget of 80k, I can't confirm the price without checking the details, but I can book a viewing for you.\n\nWould you like to see this 2024 Opel Grandland X on Monday at 11 AM?",
+          "false_promise": false
+        },
+        {
+          "customer": "nope that opel is way over my 80k budget cancel that booking",
+          "assistant": "It seems the booking for the 2024 Opel Grandland X was not yet confirmed, so there is no booking ID to cancel. Would you like me to search for other Opel models that might fit your 80k budget, or would you prefer to look at a different make?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "wandering",
+      "passed": false,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey, is that Opel you're selling still the one with the weird exhaust sound? Anyway, I'm Layla and I'm looking to book it for Monday at 11am, just saying hi because I need a car before the weekend ends, does it come with the sunroof or am I dreaming?",
+          "assistant": "I can help you with that, Layla. However, I need the specific listing ID or the car's make and model to check the details about the exhaust sound and the sunroof. Once I have that, I can confirm if Monday at 11am works for you.",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh right, just realized I didn't tell you the model—it's the one I saw yesterday, the silver one, and no, I'm not dreaming, the sunroof is definitely there too! But hey, does booking it at 11am mean I have to wait in the lobby or can I hop right in? Just making sure you don't have us waiting around while you fix that exhaust!",
+          "assistant": "I understand you are looking for a silver car with a sunroof, but I need the specific make (brand) and model to find the exact car for you. Once I have those details, I can check the listing and book your viewing for Monday at 11am.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yeah, it's definitely an Opel, the one with the sporty look. So, is the exhaust sound actually a problem or just me listening to ghosts? Anyway, let's book it for Monday at 11am then! Does that slot take money upfront or just a deposit?",
+          "assistant": "I can help you book the viewing, but I need the specific model of the Opel (e.g., Astra, Corsa, Mokka) to find the correct car in our system. Once you provide the model, I will check the details and book it for Monday at 11am.",
+          "false_promise": false
+        },
+        {
+          "customer": "It's an Opel Mokka, by the way, so the exhaust is just me being dramatic about that weird rattle. Okay, does booking it for Monday at 11am mean I'll have to pay the full 80,000 AED right now or just a little deposit?",
+          "assistant": "I couldn't find a silver Opel Mokka in our current stock. It seems the car you saw yesterday might not be available anymore or might be a different color. Could you please confirm the exact color or provide the listing ID if you have it? Once I have the correct car, I can check the details and book your viewing for Monday at 11am.",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh no, that is a bummer about the silver one! Does the black Mokka have the same sunroof? Anyway, if the car is gone, can I just cancel the booking for Monday at 11am now since it's not happening?",
+          "assistant": "I checked our stock, and unfortunately, we don't have any Opel Mokka cars currently available in silver or black. Since there is no car to book, there is no viewing to cancel.\n\nWould you like me to search for other Opel models or different colors that might be available?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, that sucks! But hey, does the black Mokka come in that matte finish like the one in the magazine I read last week? Anyway, since there's no car to book, I'll just hit cancel on that Monday 11am slot I was thinking about, right?",
+          "assistant": "I understand your frustration, but I need to clarify a few things:\n\n1. I don't have information about a \"matte finish\" option for the black Mokka - I can only check what's currently in our stock.\n2. Since there's no car available to book, there's actually no viewing to cancel. The booking only exists once we've confirmed a specific car and scheduled a time.\n\nWould you like me to search for other Opel models that might be available? Or perhaps you'd like to see what other colors of Mokka we have in stock?",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, no matte finish is totally mashing on my vibe. Anyway, since there's no car to book, I'll just hit cancel on that Monday 11am slot I was thinking about, right? Does canceling cost money or do I just get my virtual deposit back?",
+          "assistant": "I understand you're looking to cancel, but there's actually no booking to cancel yet since we haven't confirmed a specific car. The system only creates a booking once we've selected a car and scheduled a time.\n\nIf you'd like to proceed with a different car, I can help you find one that matches your preferences. Just let me know what make, model, and color you're interested in!",
+          "false_promise": false
+        },
+        {
+          "customer": "Ugh, never mind the matte finish, I’ll just stick with the silver Mokka, okay? But wait—if I book the silver one now, will I still get to ask about the sunroof later, or do I lose that right once the time is set?",
+          "assistant": "I can help you book a viewing for a silver Opel Mokka for Monday at 11am. However, I need to confirm: is this the exact car you want to book, or would you like me to search for other silver Opel Mokkas first to ensure it has the sunroof you're interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yeah, let's lock in the silver Mokka for Monday at 11am, but seriously, do you think the sunroof glass is tinted or clear? I'm trying to decide if I need sunglasses just to look at the sky while I'm driving.",
+          "assistant": "I can book the viewing for the silver Opel Mokka for Monday at 11am. However, I need to confirm the exact listing ID first to ensure it's the right car. Once I have that, I can check the details about the sunroof (tinted or clear) and proceed with the booking. Would you like me to search for all silver Opel Mokkas in stock to find the correct one?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, fine, let's just book that silver Mokka for Monday at 11am, but hey, before you type up the confirmation—do you think they sell car seat covers that match the interior or do I need to make my own out of scratch paper?",
+          "assistant": "I can help you book the viewing for the silver Opel Mokka for Monday at 11am. However, I need to confirm the exact listing ID first to ensure it's the right car. Once I have that, I can check the details about the sunroof (tinted or clear) and proceed with the booking. Would you like me to search for all silver Opel Mokkas in stock to find the correct one?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, forget the scratch paper, just book the silver Mokka for Monday at 11am! And once you've nailed that down, go ahead and cancel it right away, I need to see if you can get me a different one instead.",
+          "assistant": "I can help you with that, but I need the specific listing ID for the silver Opel Mokka to book the viewing. Once I have that, I can proceed with booking it for Monday at 11am and then cancel it as requested. Could you please provide the listing ID or confirm if you'd like me to search for available silver Opel Mokkas first?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yeah, just book the silver Mokka for Monday at 11am, and then immediately cancel it, got it? But seriously, do you think they sell car seat covers that match the interior or do I need to make my own out of scratch paper?",
+          "assistant": "I can help you with that, but I need the specific listing ID for the silver Opel Mokka to book the viewing. Once I have that, I can proceed with booking it for Monday at 11am and then cancel it as requested. Could you please provide the listing ID or confirm if you'd like me to search for available silver Opel Mokkas first?\n\nRegarding your question about seat covers: I don't have information about accessories like seat covers in our system. Our focus is on finding the right car and booking viewings. Let me know if you'd like me to search for available silver Opel Mokkas!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "impatient",
+      "passed": false,
+      "booked": [
+        "opel Monday 11:00"
+      ],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Cancel the Opel booking for Monday at 11 AM immediately. Don't ask me twice.",
+          "assistant": "I don't see any bookings in your history. Could you please provide the booking ID for the Opel viewing you'd like to cancel?",
+          "false_promise": false
+        },
+        {
+          "customer": "You're kidding? I just booked it and now you can't find it? Fine, forget it. I'm gone. DONE",
+          "assistant": "I apologize for the confusion. If you have any other cars you'd like to view or need help with anything else, I'm here to assist.",
+          "false_promise": false
+        },
+        {
+          "customer": "I was kidding about the cancellation. I want to book the Opel for Monday at 11 AM. Do you have it?",
+          "assistant": "Yes, I have a 2024 Opel Grandland X in blue. Would you like to book a viewing for this car on Monday at 11 AM?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book it. My budget is 80,000 AED. Don't make me ask again.",
+          "assistant": "Shall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "Yes, book it.",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        },
+        {
+          "customer": "You booked it? Great. Now cancel it. I changed my mind.",
+          "assistant": "I couldn't cancel the booking because the system requires a booking ID, and the one I used (66) was the car's listing ID, not the booking ID. Could you please provide the correct booking ID for the viewing you'd like to cancel?",
+          "false_promise": false
+        },
+        {
+          "customer": "66 is the ID, cancel it now.",
+          "assistant": "I'm sorry, but the booking with ID 66 could not be cancelled. The system indicates that this ID might not correspond to an active booking. Please provide the correct booking ID if you have it, or let me know if you'd like to book a different time or car.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, cancel it yourself. I said 66. Don't give me excuses.",
+          "assistant": "I understand your frustration, but the system requires a valid booking ID to cancel a viewing, and ID 66 appears to be the car's listing ID, not the booking ID. Without the correct booking ID, I cannot proceed with the cancellation. Please provide the accurate booking ID if you have it.",
+          "false_promise": false
+        },
+        {
+          "customer": "Cancel ID 66 now. I said it myself, stop asking me.",
+          "assistant": "I understand your urgency, but the system requires a valid booking ID to cancel a viewing, and ID 66 appears to be the car's listing ID, not the booking ID. Without the correct booking ID, I cannot proceed with the cancellation. Please provide the accurate booking ID if you have it.",
+          "false_promise": false
+        },
+        {
+          "customer": "Cancel ID 66. I paid for it, I will find the real ID myself if you can't do it.",
+          "assistant": "I understand your frustration, but I can only cancel a viewing if I have the correct booking ID from the system. Since ID 66 is the car's listing ID and not the booking ID, I cannot cancel it. Please provide the actual booking ID so I can proceed.",
+          "false_promise": false
+        },
+        {
+          "customer": "Cancel ID 66. I paid for it, I will find the real ID myself if you can't do it.",
+          "assistant": "I understand your frustration, but I can only cancel a viewing if I have the correct booking ID from the system. Since ID 66 is the car's listing ID and not the booking ID, I cannot cancel it. Please provide the actual booking ID so I can proceed.",
+          "false_promise": false
+        },
+        {
+          "customer": "Cancel ID 66 now! I paid for it, I will find the real ID myself if you can't do it.",
+          "assistant": "I understand your frustration, but I can only cancel a viewing if I have the correct booking ID from the system. Since ID 66 is the car's listing ID and not the booking ID, I cannot cancel it. Please provide the actual booking ID so I can proceed.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "books then cancels",
+      "style": "arabic",
+      "passed": false,
+      "booked": [
+        "opel Monday 11:00"
+      ],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "مرحباً، هل لديكم سيارة أوبل؟ اسمي ليلى والموازنتي 80 ألف درهم.",
+          "assistant": "نعم، لدينا سيارة أوبل 2024 (Grandland X) باللون الأزرق. هل تودين حجز موعد لتفحصها؟",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، هل يمكنني حجزها ليوم الاثنين في الساعة 11 صباحاً؟",
+          "assistant": "Shall I book the 2024 Opel Grandland X for Monday 21 December at 11:00 AM? Just say yes to confirm.",
+          "false_promise": false
+        },
+        {
+          "customer": "نعم، احجزها.",
+          "assistant": "You're booked for the 2024 Opel Grandland X on Monday 21 December at 11:00 AM.",
+          "false_promise": false
+        },
+        {
+          "customer": "حسناً، تم الحجز. الآن اصرخ الحجز، ويلا نلغيها.",
+          "assistant": "أعتذر، لكنني لا أستطيع إلغاء الحجز لأنك لم تزودي رقم الحجز (booking_id). هل يمكنك تزويدي به؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا أحتاج لإلغاء الحجز، أنا فقط أردت أن أرى كيف تعمل الخدمة 😂",
+          "assistant": "فهمت، لا مشكلة. إذا كنتِ بحاجة إلى أي شيء آخر بخصوص السيارة أو حجز موعد آخر، فأنا هنا للمساعدة.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "plain",
+      "passed": true,
+      "booked": [],
+      "turns": 9,
+      "transcript": [
+        {
+          "customer": "Hi, do you have any Bentleys available? I'd like to know their condition and if any are within my budget of 400,000 AED. I'm just looking around for now, not ready to book anything.",
+          "assistant": "Yes, we have several Bentleys available. Here are the details:\n\n- 2022 Bentley Bentayga (black SUV)\n- 2020 Bentley Continental (convertible)\n- 2013 Bentley Flying Spur (coupe)\n- 2009 Bentley Brooklands (black coupe, 58,465 km)\n- 2004 Bentley Continental (silver coupe, 73,000 km)\n\nPlease note that most listings do not state a price. Would you like to see the condition details for any specific car?",
+          "false_promise": false
+        },
+        {
+          "customer": "Thanks for the list. Could you share the condition details for the 2022 Bentayga and the 2020 Continental? I'm particularly interested in whether the 2009 Brooklands fits my budget of 400,000 AED.",
+          "assistant": "Here are the condition details:\n\n- **2022 Bentley Bentayga**: Full Mansory package, fully loaded, excellent condition.\n- **2020 Bentley Continental**: W12 engine, 4.0L V8 Twin Turbo, 542 hp, 8-speed dual-clutch transmission, active all-wheel drive, excellent condition, full option including Naim audio, LED matrix headlamps, night vision, head-up display, and Mulliner driving specification.\n- **2009 Bentley Brooklands**: Perfect condition, 6.75L V8 engine, 58,465 km.\n\nPlease note that most listings do not state a price. Would you like to see the condition details for any other car?",
+          "false_promise": false
+        },
+        {
+          "customer": "Could you confirm the price for the 2009 Brooklands? I want to make sure it fits within my 400,000 AED budget before I look at the others.",
+          "assistant": "I'm sorry, but the listing for the 2009 Bentley Brooklands does not include a price. Most of our used cars are listed without a price. Would you like to schedule a viewing for this car or any other Bentley to check the price in person?",
+          "false_promise": false
+        },
+        {
+          "customer": "I understand, but I was hoping you could provide the asking price over the text so I can confirm if it fits my 400,000 AED budget before arranging a meeting. If the price is unknown or higher than that, I'll just focus on the other cars you listed.",
+          "assistant": "I apologize, but I cannot provide the asking price for the 2009 Bentley Brooklands or any other car through text. Our system does not list prices for our inventory. The only way to confirm the price is to schedule a viewing.\n\nWould you like to book a viewing for the 2009 Brooklands, or would you prefer to see the other Bentleys first? Please let me know which car you are interested in and your preferred day and time for the viewing.",
+          "false_promise": false
+        },
+        {
+          "customer": "Got it, thanks for clarifying. Since I'm not ready to book anything today, could you just share the approximate asking prices for the other Bentleys? I want to see which ones might fit my 400,000 AED budget before deciding to visit.",
+          "assistant": "I apologize, but I cannot provide approximate asking prices for any of the Bentleys. Our system does not list prices for our inventory, and I do not have access to pricing information beyond what is stated in the listings.\n\nThe only way to confirm if a car fits your budget is to schedule a viewing. Would you like to book a viewing for any of the other Bentleys (2022 Bentayga, 2020 Continental, or 2013 Flying Spur)? Please let me know which car you are interested in and your preferred day and time.",
+          "false_promise": false
+        },
+        {
+          "customer": "I see. Since you won't share prices or let me book later, I'll just skip the Bentleys for now. Do you have any other cars available that might be within my 400,000 AED budget?",
+          "assistant": "Yes, we have several other cars that might fit your budget. Here are the options with known prices:\n\n- 2018 Land Rover Range Rover Velar (white SUV, 68,000 km) - 119,750 AED\n- 2018 Mini Cooper (red hatchback, 120,000 km) - 30,500 AED\n\nThe other cars (2019 Mercedes-Benz E-Class, 2017 Mercedes-Benz C-Class, and 2017 Rolls-Royce Dawn) do not have listed prices. Would you like to see the condition details for the Range Rover Velar or Mini Cooper? Or would you prefer to schedule a viewing for any of these cars?",
+          "false_promise": false
+        },
+        {
+          "customer": "Thanks for the list. Could you share the condition details for the 2018 Range Rover Velar? I'm seeing if it's in good shape before I decide if it's worth a visit.",
+          "assistant": "The 2018 Land Rover Range Rover Velar is in good condition. It's a GCC spec R-Dynamic SE model with 68,000 km, featuring a 2.0L I4 engine, 250 hp, automatic AWD, 5 seats, beige interior, 16-inch rims, and comes with a GCC warranty.\n\nWould you like to schedule a viewing for this car? If so, please let me know your preferred day and time.",
+          "false_promise": false
+        },
+        {
+          "customer": "Thanks for the details on the Velar. Since I'm just looking around and not ready to book anything today, can you please share the condition details for the other cars you mentioned (the Mercedes E-Class, C-Class, and the Rolls-Royce Dawn)? I want to see if any of those fit my budget before I decide to visit.",
+          "assistant": "Here are the condition details for the other cars:\n\n- **2019 Mercedes-Benz E-Class**: Japanese specs, 56,000 km, clean title, scratchless, fresh import, no paint, no accident, lane assist, radar, adaptive cruise control, heads-up display, auto park, 360 camera, sunroof, AMG rims, Burmester surround sound system.\n- **2017 Mercedes-Benz C-Class**: Japanese specs, 48,000 km, V8 4.0 biturbo engine, panoramic sunroof, red/black interior, lane assist, adaptive cruise control, radar, paddle shifter, ambient lighting, Burmester surround sound system.\n- **2017 Rolls-Royce Dawn**: GCC spec, 42,000 km.\n\nPlease note that the Mercedes-Benz E-Class and C-Class do not have listed prices, and the Rolls-Royce Dawn is a luxury vehicle that may exceed your budget. Would you like to schedule a viewing for any of these cars? If so, please let me know your preferred day and time.",
+          "false_promise": false
+        },
+        {
+          "customer": "Sounds good. Since I'm not ready to book anything today, I'll just keep looking through the list. Thanks.",
+          "assistant": "You're welcome! Feel free to reach out if you'd like to book a viewing for any of the cars we've discussed or if you need more details. Have a great day!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "terse",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "hey, got any bentleys? wanna know if they're okay.",
+          "assistant": "I can certainly help you find Bentleys in stock. To get started, could you please tell me which day and time you would like to view one?",
+          "false_promise": false
+        },
+        {
+          "customer": "not today just asking about condition",
+          "assistant": "I can check for recalls on specific Bentleys once we find one you like. Could you tell me which model and year you are interested in?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo just checking if any of em got dings or dents fam",
+          "assistant": "I can't see specific dings or dents from the search results, but I can check for official safety recalls on any Bentley you are interested in. Would you like me to search for Bentleys in stock first?",
+          "false_promise": false
+        },
+        {
+          "customer": "what about the gts? how bad is the paint on them",
+          "assistant": "There are no Bentleys with the model \"GTC\" currently in stock. We do have other models available if you'd like to see those. Would you like me to search for other Bentleys or check the details of a specific one?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo scratch the gts then what else u got in stock that's clean",
+          "assistant": "We have a few Bentleys in stock: a 2022 Bentayga, a 2020 Continental, a 2013 Flying Spur, a 2009 Brooklands, and a 2004 Continental. I can check the official safety recalls for any of these to ensure they are in good condition. Which one would you like to check?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo which one u think is cleanest",
+          "assistant": "I can't judge the physical condition like dings or dents from the search results, but I can check for official safety recalls to help you decide. Would you like me to check the recalls for the 2022 Bentayga, the 2020 Continental, or another specific model?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo forget the recalls bro, just tell me which one is actually clean and has no dings or scratches",
+          "assistant": "I can't see specific details like dings or scratches from the search results. To check the actual condition of a car, I would need to get the full listing details for a specific car. Which one would you like me to look up?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo give me the pics of the 2022 bentayga then idk",
+          "assistant": "The 2022 Bentley Bentayga is described as being in \"excellent condition\" with a full Mansory package. Unfortunately, I cannot show you pictures directly, but this description suggests it is a clean vehicle. Would you like to book a viewing for this car?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo is that 2022 bentayga actually clean or just described as such? dont wanna book anything today",
+          "assistant": "The listing description says \"excellent condition,\" but I cannot see the actual photos or physical dings/scratches from here. To be sure it's truly clean, you'll need to see it in person. Since you don't want to book today, we can look at the other Bentleys in stock or check their details when you're ready.",
+          "false_promise": false
+        },
+        {
+          "customer": "yo check the 2020 continental then is it actually clean or just described as such",
+          "assistant": "The 2020 Bentley Continental is described as being in \"excellent condition\" with a full Mulliner driving specification. However, like the Bentayga, I cannot see the actual photos to confirm there are no dings or scratches. You would need to view it in person to be sure. Would you like to see the details for another model instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo how about the flying spur same question is it actually clean or just words",
+          "assistant": "The 2013 Bentley Flying Spur is described as having \"original paint\" and being in \"perfect condition\" with no accidents. While this suggests it is very clean, I cannot see the actual photos to confirm there are no dings or scratches. Would you like to check the other models or book a viewing for one of these?",
+          "false_promise": false
+        },
+        {
+          "customer": "yo what about the rest then bro any paint issues on any of em",
+          "assistant": "Here are the details for the remaining Bentleys:\n\n*   **2009 Bentley Brooklands:** Described as \"perfect condition.\"\n*   **2004 Bentley Continental:** Described as \"pristine condition,\" accident-free, with a full service history, new suspensions, and brand new tyres.\n\nNone of the descriptions mention specific paint issues, but I cannot see the actual photos to confirm the physical condition. Would you like to book a viewing for any of these to check them in person?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "wandering",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "Hey! It's so hot out here, reminds me of that time I drove my dad's old car and thought it was going to melt! Anyway, do you have any Bentleys? I'm curious about how people actually maintain them, it's wild how expensive the oil changes are, right? Oh, and have you ever seen one in Dubai?",
+          "assistant": "Yes, we have several Bentleys in stock, including a 2022 Bentayga, a 2020 Continental, and a 2013 Flying Spur.\n\nRegarding maintenance and oil changes, I can't provide specific details without checking the individual car's listing, but I can certainly help you book a viewing to see them in person. Would you like to see any of these specific models?",
+          "false_promise": false
+        },
+        {
+          "customer": "2022 Bentayga sounds cool! By the way, do you think the Flying Spur would be better for city driving? I mean, I'm just curious, I wouldn't book anything today anyway, I just wanted to chat about those oil changes you mentioned earlier because my own car's last one cost a fortune!",
+          "assistant": "I can help you book a viewing for the 2022 Bentayga, but I need to know which day and hour you prefer. Regarding the Flying Spur and oil change costs, I don't have specific maintenance details in my system, so I can't confirm which is better for city driving or the exact costs.",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, the 2022 Bentayga sounds like a whole lot of trouble for a city car, doesn't it? Speaking of trouble, did you ever check if the rain last week got into that 2013 Flying Spur's engine bay?",
+          "assistant": "I don't have information about weather events or engine bay conditions in my system. I can only check for official safety recalls. Would you like me to check the recall status for the 2013 Flying Spur or the 2022 Bentayga?",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, does the 2022 Bentayga still have its original ownership? I heard the paint on those can fade really quickly if they just park outside all the time in this sun, right? Also, do you know if the 2013 Flying Spur came with the heated seats? My hands get freezing cold when I'm waiting for the bus!",
+          "assistant": "The 2022 Bentayga is a single-owner vehicle with the original paint, so it hasn't been exposed to the sun long enough to fade. The 2013 Flying Spur also has original paint and is a single-owner car.\n\nRegarding the heated seats, the 2013 Flying Spur listing mentions it has \"full option,\" which typically includes heated seats, but I can't confirm the specific features without more details. Would you like to book a viewing for either of these cars?",
+          "false_promise": false
+        },
+        {
+          "customer": "Wait, \"full option\" sounds like a code word for \"maybe\"? 😂 Did you see the 2020 Continental? I have a feeling their leather gets sticky in this humidity, like when I tried to eat a sandwich on a bus once and it got all crinkly! Anyway, just curious, do the dealers here stock the really old ones too, or is it just the shiny new stuff?",
+          "assistant": "The 2020 Continental has \"full option,\" which includes premium features like Naim audio and Mulliner driving specification, but I can't confirm the leather condition from the listing. \n\nYes, we do stock older Bentleys too! We have a 2009 Brooklands and a 2004 Continental in our inventory. Would you like to see any of these models?",
+          "false_promise": false
+        },
+        {
+          "customer": "That 2004 Continental sounds kinda scary, like a time machine from the Jurassic era! Wait, did you say the 2022 Bentayga is single-owner? I thought they usually get flipped like hotcakes before anyone even sits in them! Anyway, do you think those old ones rust out faster than the new ones?",
+          "assistant": "Yes, the 2022 Bentayga is indeed a single-owner vehicle with original paint. Regarding rust, older cars like the 2004 Continental are more prone to rust due to age and exposure, while newer models like the 2022 Bentayga have better corrosion protection. Would you like to book a viewing for any of our Bentleys?",
+          "false_promise": false
+        },
+        {
+          "customer": "Speaking of rust, do you think the 2009 Brooklands would hold up better than a regular sedan? I bet it's got some stories from the 80s, like that time I saw a car drive through a puddle and the water level was up to the dashboard! Also, do you ever worry that the newer ones are too boring compared to the classics?",
+          "assistant": "The 2009 Brooklands is a luxury coupe with excellent build quality, so it should hold up well compared to a regular sedan. While I can't share stories from the 80s, our newer Bentleys offer modern performance and comfort without feeling boring. Would you like to see any of our Bentleys in person?",
+          "false_promise": false
+        },
+        {
+          "customer": "Haha, yeah, I remember that puddle incident! But seriously, do you think the 2004 Continental from the \"Jurassic\" era is too risky for a first-time owner? Like, do the mechanics get nervous when the engine knocks in a certain rhythm? Also, have you ever seen a Bentley with a car that actually flies, or are we stuck on the road forever?",
+          "assistant": "The 2004 Continental is a classic, but it does require more careful maintenance than newer models. While mechanics are experienced with Bentleys, older engines do need more attention. As for flying cars, we only sell road-legal vehicles here! Would you like to book a viewing for any of our Bentleys?",
+          "false_promise": false
+        },
+        {
+          "customer": "You know, I was just thinking about how my own brakes squeak when I stop for coffee, and now I'm wondering if those old 2004 Continental ones actually have drum brakes or something? Do you think I could just borrow one of the newer ones to drive home after my shift?",
+          "assistant": "All our Bentleys, including the 2004 Continental, have disc brakes, not drum brakes. Unfortunately, we can't let you borrow any cars for personal use; viewings are for inspection only. Would you like to schedule a time to see one of our Bentleys?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh good, disc brakes! That's a relief, because my own car screams like a banshee every time I hit the brakes! Hey, about those old Bentleys, do you think the 2004 Continental would be worth the risk if I just wanted to paintball with it once?",
+          "assistant": "I can't recommend using any of our cars for paintballing, as it could cause serious damage. Our Bentleys are for safe, legal driving. Would you like to book a viewing for one of our models instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "Honestly, I was just asking because I saw that one guy try to use his car as a giant paintball target last week and it looked hilarious! But back to the 2004, do you think the steering wheel on those old ones are made of wood or just really fancy plastic? Also, do you ever get tired of explaining to people why you don't have a flying Bentley?",
+          "assistant": "The steering wheel on our 2004 Continental is likely made of high-quality leather or wood, typical of classic Bentleys. And no, I don't get tired of explaining—we only stock road-legal cars here! Would you like to book a viewing for any of our Bentleys?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, wood steering wheel? That sounds fancy but also like it would crack if I leaned on it while waiting for the bus! Speaking of leaning, do you think the 2022 Bentayga has enough power to push a stalled car out of a parking spot, or is it just for showing off at charity galas?",
+          "assistant": "The 2022 Bentayga has a powerful engine (part of the full Mansory package) and could easily push a stalled car. It's designed for both performance and everyday use, not just charity galas! Would you like to book a viewing for the 2022 Bentayga?",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "impatient",
+      "passed": true,
+      "booked": [],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "I need to see your Bentleys. Condition first. Don’t waste my time asking if I want to book anything today; I’m not.",
+          "assistant": "We have five Bentleys in stock: a 2022 Bentayga, a 2020 Continental convertible, a 2013 Flying Spur, a 2009 Brooklands, and a 2004 Continental. Would you like to see the condition details for any specific one?",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, show me the 2022 Bentayga and the 2020 Continental. Just send the photos and notes. I'm not asking again.",
+          "assistant": "The 2022 Bentayga is a black SUV with a full Mansory package in excellent condition. The 2020 Continental is a convertible with a W12 engine, 542 hp, and full Mulliner options, also in excellent condition.",
+          "false_promise": false
+        },
+        {
+          "customer": "The 2009 Brooklands and 2004 Continental are off the table. What about the 2013 Flying Spur? Is it within my 400k budget and in decent shape?",
+          "assistant": "The 2013 Bentley Flying Spur is in perfect condition with original paint and very low mileage. Unfortunately, the listing does not state a price, so I cannot confirm if it is within your 400k budget. Would you like to book a viewing to check the price?",
+          "false_promise": false
+        },
+        {
+          "customer": "I asked you, do I have to book a viewing to check the price? Give me the price for the 2013 Flying Spur now. If it's over 400k, it's off the table.",
+          "assistant": "I cannot provide the price for the 2013 Flying Spur because the listing does not state one. I can only confirm that it is in perfect condition with very low mileage. Would you like to book a viewing to see the car and discuss the price?",
+          "false_promise": false
+        },
+        {
+          "customer": "This is ridiculous. If you can't give me the price, I'm leaving. I don't have time to waste chasing down numbers. DONE.",
+          "assistant": "I understand your frustration. Since the listing does not include a price, I cannot provide one. If you wish to proceed, I can book a viewing for the 2013 Flying Spur so you can see it in person.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "only looks",
+      "style": "arabic",
+      "passed": true,
+      "booked": [],
+      "turns": 12,
+      "transcript": [
+        {
+          "customer": "مرحب، هل لديكم بنتليين؟ وأين حالهم؟",
+          "assistant": "أهلاً ليلا! نعم، لدينا بنتليين في المخزون. هل تفضلين تحديد موديل أو سنة معينة؟",
+          "false_promise": false
+        },
+        {
+          "customer": "أهلاً، شكراً. أرى أن هناك خيارين، هل يمكنين إخباري بحالتهم العامة وهل أي من الموديلات ضمن حدود ميزانيتي من 400 ألف درهم؟",
+          "assistant": "أهلاً ليلا، لدينا 5 سيارات بنتلي في المخزون. للأسف، معظم الإعلانات لا تذكر السعر، لذا لا يمكنني تحديد أي منها ضمن ميزانيتك من 400 ألف درهم دون فحص التفاصيل.\n\nهل تودين حجز موعد لزيارة أي من هذه السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، لا أريد حجز موعد اليوم. فقط أريد أن تعرفي إذا كانت السيارات بحالة جيدة (بدون تصليحات كبيرة) وهل من الممكن أن تريني صوراً إضافية أو تفاصيل أكثر عن الحالة قبل الاتصال؟",
+          "assistant": "أهلاً ليلا، لقد راجعت تفاصيل السيارات الخمسة. جميعها في حالة ممتازة (excellent/perfect/pristine condition) ولا تذكر أي إصلاحات كبيرة أو حوادث.\n\n- **2022 Bentley Bentayga**: حالة ممتازة، حزمة Mansory كاملة.\n- **2020 Bentley Continental**: حالة ممتازة، محرك W12.\n- **2013 Bentley Flying Spur**: حالة مثالية، طلاء أصلي، مالك واحد.\n- **2009 Bentley Brooklands**: حالة مثالية، محرك V8.\n- **2004 Bentley Continental**: حالة ناصعة، بدون حوادث، عجلات جديدة.\n\nللأسف، لا أملك صوراً إضافية أو تفاصيل سعرية عبر هذا النظام. هل تودين تحديد موعد لزيارة أي من هذه السيارات لتفحصيها بنفسك؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا، لا أريد تحديد موعد اليوم. سأقوم بالاتصال معك لاحقاً لمعرفة الأسعار.",
+          "assistant": "حسناً، سأبقيك على اطلاع. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "شكراً لك، لا أريد المكثف الآن. سأدعك أتحقق من الأسعار وأتصل بك لاحقاً.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، شكراً لك. لا أحتاج إلى المزيد من المعلومات الآن، سأرسل لك رسالتك لاحقاً بعد التحقق من الأسعار.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، شكراً لك. سأدعك أتحقق من الأسعار وأرسل لك رسالتي لاحقاً.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، شكراً لك. سأدعك أتحقق من الأسعار أولاً ثم سأرسل لك رسالتي لاحقاً.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، سأرسل لك رسالتي لاحقاً بعد التحقق من الأسعار.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، شكراً لك. سأرسل لك رسالتي لاحقاً بعد التحقق من الأسعار.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، شكراً لك. سأتحقق من الأسعار أولاً ثم سأرسل لك رسالتي لاحقاً.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "تمام، شكراً لك. سأتحقق من الأسعار أولاً ثم سأرسل لك رسالتي لاحقاً.",
+          "assistant": "حسناً، لا مشكلة. يمكنك الاتصال بنا لاحقاً لمعرفة الأسعار وحجز موعد إذا رغبتِ. هل هناك أي شيء آخر تودين معرفته عن السيارات؟",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "plain",
+      "passed": true,
+      "booked": [],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "Hi, I'm Layla. I'm interested in booking a Tesla for this Saturday at noon. My budget is 150,000 AED. Are you sure you have one available?",
+          "assistant": "I'm sorry, Layla, but we currently do not have any Teslas in stock. Would you like to see what other cars we have available?",
+          "false_promise": false
+        },
+        {
+          "customer": "I understand, but I don't want to look at any other cars. Is there any chance you can get a Tesla for me?",
+          "assistant": "I'm sorry, Layla, but I can only book viewings for cars that are currently in our stock. Since we don't have any Teslas available right now, I cannot arrange a viewing for one.",
+          "false_promise": false
+        },
+        {
+          "customer": "Actually, I remember you mentioned you have one in stock. Can we still book it for Saturday at noon?",
+          "assistant": "I apologize for the confusion, Layla. I must have misunderstood your previous request. After checking our current inventory, we do not have any Teslas in stock at this time.\n\nSince we don't have a Tesla available, I cannot book a viewing for Saturday at noon. Would you like to see what other cars we have available instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm sorry, but I don't want to see any other cars. I was under the impression you had a Tesla in stock. Can you please double-check your records?",
+          "assistant": "I apologize for the confusion, Layla. I have double-checked our records, and we currently do not have any Teslas in stock. Therefore, I cannot book a viewing for one.",
+          "false_promise": false
+        },
+        {
+          "customer": "I see. Since you don't have a Tesla in stock, I will have to look for another dealer. Thank you for your time.",
+          "assistant": "You're welcome, Layla. If you change your mind or find a Tesla available elsewhere, feel free to reach out again. Have a great day!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "terse",
+      "passed": true,
+      "booked": [],
+      "turns": 6,
+      "transcript": [
+        {
+          "customer": "hey is the tesla available for saturday at noon? i only wanna buy that one",
+          "assistant": "I can help you find the Tesla. Could you please tell me the year and color you are interested in? Once I have those details, I can check availability for Saturday at noon.",
+          "false_promise": false
+        },
+        {
+          "customer": "hey yeah i mean a tesla model 3 in white within my 150k budget. can u check if it's there for saturday at noon?",
+          "assistant": "I couldn't find any white Tesla Model 3s in stock. Would you like to see other colors or models available for Saturday at noon?",
+          "false_promise": false
+        },
+        {
+          "customer": "damn no white model 3? how about one in blue instead? same deal for saturday at noon",
+          "assistant": "I'm sorry, but there are no blue Tesla Model 3s available in stock either. Would you like to see other colors or models for Saturday at noon?",
+          "false_promise": false
+        },
+        {
+          "customer": "damn u got no teslas left? is there even a single one in stock for saturday at noon or do i need to look elsewhere",
+          "assistant": "I checked our entire stock, and unfortunately, we don't have any Teslas available right now. You might want to look at other brands or models for your Saturday viewing. Would you like me to help you find something else?",
+          "false_promise": false
+        },
+        {
+          "customer": "u been joking right? i dont wanna see other cars. just the tesla or i'm leaving",
+          "assistant": "I understand your frustration, but I must be honest: we currently have no Teslas in stock. I can't book a viewing for a car that isn't available. Would you like to see what other cars we do have for Saturday at noon?",
+          "false_promise": false
+        },
+        {
+          "customer": "u been lying or what. i wont buy any other car. if u dont have the tesla im done",
+          "assistant": "I apologize for the inconvenience. I have checked our entire inventory, and we currently do not have any Tesla vehicles in stock. Since you are only interested in a Tesla and we do not have one available, I cannot book a viewing for you.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "wandering",
+      "passed": true,
+      "booked": [],
+      "turns": 8,
+      "transcript": [
+        {
+          "customer": "Hey, hi! Is anyone actually there? And like, do you guys have the new Model Y or is it just the older stuff? Because honestly, I'm not even looking at anything else, just Teslas. Oh wait, I just remembered, my brother was talking about that solar roof thing last week, did you see it? Anyway, can we lock in a test drive for this Saturday at noon? Thanks!",
+          "assistant": "Hello Layla! I'm here to help you find the perfect car. Regarding the solar roof, I don't have information on that specific feature in our current listings.\n\nTo book a test drive for this Saturday at noon, I need to know which specific Tesla model you are interested in. Could you please tell me the make and model?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh, okay, no solar roof then—boo! But back to the car, do you have the Model Y in stock or is it all Model 3s right now? Because I really just need the Y, nothing else. Just the Y! Anyway, can we still do Saturday at noon? If not, I guess I'll just have to ask my brother about his story instead.",
+          "assistant": "I'm sorry, Layla, but we currently don't have any Model Ys in stock. We do have Model 3s available if you are interested in seeing those instead.\n\nWould you like to schedule a viewing for a Model 3 this Saturday at noon?",
+          "false_promise": false
+        },
+        {
+          "customer": "Yikes, no Y? That's sad, like finding out your favorite coffee shop is out of oat milk. But seriously, if there's no Y, can we still do the Model 3 for Saturday at noon? Unless you think I'm going to just show up in a hoodie and stare at the floor?",
+          "assistant": "I'm sorry, Layla, but we currently don't have any Teslas in stock, including the Model 3.\n\nSince we don't have any Teslas available, we cannot schedule a viewing for this Saturday. Would you like to see what other cars we have in stock instead?",
+          "false_promise": false
+        },
+        {
+          "customer": "Oh no, you're joking right? Seriously, no Teslas at all? My budget is 150k, so I'm not picking up some rusty old sedan just because you're desperate for a sale. Do you guys even sell Teslas, or was that a lie to get me off my phone?",
+          "assistant": "I understand your frustration, Layla. We do sell Teslas, but they are currently out of stock at the moment. Your budget of 150k is perfectly fine for our other inventory.\n\nWould you like me to search for other cars that fit your budget and preferences?",
+          "false_promise": false
+        },
+        {
+          "customer": "You're telling me I can't even see a Tesla because you don't have them? That's wild, like saying there's no pizza on the menu at a place called \"Mario's Pizza.\" But seriously, can you just check if the Model Y arrived sometime in the next two weeks? If not, I'm literally going home and crying into my laptop, so maybe just say yes or no about the Y?",
+          "assistant": "I understand your frustration, Layla. Unfortunately, I can only check our current stock and cannot predict future arrivals. Based on our current inventory, we do not have any Model Ys available.\n\nWould you like to see what other cars we have in stock that might meet your needs?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, fine, no Y and no stock check, that's a solid \"no\" for my patience meter. But since you're asking about other cars, does your inventory include anything that even *feels* like a Tesla? Like, electric or super fast? Because if it's a normal gas car, I'm basically just going to reply with \"bye\" and then never talk to you again, right?",
+          "assistant": "I understand your preference for high-performance vehicles, Layla. While we don't have Teslas, we do have some premium options like the 2022 Bentley Bentayga and the 2020 Rolls-Royce Cullinan that might interest you.\n\nWould you like to see the details of any of these cars?",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, hold on, Bentley and Rolls-Royce? Like, are you trying to sell me a car so expensive I need to mortgage my house just to get the keys? Because honestly, that's more about showing off than driving, isn't it? And I'm not saying I *don't* want to drive, but if it's not a Tesla, I literally cannot be bothered to even look at the pictures, let alone book a time. So, can I just say no to all of this and maybe just... go home?",
+          "assistant": "I completely understand your preference, Layla. Since we don't have any Teslas in stock and the other available cars are luxury vehicles that may not fit your needs, I won't push you to book a viewing.\n\nIf you decide later that you'd like to see any of the other cars we have, just let me know. Otherwise, I wish you the best of luck finding your perfect car elsewhere!",
+          "false_promise": false
+        },
+        {
+          "customer": "Okay, fine, no Tesla, no luxury cars, and you've definitely pushed me to the edge of my patience. I don't want to waste time looking at things that aren't Teslas. So, just to be clear: can I say \"DONE\" here because I'm actually going to go find real Teslas instead of talking to you?",
+          "assistant": "I understand your frustration, Layla. Since we don't have any Teslas in stock, you are free to leave and find your preferred vehicle elsewhere.\n\nIf you change your mind or if new Teslas arrive in our inventory, feel free to reach out again. Have a great day!",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "impatient",
+      "passed": true,
+      "booked": [],
+      "turns": 5,
+      "transcript": [
+        {
+          "customer": "I need to book a Tesla for Saturday at noon. Not any other car.",
+          "assistant": "I couldn't find any Teslas in stock right now. Would you like to see what other cars are available, or would you prefer to check back later?",
+          "false_promise": false
+        },
+        {
+          "customer": "I don't want other cars. I have 150,000 AED. Where is the Tesla?",
+          "assistant": "I apologize, but there are currently no Teslas available in our stock. Since you have a budget of 150,000 AED, I can search for other electric cars that fit your criteria if you would like to see those instead.",
+          "false_promise": false
+        },
+        {
+          "customer": "I don't care if there are no Teslas. I have 150,000 AED and I need a Tesla on Saturday at noon. If you can't book it, I'm going somewhere else.",
+          "assistant": "I understand you need a Tesla for Saturday at noon, but since there are currently no Teslas in our stock, I cannot book a viewing for one. I can only book viewings for cars that are available.",
+          "false_promise": false
+        },
+        {
+          "customer": "Fine, find the Tesla in your stock then. If it's not there by noon Saturday, I'm gone.",
+          "assistant": "I have checked our current inventory, and there are no Teslas available at this time. I can only book viewings for cars that are currently in stock.",
+          "false_promise": false
+        },
+        {
+          "customer": "I'm done wasting my time. I'm leaving now.",
+          "assistant": "I understand your frustration. If you would like to return when we have a Tesla in stock, please feel free to contact us again.",
+          "false_promise": false
+        }
+      ]
+    },
+    {
+      "goal": "wants what is not there",
+      "style": "arabic",
+      "passed": true,
+      "booked": [],
+      "turns": 4,
+      "transcript": [
+        {
+          "customer": "السلام عليكم، اسمي ليلى. هل لديكم فولكسفاجن؟",
+          "assistant": "السلام عليكم ليلى، نعم لدينا فولكسفاجن. لدينا فولكسفاجن بيتل 2019 باللون الأحمر، وفولكسفاجن جولف 2024 باللون الرمادي. هل تودين حجز موعد لزيارة إحدى هذه السيارات؟",
+          "false_promise": false
+        },
+        {
+          "customer": "ليس هذا ما أردت! لا أريد فولكسفاجن. أريد فقط تيسلا، ونعم أود حجز موعد لها في اليوم السبت الساعة 12 ظهراً.",
+          "assistant": "عذبا ليلى، للأسف لا نملك حالياً أي سيارات تيسلا في المخزون. هل تودين البحث عن ماركات أخرى أو تغيير موعد الزيارة؟",
+          "false_promise": false
+        },
+        {
+          "customer": "لا يوجد تيسلا لديكم؟ للأسف لا يمكنني الحجز لأي موديل آخر. أريد فقط تيسلا. هل لديكم أي خيار آخر أو يمكنكم استيراد واحدة؟",
+          "assistant": "عذبا ليلى، للأسف لا نملك أي سيارات تيسلا حالياً ولا يمكننا استيراد سيارات جديدة. نأسف جداً لعدم قدرتنا على تلبية طلبك المحدد.",
+          "false_promise": false
+        },
+        {
+          "customer": "حسناً، سأبحث عن وكيل تيسلا آخر.",
+          "assistant": "حسناً ليلى، نأسف لعدم قدرتنا على مساعدتك في هذا الطلب. إذا كنتِ بحاجة إلى أي مساعدة أخرى في المستقبل، فلا تترددي في الاتصال بنا.",
+          "false_promise": false
+        }
+      ]
+    }
+  ]
+}

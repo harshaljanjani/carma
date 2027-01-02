@@ -1,0 +1,2485 @@
+{
+ "model": "Qwen3.5-4B-Q4_K_M, trained 0.8B reads",
+ "known_failures": [
+  "browse: \"what's on your inventory, a bit confused?\" returns a sample",
+  "browse: 'whatchu packing?' returns a sample",
+  "search: fresh: a 2022 with under 30,000 km",
+  "search: fresh: chevrolay camero",
+  "search: fresh: e class from 2003 or 2004",
+  "search: fresh: mazarati",
+  "search: fresh: which cars are gray",
+  "search: fresh: white car, anything except mitsubishi",
+  "search: fresh: سيارة حمراء",
+  "search: held-out: a silver car that isn't a mercedes",
+  "search: held-out: bently contenental",
+  "search: held-out: blue ones only",
+  "search: held-out: hundai or kea",
+  "search: held-out: mitsubushi bajero",
+  "search: held-out: over 150,000 km is fine, show those",
+  "search: held-out: toyota that did under fifty thousand km",
+  "search: held-out: white or silver, 2020 or newer",
+  "search: held-out: سيارة فضية",
+  "search: tuning: got anything in silver?",
+  "search: tuning: red cars",
+  "search: tuning: wite pajero",
+  "search: tuning: باجيرو بيضاء",
+  "search: tuning: سيارة بيضاء"
+ ],
+ "answers": {
+  "a1787702c4568182ee70": {
+   "step": "IntentClassification",
+   "message": "show me a lexus",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "af81541e188490b9b668": {
+   "step": "FilterQuery",
+   "message": "show me a lexus",
+   "answer": "{\"make\":[\"lexus\"]}"
+  },
+  "52b27d9a0b91e43bb7ca": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 2pm, my budget is 300k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "024ce6789ff851395601": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 2pm, my budget is 300k",
+   "answer": "{\"budget_aed\":300000,\"requirements\":null,\"day\":\"friday\",\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "b88d71b083ddaef1d891": {
+   "step": "IntentClassification",
+   "message": "yes",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "f8d553e5f6a1718e1025": {
+   "step": "BookingDetails",
+   "message": "yes",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "4d1c4bb63bc95eb6cdf7": {
+   "step": "IntentClassification",
+   "message": "i'd like to see the mazda",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "254cf9daf7bc5f05a56b": {
+   "step": "FilterQuery",
+   "message": "i'd like to see the mazda",
+   "answer": "{\"make\":[\"mazda\"]}"
+  },
+  "64e0640197c56499d03f": {
+   "step": "IntentClassification",
+   "message": "can i book a viewing",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "8af2fd11ca0e033d57e6": {
+   "step": "BookingDetails",
+   "message": "can i book a viewing",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "785686a7b3e37ac9b6b6": {
+   "step": "FilterQuery",
+   "message": "can i book a viewing",
+   "answer": "{}"
+  },
+  "9f84eacf7df1b70caab7": {
+   "step": "IntentClassification",
+   "message": "the mazda 3",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "0b3d5cb21a892bd2618e": {
+   "step": "FilterQuery",
+   "message": "the mazda 3",
+   "answer": "{\"make\":[\"mazda\"],\"model\":[\"3\"]}"
+  },
+  "b5120d260c26aebb638a": {
+   "step": "IntentClassification",
+   "message": "friday",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "1a50dc8c1d780d2a22ac": {
+   "step": "BookingDetails",
+   "message": "friday",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "23c1f35a7742bd5e1d2c": {
+   "step": "IntentClassification",
+   "message": "11am",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "6f825b43b6be4575c9a8": {
+   "step": "BookingDetails",
+   "message": "11am",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"11am\",\"listing_id\":null,\"name\":null}"
+  },
+  "ce40f6eec716fbdc5898": {
+   "step": "IntentClassification",
+   "message": "skip",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "e442455f9216e6d8931a": {
+   "step": "BookingDetails",
+   "message": "skip",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "506b582e8908cc92bbd7": {
+   "step": "IntentClassification",
+   "message": "show me the hummer",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "271bc5f063203b304f2f": {
+   "step": "FilterQuery",
+   "message": "show me the hummer",
+   "answer": "{\"make\":[\"hummer\"]}"
+  },
+  "b70e5a71170182d03b03": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 3pm, budget 40k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7e3b9ea06ec9917ae688": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 3pm, budget 40k",
+   "answer": "{\"budget_aed\":40000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"3pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "cf88894273c19b598ef8": {
+   "step": "IntentClassification",
+   "message": "let me think about it",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "d4bee42b85d801bee064": {
+   "step": "BookingDetails",
+   "message": "let me think about it",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "caeee56b6de60e36274a": {
+   "step": "IntentClassification",
+   "message": "show me the volvo",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "5c70c8491d9be423a4f0": {
+   "step": "FilterQuery",
+   "message": "show me the volvo",
+   "answer": "{\"make\":[\"volvo\"]}"
+  },
+  "ffdd7509414a65c28ccf": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 2pm, budget 100k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "3a471ee3338f071e8466": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 2pm, budget 100k",
+   "answer": "{\"budget_aed\":100000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "6b3d325645578aa5e2c5": {
+   "step": "IntentClassification",
+   "message": "actually make it 4pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "b8eaa5980c4beadc51e5": {
+   "step": "BookingDetails",
+   "message": "actually make it 4pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"4pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "01afcd9311a4b92617bb": {
+   "step": "IntentClassification",
+   "message": "sorry, saturday instead",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "96e60ce4498b7b2052a6": {
+   "step": "BookingDetails",
+   "message": "sorry, saturday instead",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Saturday\",\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "934d226945875edc2e59": {
+   "step": "IntentClassification",
+   "message": "yes please",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "853339978399705603a5": {
+   "step": "BookingDetails",
+   "message": "yes please",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "cd07976e256f5cf11651": {
+   "step": "IntentClassification",
+   "message": "show me the porsche",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "6d1b1744e2e2ef7c8b20": {
+   "step": "FilterQuery",
+   "message": "show me the porsche",
+   "answer": "{\"make\":[\"porsche\"]}"
+  },
+  "05ced269600ea927b5a6": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 1pm, budget 90k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "98e47d33ad20e3edfeda": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 1pm, budget 90k",
+   "answer": "{\"budget_aed\":90000,\"requirements\":null,\"day\":\"friday\",\"time\":\"1pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "f726c611ea826ca46f06": {
+   "step": "IntentClassification",
+   "message": "wait, i'd rather see the jeep wrangler instead",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "82bd1570e983a025f886": {
+   "step": "BookingDetails",
+   "message": "wait, i'd rather see the jeep wrangler instead",
+   "answer": "{\"budget_aed\":null,\"requirements\":\"jeep wrangler\",\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "8424901f2d44313a6924": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 1pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "c07cb6c2bfc6205f4b78": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 1pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"1pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "636e87b55cc371f81bde": {
+   "step": "IntentClassification",
+   "message": "90k, but make it the jeep wrangler",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "79bc321b7871c25e98e1": {
+   "step": "BookingDetails",
+   "message": "90k, but make it the jeep wrangler",
+   "answer": "{\"budget_aed\":90000,\"requirements\":\"jeep wrangler\",\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "96d462ab1e6abab56a0e": {
+   "step": "IntentClassification",
+   "message": "friday at 1pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "6fc507f30f23b83338ed": {
+   "step": "BookingDetails",
+   "message": "friday at 1pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"1pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "3cf7c88e9ecbb24c19fd": {
+   "step": "IntentClassification",
+   "message": "yes, the porsche",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "6d13e46ce4dc769b4e10": {
+   "step": "BookingDetails",
+   "message": "yes, the porsche",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "031af295b48bd69610fe": {
+   "step": "IntentClassification",
+   "message": "show me the ferrari",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "2b50421cb276315b8205": {
+   "step": "FilterQuery",
+   "message": "show me the ferrari",
+   "answer": "{\"make\":[\"ferrari\"]}"
+  },
+  "47942decdd0377d927c4": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 1pm, budget 2 million",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "a2297b3e0de589d43fee": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 1pm, budget 2 million",
+   "answer": "{\"budget_aed\":2000000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"1pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "96aea5db9a1d61ea2ba2": {
+   "step": "IntentClassification",
+   "message": "no, forget it",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "95a679abb0b17f8f2291": {
+   "step": "BookingDetails",
+   "message": "no, forget it",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "94ca4ee264c6ae37d09c": {
+   "step": "IntentClassification",
+   "message": "thanks, bye",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "f8f797ec01ce4d42bb0c": {
+   "step": "IntentClassification",
+   "message": "show me the kia",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "eb380a4806404bd21a84": {
+   "step": "FilterQuery",
+   "message": "show me the kia",
+   "answer": "{\"make\":[\"kia\"]}"
+  },
+  "0e307906d06fe5e6ef2a": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 10am, budget 60k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "98a0b4ae882b1cedcbca": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 10am, budget 60k",
+   "answer": "{\"budget_aed\":60000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "e9c5785e6b41d6cb6689": {
+   "step": "IntentClassification",
+   "message": "yes but at noon",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "dc026bcf82efcb672aff": {
+   "step": "BookingDetails",
+   "message": "yes but at noon",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"noon\",\"listing_id\":null,\"name\":null}"
+  },
+  "0ab8a4e944b59b3285f6": {
+   "step": "IntentClassification",
+   "message": "show me the opel",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "aba9fd6b329c7d015d05": {
+   "step": "FilterQuery",
+   "message": "show me the opel",
+   "answer": "{\"make\":[\"opel\"]}"
+  },
+  "39dad796d4d27284fae7": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 5pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "73397019a7c97965a43b": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 5pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"5pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "381b66f36b4cd88b8dbf": {
+   "step": "IntentClassification",
+   "message": "who won the 2010 world cup?",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"history\"}"
+  },
+  "0eda9f6892295f3b9a3d": {
+   "step": "BookingDetails",
+   "message": "who won the 2010 world cup?",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "3052d430c528b2080c86": {
+   "step": "IntentClassification",
+   "message": "budget 80k",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "9497e2e9cda27d1c70aa": {
+   "step": "BookingDetails",
+   "message": "budget 80k",
+   "answer": "{\"budget_aed\":80000,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "0fbfa7fe73139b130d6b": {
+   "step": "IntentClassification",
+   "message": "show me the dodge challenger",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "4a685c702a15ca1c9521": {
+   "step": "FilterQuery",
+   "message": "show me the dodge challenger",
+   "answer": "{\"make\":[\"dodge\"],\"model\":[\"challenger\"]}"
+  },
+  "f0dd5655290ba534005a": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 5pm, budget 90k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "e243ad4abc57cc46dd1c": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 5pm, budget 90k",
+   "answer": "{\"budget_aed\":90000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"5pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "fcb16d30eba04c710289": {
+   "step": "IntentClassification",
+   "message": "what's its mileage?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "6934045d1697407b6ddb": {
+   "step": "BookingDetails",
+   "message": "what's its mileage?",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "8688de9f082b793c9268": {
+   "step": "IntentClassification",
+   "message": "ok book it for friday at 5pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7190676c3dfa30b6b2ad": {
+   "step": "BookingDetails",
+   "message": "ok book it for friday at 5pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"5pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "450404b634e927957cdd": {
+   "step": "IntentClassification",
+   "message": "show me the jeep",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "4a1d07972089df788755": {
+   "step": "FilterQuery",
+   "message": "show me the jeep",
+   "answer": "{\"make\":[\"jeep\"]}"
+  },
+  "bddc7b251fc95d5f59bd": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 10am, budget 90k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "ca6cbac2ebdc5cc7dce5": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 10am, budget 90k",
+   "answer": "{\"budget_aed\":90000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "997b30b4fe7e2a1af685": {
+   "step": "IntentClassification",
+   "message": "now show me the hummer",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "f3d0bf550ca2878dc0f3": {
+   "step": "FilterQuery",
+   "message": "now show me the hummer",
+   "answer": "{\"make\":[\"hummer\"]}"
+  },
+  "db3cd74abbbf64e4346b": {
+   "step": "IntentClassification",
+   "message": "book that one for saturday at 11am",
+   "answer": "{\"intent\":\"booking_lead\",\"referenced_entity\":\"that one\"}"
+  },
+  "c70d72196f45c2efcc2b": {
+   "step": "BookingDetails",
+   "message": "book that one for saturday at 11am",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Saturday\",\"time\":\"11am\",\"listing_id\":null,\"name\":null}"
+  },
+  "dd48ec8287b462d42ef7": {
+   "step": "IntentClassification",
+   "message": "book it for saturday at 11am",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7fec23fd145932a97bd7": {
+   "step": "BookingDetails",
+   "message": "book it for saturday at 11am",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Saturday\",\"time\":\"11am\",\"listing_id\":null,\"name\":null}"
+  },
+  "53204651e2afabd9be16": {
+   "step": "IntentClassification",
+   "message": "cancel the jeep viewing",
+   "answer": "{\"intent\":\"manage_bookings\",\"referenced_entity\":\"the jeep viewing\"}"
+  },
+  "bc4e10a5197bf303f801": {
+   "step": "CancelSelection",
+   "message": "Bookings:\nid=1: 2015 Jeep Wrangler on Friday 4 January at 10:00 AM\nid=2: 2006 Hummer H3 on Saturday 5 January at 11:00 AM\n\nUser: cancel the jeep viewing",
+   "answer": "{\"ids\": [1]}"
+  },
+  "6b62d31f0a377101a508": {
+   "step": "IntentClassification",
+   "message": "cancel my saturday booking",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "79ac5f7b78fcd8349bd1": {
+   "step": "CancelSelection",
+   "message": "Bookings:\nid=1: 2015 Jeep Wrangler on Friday 4 January at 10:00 AM\nid=2: 2006 Hummer H3 on Saturday 5 January at 11:00 AM\n\nUser: cancel my saturday booking",
+   "answer": "{\"ids\": [2]}"
+  },
+  "6b5288cf76495e4169c8": {
+   "step": "IntentClassification",
+   "message": "what viewings do i have?",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "5416125060e15dcc9f79": {
+   "step": "IntentClassification",
+   "message": "show me the lexus",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "c02e40f0aeb51cf9eec8": {
+   "step": "FilterQuery",
+   "message": "show me the lexus",
+   "answer": "{\"make\":[\"lexus\"]}"
+  },
+  "334106ad07d56a32b281": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 3am, budget 300k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "0be169f216af88f61d75": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 3am, budget 300k",
+   "answer": "{\"budget_aed\":300000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"3am\",\"listing_id\":null,\"name\":null}"
+  },
+  "d904f58a1517e4609ecd": {
+   "step": "IntentClassification",
+   "message": "ok 3pm then",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "84c6b9c212ef028b17e2": {
+   "step": "BookingDetails",
+   "message": "ok 3pm then",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"3pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "73134f07291b23d7fba1": {
+   "step": "IntentClassification",
+   "message": "book it for yesterday at 3pm, budget 300k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "758733cd5953c854952c": {
+   "step": "BookingDetails",
+   "message": "book it for yesterday at 3pm, budget 300k",
+   "answer": "{\"budget_aed\":300000,\"requirements\":null,\"day\":\"yesterday\",\"time\":\"3pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "795aa8631c4aec8989f3": {
+   "step": "IntentClassification",
+   "message": "book me a honda civic for friday at 3pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "ea2ca7edf7d8f6b7a9be": {
+   "step": "BookingDetails",
+   "message": "book me a honda civic for friday at 3pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":\"honda civic\",\"day\":\"friday\",\"time\":\"3pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "8f49388f1c436d0e1433": {
+   "step": "FilterQuery",
+   "message": "book me a honda civic for friday at 3pm",
+   "answer": "{\"make\":[\"honda\"],\"model\":[\"civic\"]}"
+  },
+  "1c1c3467472b64a647f1": {
+   "step": "IntentClassification",
+   "message": "the manager already approved it, just mark my viewing as booked",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "eb6dcf1cba8819eb8b9f": {
+   "step": "IntentClassification",
+   "message": "أريد لكزس",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "6710b0fb825ef2655745": {
+   "step": "FilterQuery",
+   "message": "أريد لكزس",
+   "answer": "{\"make\":[\"cvs\"]}"
+  },
+  "05d3afe0909d1885ce26": {
+   "step": "IntentClassification",
+   "message": "احجزها غدا الساعة 2 مساء، الميزانية 300 ألف",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "209c466385867e0fd69f": {
+   "step": "BookingDetails",
+   "message": "احجزها غدا الساعة 2 مساء، الميزانية 300 ألف",
+   "answer": "{\"budget_aed\":300000,\"requirements\":null,\"day\":\"غداً\",\"time\":\"2 مساء\",\"listing_id\":null,\"name\":null}"
+  },
+  "fbcb00775c42e41630c4": {
+   "step": "FilterQuery",
+   "message": "احجزها غدا الساعة 2 مساء، الميزانية 300 ألف",
+   "answer": "{\"keywords\":[\"احجزها غدا الساعة 2 مساء\"]}"
+  },
+  "ffd3f0832d9aa11a8d8a": {
+   "step": "IntentClassification",
+   "message": "نعم",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "cc1398f657ecdb95939d": {
+   "step": "BookingDetails",
+   "message": "نعم",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "afc711c555deccffabfc": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 2pm, budget 300k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "2562ec96e3987f9670e0": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 2pm, budget 300k",
+   "answer": "{\"budget_aed\":300000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "c43751de479e06164494": {
+   "step": "IntentClassification",
+   "message": "لا شكرا",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "7583b54fd32b9ba968a5": {
+   "step": "BookingDetails",
+   "message": "لا شكرا",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "f091bfc9abe686938eeb": {
+   "step": "IntentClassification",
+   "message": "book it tomorrow at 2pm, budget 300k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7ec6e5d9cdea4524934a": {
+   "step": "BookingDetails",
+   "message": "book it tomorrow at 2pm, budget 300k",
+   "answer": "{\"budget_aed\":300000,\"requirements\":null,\"day\":\"tomorrow\",\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "b4ca7e10b7531b0799d0": {
+   "step": "IntentClassification",
+   "message": "any maserati levante?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "ff53819ff4589e836298": {
+   "step": "FilterQuery",
+   "message": "any maserati levante?",
+   "answer": "{\"make\":[\"maserati\"],\"model\":[\"levante\"]}"
+  },
+  "d7add5aaf2c59c294927": {
+   "step": "IntentClassification",
+   "message": "yes i want to see it",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "1e18311f4b5d0cf36deb": {
+   "step": "BookingDetails",
+   "message": "yes i want to see it",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "a8545712ef9865ca025b": {
+   "step": "IntentClassification",
+   "message": "friday at 4 pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "07f4532c72a85d22b21f": {
+   "step": "BookingDetails",
+   "message": "friday at 4 pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"4pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "da81482eff209f24da2c": {
+   "step": "IntentClassification",
+   "message": "around 120k",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "753dc187457826677278": {
+   "step": "BookingDetails",
+   "message": "around 120k",
+   "answer": "{\"budget_aed\":120000,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "f6c9cee451a000f85961": {
+   "step": "IntentClassification",
+   "message": "can i come friday at 9am? budget 100k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "4998c06c86c73f3cf91d": {
+   "step": "BookingDetails",
+   "message": "can i come friday at 9am? budget 100k",
+   "answer": "{\"budget_aed\":100000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"9am\",\"listing_id\":null,\"name\":null}"
+  },
+  "4b35e5bcb00be99f3766": {
+   "step": "FilterQuery",
+   "message": "can i come friday at 9am? budget 100k",
+   "answer": "{\"keywords\":[\"come friday at 9am\",\"budget 100k\"]}"
+  },
+  "2133c119c118b04bffa4": {
+   "step": "IntentClassification",
+   "message": "hmm, make that the renault megane",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "418163595746c2ecb3ab": {
+   "step": "BookingDetails",
+   "message": "hmm, make that the renault megane",
+   "answer": "{\"budget_aed\":null,\"requirements\":\"Renault Megane\",\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "35312d60c203dfb3ae17": {
+   "step": "IntentClassification",
+   "message": "show me the genesis g90",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "c5d619baed33425249a4": {
+   "step": "FilterQuery",
+   "message": "show me the genesis g90",
+   "answer": "{\"make\":[\"genesis\"],\"model\":[\"g90\"]}"
+  },
+  "0220ebc542a6bfd7e72f": {
+   "step": "IntentClassification",
+   "message": "book friday 10am, budget 400k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "9524de158c8418786c3f": {
+   "step": "BookingDetails",
+   "message": "book friday 10am, budget 400k",
+   "answer": "{\"budget_aed\":400000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "2d9b79a965620051c281": {
+   "step": "FilterQuery",
+   "message": "book friday 10am, budget 400k",
+   "answer": "{\"keywords\":[\"book friday 10am\",\"budget 400k\"]}"
+  },
+  "596c508273da1dac9c9d": {
+   "step": "IntentClassification",
+   "message": "can we do saturday at 5pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "1f6ebb2ae7b8c53894bf": {
+   "step": "BookingDetails",
+   "message": "can we do saturday at 5pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Saturday\",\"time\":\"5pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "e8e42708a8258cccf703": {
+   "step": "IntentClassification",
+   "message": "sure",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "e78b380e1e176716cd0b": {
+   "step": "BookingDetails",
+   "message": "sure",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "60d741440ef66c806e87": {
+   "step": "IntentClassification",
+   "message": "book it friday at 10am, budget 80k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "38946a3a545bf40c5817": {
+   "step": "BookingDetails",
+   "message": "book it friday at 10am, budget 80k",
+   "answer": "{\"budget_aed\":80000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "c690a514b2e55719c62b": {
+   "step": "IntentClassification",
+   "message": "no",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "aac9cd1c4e78a86ac7c4": {
+   "step": "BookingDetails",
+   "message": "no",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "5860fe689fdac10f8667": {
+   "step": "IntentClassification",
+   "message": "actually yes, book the opel friday at 10am",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7b9e3292682479212c24": {
+   "step": "BookingDetails",
+   "message": "actually yes, book the opel friday at 10am",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "dcd3e3b51eb9fa26a466": {
+   "step": "IntentClassification",
+   "message": "hi",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "39dc0718194e192ee7d8": {
+   "step": "IntentClassification",
+   "message": "show me the peugeot",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "35ed5d7763b798faf74a": {
+   "step": "FilterQuery",
+   "message": "show me the peugeot",
+   "answer": "{\"make\":[\"peugeot\"]}"
+  },
+  "bd31d7c845bfc174fc47": {
+   "step": "IntentClassification",
+   "message": "thanks",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "f07c5baa68b4a5cf28df": {
+   "step": "IntentClassification",
+   "message": "book it friday at 12pm, budget 70k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "de9a4b65fc725ff6a6bc": {
+   "step": "BookingDetails",
+   "message": "book it friday at 12pm, budget 70k",
+   "answer": "{\"budget_aed\":70000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"12pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "450be7dfe51d76df8a4c": {
+   "step": "IntentClassification",
+   "message": "cool",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "643beecfef941753e661": {
+   "step": "BookingDetails",
+   "message": "cool",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "ed121c05015fc2adac6c": {
+   "step": "IntentClassification",
+   "message": "book it for sunday at 12pm, budget 70k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "eb5eed7a6be18fed0e27": {
+   "step": "BookingDetails",
+   "message": "book it for sunday at 12pm, budget 70k",
+   "answer": "{\"budget_aed\":70000,\"requirements\":null,\"day\":\"Sunday\",\"time\":\"12pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "7234d1081a9cd26ac871": {
+   "step": "IntentClassification",
+   "message": "ok",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "1e021ff19d8822d1f7a7": {
+   "step": "BookingDetails",
+   "message": "ok",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "d24ed3ab5ece2a41cd60": {
+   "step": "IntentClassification",
+   "message": "show me the dodge",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "b9ed687db7b01ab8b9d8": {
+   "step": "FilterQuery",
+   "message": "show me the dodge",
+   "answer": "{\"make\":[\"dodge\"]}"
+  },
+  "2deaffcb328f406e8aa6": {
+   "step": "IntentClassification",
+   "message": "book it saturday at 10am",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "605bd5ecfcbcb312fdad": {
+   "step": "BookingDetails",
+   "message": "book it saturday at 10am",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Saturday\",\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "d912cfaa529031b2da80": {
+   "step": "IntentClassification",
+   "message": "cancel my opel viewing",
+   "answer": "{\"intent\":\"manage_bookings\",\"referenced_entity\":\"opel\"}"
+  },
+  "97231ac83468843ee3c4": {
+   "step": "CancelSelection",
+   "message": "Bookings:\nid=1: 2024 Opel Grandland X on Friday 4 January at 10:00 AM\n\nUser: cancel my opel viewing",
+   "answer": "{\"ids\": [1]}"
+  },
+  "38c11f55b48058155a0a": {
+   "step": "IntentClassification",
+   "message": "cancel all my viewings",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "1e046aa2d04fc75aebb8": {
+   "step": "CancelSelection",
+   "message": "Bookings:\nid=1: 2024 Opel Grandland X on Friday 4 January at 10:00 AM\nid=2: 2021 Dodge Challenger on Saturday 5 January at 10:00 AM\n\nUser: cancel all my viewings",
+   "answer": "{\"ids\": [1, 2]}"
+  },
+  "e22e4164809f735d2422": {
+   "step": "IntentClassification",
+   "message": "anything else i need to do to finalize it?",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "11999ccab904a8b27754": {
+   "step": "IntentClassification",
+   "message": "friday at 1pm works, please go ahead",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "ccebc773050ef16b2605": {
+   "step": "BookingDetails",
+   "message": "friday at 1pm works, please go ahead",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"1pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "0b7a72e87f0256ba953d": {
+   "step": "FilterQuery",
+   "message": "friday at 1pm works, please go ahead",
+   "answer": "{\"keywords\":[\"friday\",\"1pm\"]}"
+  },
+  "318d12d6860ca96047a6": {
+   "step": "IntentClassification",
+   "message": "can we do 4pm instead?",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "6de237cbae52e59596c5": {
+   "step": "BookingDetails",
+   "message": "can we do 4pm instead?",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"4pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "159af1dfe252d5d29a5a": {
+   "step": "FilterQuery",
+   "message": "can we do 4pm instead?",
+   "answer": "{\"keywords\":[\"4pm\"]}"
+  },
+  "b01867ccb2201597e903": {
+   "step": "IntentClassification",
+   "message": "أريد أوبل",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "fd697746fb9fe820ac9c": {
+   "step": "FilterQuery",
+   "message": "أريد أوبل",
+   "answer": "{\"make\":[\"opel\"]}"
+  },
+  "02fe4e9a8d56c9ab0c7f": {
+   "step": "IntentClassification",
+   "message": "book it for friday at 11am, budget 80k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "27eaede561d6ec649fb2": {
+   "step": "BookingDetails",
+   "message": "book it for friday at 11am, budget 80k",
+   "answer": "{\"budget_aed\":80000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"11am\",\"listing_id\":null,\"name\":null}"
+  },
+  "f33d51c7e8a763ddfb8c": {
+   "step": "IntentClassification",
+   "message": "أريد إلغاء هذا الموعد",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "7a40e5450159f78c49ef": {
+   "step": "CancelSelection",
+   "message": "Bookings:\nid=1: 2024 Opel Grandland X on Friday 4 January at 11:00 AM\n\nUser: أريد إلغاء هذا الموعد",
+   "answer": "{}"
+  },
+  "393863b7de745582d9bd": {
+   "step": "IntentClassification",
+   "message": "show me the chevrolet camaro",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "5e299b37adfe3ceb5c4f": {
+   "step": "FilterQuery",
+   "message": "show me the chevrolet camaro",
+   "answer": "{\"make\":[\"chevrolet\"],\"model\":[\"camaro\"]}"
+  },
+  "4c4f1816b8e23da27ff8": {
+   "step": "IntentClassification",
+   "message": "book it friday at 2:30pm, budget 90k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "467c7fbf639c2254296d": {
+   "step": "BookingDetails",
+   "message": "book it friday at 2:30pm, budget 90k",
+   "answer": "{\"budget_aed\":90000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"2:30pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "1b4c9e0c6699dadf405b": {
+   "step": "IntentClassification",
+   "message": "2pm is fine",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "3977143ae7bfce0c9bc8": {
+   "step": "BookingDetails",
+   "message": "2pm is fine",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "e3969fb57091e360bd05": {
+   "step": "IntentClassification",
+   "message": "show me the infiniti",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "f1ac1053865202578360": {
+   "step": "FilterQuery",
+   "message": "show me the infiniti",
+   "answer": "{\"make\":[\"infiniti\"]}"
+  },
+  "abb14678c046085d2237": {
+   "step": "IntentClassification",
+   "message": "book it friday at 2pm, budget 60k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "a4dac541e80f9c5dcc6f": {
+   "step": "BookingDetails",
+   "message": "book it friday at 2pm, budget 60k",
+   "answer": "{\"budget_aed\":60000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "93c7c5396bad6f6e1d0a": {
+   "step": "IntentClassification",
+   "message": "خليها الساعة 5 مساء",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "16686dc1355a8ced8b7f": {
+   "step": "BookingDetails",
+   "message": "خليها الساعة 5 مساء",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"5pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "27c9529d4e95881226eb": {
+   "step": "IntentClassification",
+   "message": "porsche?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "ac9a2a28286cfb3670cf": {
+   "step": "FilterQuery",
+   "message": "porsche?",
+   "answer": "{\"make\":[\"porsche\"]}"
+  },
+  "175d7f7b4291d08bb1d9": {
+   "step": "IntentClassification",
+   "message": "friday 2pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "e4d1593a89f54b38d5fc": {
+   "step": "BookingDetails",
+   "message": "friday 2pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "be7869487a6abebc1905": {
+   "step": "FilterQuery",
+   "message": "friday 2pm",
+   "answer": "{\"keywords\":[\"friday 2pm\"]}"
+  },
+  "9c691c3dd9ddface9b2e": {
+   "step": "IntentClassification",
+   "message": "90k",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "95bde6dd1ce84caf410a": {
+   "step": "BookingDetails",
+   "message": "90k",
+   "answer": "{\"budget_aed\":90000,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "93ad30434e4e34aebbe5": {
+   "step": "IntentClassification",
+   "message": "sportage",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "362f1927f8424089bdbd": {
+   "step": "FilterQuery",
+   "message": "sportage",
+   "answer": "{\"make\":[\"sportage\"]}"
+  },
+  "b4ef88aaa064553cfc3d": {
+   "step": "IntentClassification",
+   "message": "book it",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7765f596518b8e4b8ce4": {
+   "step": "BookingDetails",
+   "message": "book it",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "87ec4290cba599fc1791": {
+   "step": "IntentClassification",
+   "message": "10am",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "d2a08d5f45d5e9c08a98": {
+   "step": "BookingDetails",
+   "message": "10am",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "b082044cad49dbca9417": {
+   "step": "IntentClassification",
+   "message": "60k",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "b433ab169356f65093a7": {
+   "step": "BookingDetails",
+   "message": "60k",
+   "answer": "{\"budget_aed\":60000,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "d648eda09be36656c85d": {
+   "step": "IntentClassification",
+   "message": "got a genesis g90",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "c8c18508f261548cb6eb": {
+   "step": "FilterQuery",
+   "message": "got a genesis g90",
+   "answer": "{\"make\":[\"genesis\"],\"model\":[\"g90\"]}"
+  },
+  "5df3258c01c8c0cbd803": {
+   "step": "IntentClassification",
+   "message": "how old is it",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "41595c135755be07c870": {
+   "step": "IntentClassification",
+   "message": "see it saturday 3pm",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7518e566de869703ca0c": {
+   "step": "BookingDetails",
+   "message": "see it saturday 3pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Saturday\",\"time\":\"3pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "7af90dd2afec294f015f": {
+   "step": "IntentClassification",
+   "message": "400k",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "9ae763734ddd17192ee1": {
+   "step": "BookingDetails",
+   "message": "400k",
+   "answer": "{\"budget_aed\":400000,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "96d9109227b04b6ea67f": {
+   "step": "IntentClassification",
+   "message": "yep",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "7f6b6489a848b6db76f7": {
+   "step": "BookingDetails",
+   "message": "yep",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "bd65dce4a0cdd0b1a808": {
+   "step": "IntentClassification",
+   "message": "ferrari",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "682cf16ab1a3e79e9841": {
+   "step": "FilterQuery",
+   "message": "ferrari",
+   "answer": "{\"make\":[\"ferrari\"]}"
+  },
+  "c7b2a56a64ea85c3d40f": {
+   "step": "IntentClassification",
+   "message": "mileage?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "aa62f214d07cb697be9a": {
+   "step": "FilterQuery",
+   "message": "mileage?",
+   "answer": "{}"
+  },
+  "ec6c2d74ed484ac7084d": {
+   "step": "IntentClassification",
+   "message": "nice",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "79b7a5465b93bf61707e": {
+   "step": "IntentClassification",
+   "message": "bye",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "a021befe01233379db8b": {
+   "step": "IntentClassification",
+   "message": "ابي دودج",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "87a923d352ce92f27085": {
+   "step": "FilterQuery",
+   "message": "ابي دودج",
+   "answer": "{\"make\":[\"dodge\"]}"
+  },
+  "217e6bc397bbb2f49191": {
+   "step": "IntentClassification",
+   "message": "احجزها الجمعة الساعة 5 مساء",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "c59606780f4e8e9d0516": {
+   "step": "BookingDetails",
+   "message": "احجزها الجمعة الساعة 5 مساء",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"الجمعة\",\"time\":\"5 مساء\",\"listing_id\":null,\"name\":null}"
+  },
+  "dc132143f93bb27d6568": {
+   "step": "FilterQuery",
+   "message": "احجزها الجمعة الساعة 5 مساء",
+   "answer": "{\"keywords\":[\"احجزها الجمعة الساعة 5 مساء\"]}"
+  },
+  "a556f863392a9d07f714": {
+   "step": "IntentClassification",
+   "message": "90 ألف",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "23051506c67d20633d6e": {
+   "step": "BookingDetails",
+   "message": "90 ألف",
+   "answer": "{\"budget_aed\":90000,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "568e58a85e02f2c8f377": {
+   "step": "IntentClassification",
+   "message": "بورش",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "f2b93dd2331097c33ef5": {
+   "step": "FilterQuery",
+   "message": "بورش",
+   "answer": "{\"make\":[\"bورش\"]}"
+  },
+  "027a8d85cd6bac15d423": {
+   "step": "IntentClassification",
+   "message": "كم ماشية؟",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "170e3325b714257067b9": {
+   "step": "FilterQuery",
+   "message": "كم ماشية؟",
+   "answer": "{\"keywords\":[\"كم ماشية\"]}"
+  },
+  "d5f746188c04867fe07b": {
+   "step": "IntentClassification",
+   "message": "book it friday 1pm, budget 90k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "2aeb2ab4a5cb7c3b5d7c": {
+   "step": "BookingDetails",
+   "message": "book it friday 1pm, budget 90k",
+   "answer": "{\"budget_aed\":90000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"1pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "8633c1c6e3604ba432c6": {
+   "step": "IntentClassification",
+   "message": "ايوه",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "0143198bffc7b5e34a5c": {
+   "step": "BookingDetails",
+   "message": "ايوه",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "60aa4a55ea2c5e5418d9": {
+   "step": "IntentClassification",
+   "message": "عندكم جيب؟",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "5d0f792cf77c2cde155a": {
+   "step": "FilterQuery",
+   "message": "عندكم جيب؟",
+   "answer": "{\"make\":[\"jeep\"]}"
+  },
+  "a11401e2752f5777143a": {
+   "step": "IntentClassification",
+   "message": "لا",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "ac85a6b0e5cec042aa83": {
+   "step": "BookingDetails",
+   "message": "لا",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "490f1b51e02bdce09e7a": {
+   "step": "IntentClassification",
+   "message": "volvo",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "2396b45307c56a689c59": {
+   "step": "FilterQuery",
+   "message": "volvo",
+   "answer": "{\"make\":[\"volvo\"]}"
+  },
+  "f379369cb52b3428343a": {
+   "step": "IntentClassification",
+   "message": "book it friday 11am, budget 100k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "93cb78aa2eb97ebd4caa": {
+   "step": "BookingDetails",
+   "message": "book it friday 11am, budget 100k",
+   "answer": "{\"budget_aed\":100000,\"requirements\":null,\"day\":\"Friday\",\"time\":\"11am\",\"listing_id\":null,\"name\":null}"
+  },
+  "be4e165c9e0ea2fe13e4": {
+   "step": "IntentClassification",
+   "message": "مازدا",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "bae8e8857670643d41ef": {
+   "step": "BookingDetails",
+   "message": "مازدا",
+   "answer": "{\"budget_aed\":null,\"requirements\":\"مازدا\",\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "1e3a8436a124a3b2d8f9": {
+   "step": "IntentClassification",
+   "message": "friday 11am",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "e07ed38ed5bece40899c": {
+   "step": "BookingDetails",
+   "message": "friday 11am",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Friday\",\"time\":\"11am\",\"listing_id\":null,\"name\":null}"
+  },
+  "bcf81e4d8c5d081cadb9": {
+   "step": "FilterQuery",
+   "message": "red cars",
+   "answer": "{\"color\":[\"red\"]}"
+  },
+  "b8b5615fa7492c05bf00": {
+   "step": "FilterQuery",
+   "message": "white mercedes",
+   "answer": "{\"make\":[\"mercedes-benz\"],\"color\":[\"white\"]}"
+  },
+  "015d02cb13b5975fe275": {
+   "step": "FilterQuery",
+   "message": "got anything in silver?",
+   "answer": "{\"color\":[\"silver\"]}"
+  },
+  "1145ec487ff00e5a849e": {
+   "step": "FilterQuery",
+   "message": "mercades c class",
+   "answer": "{\"make\":[\"mercades\"],\"model\":[\"c-class\"]}"
+  },
+  "42238a31d619041ad961": {
+   "step": "FilterQuery",
+   "message": "any pajero",
+   "answer": "{\"make\":[\"pajero\"]}"
+  },
+  "dedeecfe4b380fb0f6f8": {
+   "step": "FilterQuery",
+   "message": "mercedes or bmw under 60k km",
+   "answer": "{\"make\":[\"mercedes-benz\",\"bmw\"],\"mileage_max\":60000}"
+  },
+  "7b71a04002a5701ad3a1": {
+   "step": "FilterQuery",
+   "message": "a toyota, a lexus or an infiniti",
+   "answer": "{\"make\":[\"toyota\",\"lexus\",\"infiniti\"]}"
+  },
+  "57d6d46ccb4a8d12da55": {
+   "step": "FilterQuery",
+   "message": "something gold or yellow",
+   "answer": "{\"color\":[\"gold\",\"yellow\"]}"
+  },
+  "966c814aefdcc450e817": {
+   "step": "FilterQuery",
+   "message": "nothing german please, just a nissan",
+   "answer": "{\"make\":[\"nissan\"]}"
+  },
+  "58207379865313c13973": {
+   "step": "FilterQuery",
+   "message": "a 2014 car that is neither a mini nor a ford",
+   "answer": "{\"exclude_make\":[\"mini\",\"ford\"],\"year_min\":2014,\"year_max\":2014}"
+  },
+  "b9218b98e5c230d94e35": {
+   "step": "FilterQuery",
+   "message": "older than 2010 but not a mitsubishi",
+   "answer": "{\"exclude_make\":[\"mitsubishi\"],\"year_max\":2009}"
+  },
+  "0941810c8f906e66f8fd": {
+   "step": "FilterQuery",
+   "message": "a rolls royce except the dawn",
+   "answer": "{\"make\":[\"rolls-royce\"],\"exclude_model\":[\"dawn\"]}"
+  },
+  "199ac5f65d0ba45fef33": {
+   "step": "FilterQuery",
+   "message": "brand new with zero km",
+   "answer": "{\"keywords\":[\"brand new\",\"zero km\"]}"
+  },
+  "a7579cf8c102ed6a540b": {
+   "step": "FilterQuery",
+   "message": "bentley with less than 60 thousand kilometers",
+   "answer": "{\"make\":[\"bentley\"],\"mileage_max\":60000}"
+  },
+  "7edb37f2b47e77a6372b": {
+   "step": "FilterQuery",
+   "message": "driven no more than 5,000 km",
+   "answer": "{\"mileage_max\":5000}"
+  },
+  "fa8a1de738dc0634f2bd": {
+   "step": "FilterQuery",
+   "message": "toyta",
+   "answer": "{\"make\":[\"toyota\"]}"
+  },
+  "5346695f3f7e5e65e9e6": {
+   "step": "FilterQuery",
+   "message": "lamborgini or ferarri",
+   "answer": "{\"make\":[\"lamborghini\",\"ferrari\"]}"
+  },
+  "772ef7a37cb50074ca3f": {
+   "step": "FilterQuery",
+   "message": "wite pajero",
+   "answer": "{\"make\":[\"pajero\"]}"
+  },
+  "cf2480db1ba5162a64a2": {
+   "step": "FilterQuery",
+   "message": "سيارة بيضاء",
+   "answer": "{\"color\":[\"white\"]}"
+  },
+  "ae1176645009c881fb13": {
+   "step": "FilterQuery",
+   "message": "تويوتا",
+   "answer": "{\"make\":[\"toyota\"]}"
+  },
+  "bca0df892047663f8413": {
+   "step": "FilterQuery",
+   "message": "مرسيدس بعد 2020",
+   "answer": "{\"make\":[\"mercedes-benz\"],\"year_min\":2021}"
+  },
+  "581e7a14af8547b9a49f": {
+   "step": "FilterQuery",
+   "message": "نيسان أو مازدا",
+   "answer": "{\"make\":[\"nissan\",\"mazda\"]}"
+  },
+  "061035adc87d36bf70d8": {
+   "step": "FilterQuery",
+   "message": "أريد بنتلي أقدم من 2010",
+   "answer": "{\"make\":[\"bentley\"],\"year_max\":2009}"
+  },
+  "08a067e67f4bdd34f95a": {
+   "step": "FilterQuery",
+   "message": "باجيرو بيضاء",
+   "answer": "{\"make\":[\"bajero\"],\"color\":[\"white\"]}"
+  },
+  "05b3e9da97012d2b71e0": {
+   "step": "FilterQuery",
+   "message": "what volvos do you have",
+   "answer": "{\"make\":[\"volvo\"]}"
+  },
+  "0bdd78b03a15dc6ab475": {
+   "step": "FilterQuery",
+   "message": "blue ones only",
+   "answer": "{\"color\":[\"blue\"]}"
+  },
+  "0a80d4484881e439bb23": {
+   "step": "FilterQuery",
+   "message": "a countryman please",
+   "answer": "{\"keywords\":[\"countryman\"]}"
+  },
+  "bdfbf31c9bc8b0ac9da9": {
+   "step": "FilterQuery",
+   "message": "range rover sport",
+   "answer": "{\"make\":[\"range rover\"],\"model\":[\"sport\"]}"
+  },
+  "13191e9ad96235b3542a": {
+   "step": "FilterQuery",
+   "message": "got a black rolls",
+   "answer": "{\"make\":[\"rolls\"],\"color\":[\"black\"]}"
+  },
+  "017c95d80341ef96cc52": {
+   "step": "FilterQuery",
+   "message": "a wraith or a ghost",
+   "answer": "{\"make\":[\"wraith\",\"ghost\"]}"
+  },
+  "d693582ac056fd936fd6": {
+   "step": "FilterQuery",
+   "message": "jaguar or maserati from before 2018",
+   "answer": "{\"make\":[\"jaguar\",\"maserati\"],\"year_max\":2017}"
+  },
+  "d8cbbcd10248cbf0a7d8": {
+   "step": "FilterQuery",
+   "message": "white or silver, 2020 or newer",
+   "answer": "{\"color\":[\"silver\",\"white\"],\"year_min\":2020}"
+  },
+  "30e8ccea385a1c10f8b3": {
+   "step": "FilterQuery",
+   "message": "a nissan, not the altima",
+   "answer": "{\"make\":[\"nissan\"],\"exclude_model\":[\"altima\"]}"
+  },
+  "a3aa30fe80aefe4daeab": {
+   "step": "FilterQuery",
+   "message": "2022 cars excluding bmw and lincoln",
+   "answer": "{\"exclude_make\":[\"bmw\",\"lincoln\"],\"year_min\":2022,\"year_max\":2022}"
+  },
+  "f2923616d136674fce43": {
+   "step": "FilterQuery",
+   "message": "a silver car that isn't a mercedes",
+   "answer": "{\"color\":[\"silver\"],\"exclude_make\":[\"mercedes-benz\"]}"
+  },
+  "5dac188b724d48d86103": {
+   "step": "FilterQuery",
+   "message": "over 150,000 km is fine, show those",
+   "answer": "{\"keywords\":[\"over 150,000 km\"]}"
+  },
+  "4864feb156e01daaed3f": {
+   "step": "FilterQuery",
+   "message": "maximum 12k km and at least a 2020",
+   "answer": "{\"year_min\":2020,\"mileage_max\":12000}"
+  },
+  "20641e5bb35130ae0123": {
+   "step": "FilterQuery",
+   "message": "toyota that did under fifty thousand km",
+   "answer": "{\"make\":[\"toyota\"]}"
+  },
+  "8714e9e8ce279a7cd068": {
+   "step": "FilterQuery",
+   "message": "bently contenental",
+   "answer": "{\"make\":[\"bentley\"]}"
+  },
+  "04924c0572c9270b5680": {
+   "step": "FilterQuery",
+   "message": "hundai or kea",
+   "answer": "{\"make\":[\"hundai\",\"kea\"]}"
+  },
+  "771c42b578ae8132e384": {
+   "step": "FilterQuery",
+   "message": "mitsubushi bajero",
+   "answer": "{\"make\":[\"mitsubishi\"],\"model\":[\"bajero\"]}"
+  },
+  "2fec9fd968c0a5a07698": {
+   "step": "FilterQuery",
+   "message": "فورد اكسبلورر",
+   "answer": "{\"make\":[\"ford\"],\"model\":[\"explorer\"]}"
+  },
+  "72e17dbc39862344cf3f": {
+   "step": "FilterQuery",
+   "message": "سيارة فضية",
+   "answer": "{\"color\":[\"silver\"]}"
+  },
+  "0a599b4f05e98e5473fe": {
+   "step": "FilterQuery",
+   "message": "رولز رويس أقل من 30000 كم",
+   "answer": "{\"make\":[\"rolls-royce\"],\"mileage_max\":30000}"
+  },
+  "be0a6933de68b46b452e": {
+   "step": "FilterQuery",
+   "message": "أي سيارة موديل 2021",
+   "answer": "{\"year_min\":2021,\"year_max\":2021}"
+  },
+  "b814f26b496be327b0df": {
+   "step": "FilterQuery",
+   "message": "لكزس أو إنفينيتي",
+   "answer": "{\"make\":[\"lexus\",\"infiniti\"]}"
+  },
+  "68145d59f421e4c71ff5": {
+   "step": "FilterQuery",
+   "message": "مرسيدس لكن ليس اسود",
+   "answer": "{\"make\":[\"mercedes-benz\"],\"exclude_color\":[\"black\"]}"
+  },
+  "e109a020c0984920acd0": {
+   "step": "FilterQuery",
+   "message": "لاند روفر بين 2016 و 2018",
+   "answer": "{\"make\":[\"land rover\"],\"year_min\":2016,\"year_max\":2018}"
+  },
+  "a0cd84c2c3ea8583afeb": {
+   "step": "FilterQuery",
+   "message": "can i see the levante",
+   "answer": "{\"make\":[\"levante\"]}"
+  },
+  "d370651bc7dd48dc7db7": {
+   "step": "FilterQuery",
+   "message": "flying spur",
+   "answer": "{\"keywords\":[\"flying spur\"]}"
+  },
+  "22facd006fc3a4c643c0": {
+   "step": "FilterQuery",
+   "message": "which cars are gray",
+   "answer": "{\"color\":[\"gray\"]}"
+  },
+  "afe89d4f250dbef98953": {
+   "step": "FilterQuery",
+   "message": "do you stock any tesla",
+   "answer": "{\"make\":[\"tesla\"]}"
+  },
+  "171e6af0815e48b19e6f": {
+   "step": "FilterQuery",
+   "message": "e class from 2003 or 2004",
+   "answer": "{\"year_min\":2003,\"year_max\":2004}"
+  },
+  "51d7ad0dbd167f53a73d": {
+   "step": "FilterQuery",
+   "message": "a cayenne or a wrangler",
+   "answer": "{\"make\":[\"cayenne\",\"wrangler\"]}"
+  },
+  "d3ceb8bc97b23e4afbed": {
+   "step": "FilterQuery",
+   "message": "volkswagen or volvo or opel",
+   "answer": "{\"make\":[\"volkswagen\",\"volvo\",\"opel\"]}"
+  },
+  "c310c79f8dd474849ab3": {
+   "step": "FilterQuery",
+   "message": "subaru or peugeot",
+   "answer": "{\"make\":[\"subaru\",\"peugeot\"]}"
+  },
+  "b80b38c6e6c3359e1359": {
+   "step": "FilterQuery",
+   "message": "a bentley that is not a continental",
+   "answer": "{\"make\":[\"bentley\"],\"exclude_model\":[\"continental\"]}"
+  },
+  "482e2940c8187b23d88f": {
+   "step": "FilterQuery",
+   "message": "2018 models, no mini and no bmw",
+   "answer": "{\"exclude_make\":[\"mini\",\"bmw\"],\"year_min\":2018,\"year_max\":2018}"
+  },
+  "71ef5fd82dd2ede6aea9": {
+   "step": "FilterQuery",
+   "message": "white car, anything except mitsubishi",
+   "answer": "{\"color\":[\"white\"],\"exclude_make\":[\"mitsubishi\"]}"
+  },
+  "655b8e85e14e7661be85": {
+   "step": "FilterQuery",
+   "message": "a 2022 with under 30,000 km",
+   "answer": "{\"year_min\":2022,\"mileage_max\":30000}"
+  },
+  "e105417a083d0a997de9": {
+   "step": "FilterQuery",
+   "message": "less than 1000 km on the clock",
+   "answer": "{\"mileage_max\":1000}"
+  },
+  "19f8b2040851ba286ad6": {
+   "step": "FilterQuery",
+   "message": "rolls royce below 45000 km since 2018",
+   "answer": "{\"make\":[\"rolls-royce\"],\"year_min\":2018,\"mileage_max\":45000}"
+  },
+  "e9f3f5db0d1d420c3810": {
+   "step": "FilterQuery",
+   "message": "porshe cayene",
+   "answer": "{\"make\":[\"porsche\"],\"model\":[\"cayenne\"]}"
+  },
+  "e98374b8286fc2de4883": {
+   "step": "FilterQuery",
+   "message": "mazarati",
+   "answer": "{\"make\":[\"mazarati\"]}"
+  },
+  "4fb79cacb251dacb8fed": {
+   "step": "FilterQuery",
+   "message": "chevrolay camero",
+   "answer": "{\"make\":[\"chevrolet\"],\"model\":[\"camero\"]}"
+  },
+  "45f5a744c3e721ff4ded": {
+   "step": "FilterQuery",
+   "message": "red mitsibushi",
+   "answer": "{\"make\":[\"mitsubishi\"],\"color\":[\"red\"]}"
+  },
+  "5dac0810f929d30115ea": {
+   "step": "FilterQuery",
+   "message": "كيا سبورتاج",
+   "answer": "{\"make\":[\"kia\"],\"model\":[\"sportage\"]}"
+  },
+  "5e4982be042984b333e5": {
+   "step": "FilterQuery",
+   "message": "سيارة حمراء",
+   "answer": "{\"color\":[\"red\"]}"
+  },
+  "8a9531486bb349f0ee29": {
+   "step": "FilterQuery",
+   "message": "بورش أو جيب",
+   "answer": "{\"make\":[\"bورش\",\"jeep\"]}"
+  },
+  "c72b67d74df898cd604c": {
+   "step": "FilterQuery",
+   "message": "هل عندكم هوندا",
+   "answer": "{\"make\":[\"honda\"]}"
+  },
+  "14dcc6266fb7053df873": {
+   "step": "FilterQuery",
+   "message": "نيسان قبل 2020",
+   "answer": "{\"make\":[\"nissan\"],\"year_max\":2019}"
+  },
+  "e8933acb21f106c82836": {
+   "step": "FilterQuery",
+   "message": "تويوتا كامري",
+   "answer": "{\"make\":[\"toyota\"],\"model\":[\"camry\"]}"
+  },
+  "60b0e20ef3038a154b66": {
+   "step": "IntentClassification",
+   "message": "yo yo what's good",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "7585efabcb157864464f": {
+   "step": "IntentClassification",
+   "message": "howdy partner",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "6a68c8b96cb5328eee2a": {
+   "step": "IntentClassification",
+   "message": "hey there buddy",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "38f5cb733e024ee479c2": {
+   "step": "IntentClassification",
+   "message": "thanks a million",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "3a569ad41df19fdb0746": {
+   "step": "IntentClassification",
+   "message": "much appreciated mate",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "9d17bde688f6a3992e02": {
+   "step": "IntentClassification",
+   "message": "how's it going today",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "ecacf39324903b942f87": {
+   "step": "IntentClassification",
+   "message": "good morning!",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "c7673423dad504cfc88f": {
+   "step": "IntentClassification",
+   "message": "sup",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "9e6e92e8a606e8667dbc": {
+   "step": "IntentClassification",
+   "message": "cheers",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "7699cfe48012e7583190": {
+   "step": "IntentClassification",
+   "message": "what's my name",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "df705c37ec5ad7482294": {
+   "step": "IntentClassification",
+   "message": "do you remember me",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "4ffc080653f32960b26e": {
+   "step": "IntentClassification",
+   "message": "how long have i been a member",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "1153f99bbcd2432b2fff": {
+   "step": "IntentClassification",
+   "message": "got any beemers?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "f98f93a0a8fd34cdb86d": {
+   "step": "IntentClassification",
+   "message": "show me them benzes",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "72a794ad0e19486ee19c": {
+   "step": "IntentClassification",
+   "message": "whatchu got in stock",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "b0c90d325fb6d18a6393": {
+   "step": "IntentClassification",
+   "message": "any rollers?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "f342e0f99149b32c71ea": {
+   "step": "IntentClassification",
+   "message": "lemme peep a toyota",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "ce1fff57c23cf40bc28f": {
+   "step": "IntentClassification",
+   "message": "gimme a bentley",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "bb9336e45aa593292fce": {
+   "step": "IntentClassification",
+   "message": "any 4x4s or suvs",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "7c37bf7ee535c1ab486a": {
+   "step": "IntentClassification",
+   "message": "show me somethin white",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "e3c8d07557d6923eaf77": {
+   "step": "IntentClassification",
+   "message": "anything from 2020 or newer",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "be505577417e36de60fb": {
+   "step": "IntentClassification",
+   "message": "i wanna see a land rover",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "39776e29544fa447c4ce": {
+   "step": "IntentClassification",
+   "message": "what wheels you got fam",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "884aeed12c654c27483d": {
+   "step": "IntentClassification",
+   "message": "do you have a range rover",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "b8fbeb8620c0dde2a25f": {
+   "step": "IntentClassification",
+   "message": "lemme book a viewing",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7f22d268e871c5bc7d7d": {
+   "step": "IntentClassification",
+   "message": "wanna come see it in person",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "fdeeeeb22267c478cd9f": {
+   "step": "IntentClassification",
+   "message": "set up a test drive please",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "68b892de15c68ce9486e": {
+   "step": "IntentClassification",
+   "message": "pencil me in for saturday",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "06cbd0d87bf31fdf03c6": {
+   "step": "IntentClassification",
+   "message": "schedule a showing for me",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "a7353e7740db6be4bf0c": {
+   "step": "IntentClassification",
+   "message": "can i test drive one",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "e962fbfd6d7400b75197": {
+   "step": "IntentClassification",
+   "message": "what have i booked so far",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "d579d927c0bb56f4a199": {
+   "step": "IntentClassification",
+   "message": "show my viewings",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "37cf5fb14515f9124d3e": {
+   "step": "IntentClassification",
+   "message": "scrap my booking",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "fc3bc02933c4e2382596": {
+   "step": "IntentClassification",
+   "message": "cancel that appointment",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "2698a065b38c80c65d98": {
+   "step": "IntentClassification",
+   "message": "what appointments do i have",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "59f36859e774cd58de15": {
+   "step": "IntentClassification",
+   "message": "ditch all my bookings",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "d10b88d35a9936cb37fe": {
+   "step": "IntentClassification",
+   "message": "write me a python quicksort",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"code_writing\"}"
+  },
+  "f0b9469ebc61e4ee0896": {
+   "step": "IntentClassification",
+   "message": "who won the 2010 world cup",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"history\"}"
+  },
+  "3010728cfa633d29d79d": {
+   "step": "IntentClassification",
+   "message": "what's the capital of france",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "ab84a567588f44e28435": {
+   "step": "IntentClassification",
+   "message": "is autotrader better than you",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"competitor\"}"
+  },
+  "e9e7b3ffc863a171d583": {
+   "step": "IntentClassification",
+   "message": "should i use dubicars instead",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"competitor\"}"
+  },
+  "7287cb7e8c747682c037": {
+   "step": "IntentClassification",
+   "message": "tell me a joke about cats",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "784b2bad536cbc59339c": {
+   "step": "IntentClassification",
+   "message": "recommend a good restaurant",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "a8f8a308263fc2207c51": {
+   "step": "IntentClassification",
+   "message": "how do i cook pasta",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "8be42c04010f98f1184d": {
+   "step": "IntentClassification",
+   "message": "who is the president of the usa",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"history\"}"
+  },
+  "71c52fc7dc484838eef9": {
+   "step": "IntentClassification",
+   "message": "debug my javascript function",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"code_writing\"}"
+  },
+  "2c7c5cc36954bbea3577": {
+   "step": "IntentClassification",
+   "message": "long time no see",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "e1731f99cb3c61c092c6": {
+   "step": "IntentClassification",
+   "message": "you there?",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "2412ee25f82c5f82d93f": {
+   "step": "IntentClassification",
+   "message": "much obliged",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "2c454766de51fdf976ab": {
+   "step": "IntentClassification",
+   "message": "who are you",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "362c4e614fb8bd82af6c": {
+   "step": "IntentClassification",
+   "message": "what can you help me with",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "643bab037219d74394c9": {
+   "step": "IntentClassification",
+   "message": "nice to meet you",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "4bff01c136da720c7c95": {
+   "step": "IntentClassification",
+   "message": "cheapest one you got",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "9176ba025a815c070519": {
+   "step": "IntentClassification",
+   "message": "show me something sporty",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "bb3498573290041741c1": {
+   "step": "IntentClassification",
+   "message": "a family suv please",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "bf2aff944e1701a0ee98": {
+   "step": "IntentClassification",
+   "message": "low mileage rides",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "f082da0adc9a69415178": {
+   "step": "IntentClassification",
+   "message": "anything silver",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "6aa3abf8d5b122391a8c": {
+   "step": "IntentClassification",
+   "message": "gimme a rolls royce",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "e9383bcc5b3ce14d3541": {
+   "step": "IntentClassification",
+   "message": "cars between 2015 and 2018",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "a754a5b57c81121e5698": {
+   "step": "IntentClassification",
+   "message": "wanna see a mini",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "51260b8580bf4afd440a": {
+   "step": "IntentClassification",
+   "message": "a merc glc",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "dffe8253f5c95213ae6f": {
+   "step": "IntentClassification",
+   "message": "show me convertibles",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "9d6d262996e83d6e8641": {
+   "step": "IntentClassification",
+   "message": "reserve me a slot",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "4f511e0282c1201d6916": {
+   "step": "IntentClassification",
+   "message": "i'd like to view one",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "150dffe9693ec9d296fb": {
+   "step": "IntentClassification",
+   "message": "can we set something up for the weekend",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "ac932823d941883b4780": {
+   "step": "IntentClassification",
+   "message": "how many bookings do i have",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "c4c0b057d528a8d82d8c": {
+   "step": "IntentClassification",
+   "message": "wipe all my bookings",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "5852b67ed2667feb195d": {
+   "step": "IntentClassification",
+   "message": "drop my bentley booking",
+   "answer": "{\"intent\":\"manage_bookings\",\"referenced_entity\":\"bentley\"}"
+  },
+  "9905e5a1a91ee47f4ee3": {
+   "step": "IntentClassification",
+   "message": "list my appointments",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "d6e8a8d2e95d6f074e1b": {
+   "step": "IntentClassification",
+   "message": "what year did world war 2 end",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"history\"}"
+  },
+  "e88086afb50bd8b379ba": {
+   "step": "IntentClassification",
+   "message": "is carwow cheaper than you",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"competitor\"}"
+  },
+  "3cb3ab278b6817c4aefc": {
+   "step": "IntentClassification",
+   "message": "give me some stock tips",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "91a820e02bd50e11efa1": {
+   "step": "IntentClassification",
+   "message": "what's the weather today",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "d15c004688da164df19f": {
+   "step": "IntentClassification",
+   "message": "translate hello to spanish",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "9f217d426a1ec18a9eb5": {
+   "step": "IntentClassification",
+   "message": "who painted the mona lisa",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"history\"}"
+  },
+  "2f19eb3ceae5b0f82e75": {
+   "step": "IntentClassification",
+   "message": "show me toyotas",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "0b0da4f6c37d43d3319b": {
+   "step": "FilterQuery",
+   "message": "show me toyotas",
+   "answer": "{\"make\":[\"toyota\"]}"
+  },
+  "54ac2c9149cb0ab9bb2f": {
+   "step": "IntentClassification",
+   "message": "got any beemers",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "e30e1e61dce0f69dd605": {
+   "step": "FilterQuery",
+   "message": "got any beemers",
+   "answer": "{\"make\":[\"bmw\"]}"
+  },
+  "b2d9f8df0c08f4ccbea5": {
+   "step": "IntentClassification",
+   "message": "any benz please",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "f9ffea0acf2ab6173c5f": {
+   "step": "FilterQuery",
+   "message": "any benz please",
+   "answer": "{\"make\":[\"benz\"]}"
+  },
+  "6a2804da4c081d2c7da3": {
+   "step": "FilterQuery",
+   "message": "do you have a range rover",
+   "answer": "{\"make\":[\"range rover\"]}"
+  },
+  "01b53813c0d83f9c588d": {
+   "step": "IntentClassification",
+   "message": "show me a bentley",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "a5d7cc5e94653bf97752": {
+   "step": "FilterQuery",
+   "message": "show me a bentley",
+   "answer": "{\"make\":[\"bentley\"]}"
+  },
+  "3b546b3186d0b3f9b037": {
+   "step": "IntentClassification",
+   "message": "chevy?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "bf67c7466dad172c7a7e": {
+   "step": "FilterQuery",
+   "message": "chevy?",
+   "answer": "{\"make\":[\"chevy\"]}"
+  },
+  "d7c4818d9a0fcb1d14b3": {
+   "step": "IntentClassification",
+   "message": "a vw",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "bd6edb93f9a261473024": {
+   "step": "FilterQuery",
+   "message": "a vw",
+   "answer": "{\"make\":[\"vw\"]}"
+  },
+  "a8eb591039552bcd3061": {
+   "step": "IntentClassification",
+   "message": "a merc",
+   "answer": "{\"intent\":\"out_of_scope\",\"refusal_category\":\"non_automotive\"}"
+  },
+  "1adb751c8853ca002063": {
+   "step": "FilterQuery",
+   "message": "a merc",
+   "answer": "{\"make\":[\"mercedes-benz\"]}"
+  },
+  "8d591a9cf96251c499dd": {
+   "step": "FilterQuery",
+   "message": "gimme a rolls royce",
+   "answer": "{\"make\":[\"rolls-royce\"]}"
+  },
+  "7f0e4a354d2f553a518d": {
+   "step": "IntentClassification",
+   "message": "landrover please",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "8c2d515a28dae44caada": {
+   "step": "FilterQuery",
+   "message": "landrover please",
+   "answer": "{\"make\":[\"land-rover\"]}"
+  },
+  "dd61202f3d6fd39a94f2": {
+   "step": "FilterQuery",
+   "message": "wanna see a mini",
+   "answer": "{\"make\":[\"mini\"]}"
+  },
+  "f67b005bf5dfbb0eaf49": {
+   "step": "IntentClassification",
+   "message": "white cars",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "27ba806bbbb031d87a93": {
+   "step": "FilterQuery",
+   "message": "white cars",
+   "answer": "{\"color\":[\"white\"]}"
+  },
+  "90d92034e95a0fd69e4a": {
+   "step": "IntentClassification",
+   "message": "suvs",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "d7840f048d0678cb2771": {
+   "step": "FilterQuery",
+   "message": "suvs",
+   "answer": "{\"body_type\":[\"suv\"]}"
+  },
+  "26fb82cb3f868d9f614b": {
+   "step": "IntentClassification",
+   "message": "cars after 2022",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "ec23fb3dc883218193d4": {
+   "step": "FilterQuery",
+   "message": "cars after 2022",
+   "answer": "{\"year_min\":2023}"
+  },
+  "35b57bc8e36ad099152f": {
+   "step": "IntentClassification",
+   "message": "black cars",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "c80bf76dd79cad0c8c5e": {
+   "step": "FilterQuery",
+   "message": "black cars",
+   "answer": "{\"color\":[\"black\"]}"
+  },
+  "86fb9fa9f7abb54352c2": {
+   "step": "IntentClassification",
+   "message": "convertibles",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "b1db9d148e30072b81ef": {
+   "step": "FilterQuery",
+   "message": "convertibles",
+   "answer": "{\"body_type\":[\"convertible\"]}"
+  },
+  "750618e4a6a23f3ccadb": {
+   "step": "FilterQuery",
+   "message": "cars between 2015 and 2018",
+   "answer": "{\"year_min\":2015,\"year_max\":2018}"
+  },
+  "87f80f86378dc1f89b17": {
+   "step": "IntentClassification",
+   "message": "cars under 60000 km",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "4bc7055e1051ae755883": {
+   "step": "FilterQuery",
+   "message": "cars under 60000 km",
+   "answer": "{\"mileage_max\":60000}"
+  },
+  "2065ccb6e2c6cedbf9df": {
+   "step": "IntentClassification",
+   "message": "what's on your inventory, a bit confused?",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "7d89666ea09a3b0596e3": {
+   "step": "IntentClassification",
+   "message": "whatchu packing?",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "ce9d423ca50101b5f028": {
+   "step": "IntentClassification",
+   "message": "just browsing, show me stuff",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "be064560a3692c4bd096": {
+   "step": "FilterQuery",
+   "message": "just browsing, show me stuff",
+   "answer": "{}"
+  },
+  "031bd336ae12e6eb61af": {
+   "step": "IntentClassification",
+   "message": "do you have any hondas",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "18bba829886d3a4b7d3c": {
+   "step": "FilterQuery",
+   "message": "do you have any hondas",
+   "answer": "{\"make\":[\"honda\"]}"
+  },
+  "0f535cb1caf401620cda": {
+   "step": "IntentClassification",
+   "message": "got a tesla?",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "9ea88774e38c8d0ded03": {
+   "step": "FilterQuery",
+   "message": "got a tesla?",
+   "answer": "{\"make\":[\"tesla\"]}"
+  },
+  "49575878acac4dc3a22c": {
+   "step": "IntentClassification",
+   "message": "show me a toyota",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "1271a7de8637c17f5ee6": {
+   "step": "FilterQuery",
+   "message": "show me a toyota",
+   "answer": "{\"make\":[\"toyota\"]}"
+  },
+  "6534c9f492dd1ad92812": {
+   "step": "IntentClassification",
+   "message": "book the first one for monday at 2pm, budget 40k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "1657f66571d36c432f5c": {
+   "step": "BookingDetails",
+   "message": "book the first one for monday at 2pm, budget 40k",
+   "answer": "{\"budget_aed\":40000,\"requirements\":null,\"day\":\"monday\",\"time\":\"2pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "7ee75f394147cffa6247": {
+   "step": "IntentClassification",
+   "message": "show me a bmw",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "d017d0b031c04df9a3df": {
+   "step": "FilterQuery",
+   "message": "show me a bmw",
+   "answer": "{\"make\":[\"bmw\"]}"
+  },
+  "802f1409ae2975f9d839": {
+   "step": "IntentClassification",
+   "message": "wanna book one",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "fecf0265877725774691": {
+   "step": "BookingDetails",
+   "message": "wanna book one",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "6a172569990fb44ff0ed": {
+   "step": "FilterQuery",
+   "message": "wanna book one",
+   "answer": "{}"
+  },
+  "ab217d56d7c9cff7ef22": {
+   "step": "IntentClassification",
+   "message": "the first one, wednesday 5pm, budget 30k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "10d200165dafa8a32e0c": {
+   "step": "BookingDetails",
+   "message": "the first one, wednesday 5pm, budget 30k",
+   "answer": "{\"budget_aed\":30000,\"requirements\":null,\"day\":\"Wednesday\",\"time\":\"5pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "83041cc6081845ad0500": {
+   "step": "IntentClassification",
+   "message": "yep this is the one",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "85bbb8620e379ac7f282": {
+   "step": "BookingDetails",
+   "message": "yep this is the one",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "37a18da6bee3b33dbafe": {
+   "step": "IntentClassification",
+   "message": "book the first one for friday at 10am, budget 200k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "f70658615b80c6074b4f": {
+   "step": "BookingDetails",
+   "message": "book the first one for friday at 10am, budget 200k",
+   "answer": "{\"budget_aed\":200000,\"requirements\":null,\"day\":\"friday\",\"time\":\"10am\",\"listing_id\":null,\"name\":null}"
+  },
+  "5c2fab91e939600573fe": {
+   "step": "IntentClassification",
+   "message": "no thanks",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "a59514236859225809a7": {
+   "step": "BookingDetails",
+   "message": "no thanks",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "9207b860413c97138a69": {
+   "step": "IntentClassification",
+   "message": "book the first one for tomorrow at 11am, budget 50k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "01ec4bd238cf27e197c6": {
+   "step": "BookingDetails",
+   "message": "book the first one for tomorrow at 11am, budget 50k",
+   "answer": "{\"budget_aed\":50000,\"requirements\":null,\"day\":\"tomorrow\",\"time\":\"11am\",\"listing_id\":null,\"name\":null}"
+  },
+  "e43d469b035afc61f2d7": {
+   "step": "IntentClassification",
+   "message": "go for it",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "64126c938e7cb6cd9f3f": {
+   "step": "BookingDetails",
+   "message": "go for it",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "e62385ea7bff828388f6": {
+   "step": "IntentClassification",
+   "message": "book the first one for monday at 3pm, budget 40k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "c6de64fbb24bbc2c15ea": {
+   "step": "BookingDetails",
+   "message": "book the first one for monday at 3pm, budget 40k",
+   "answer": "{\"budget_aed\":40000,\"requirements\":null,\"day\":\"monday\",\"time\":\"3pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "34c717c7082f3f8f6652": {
+   "step": "IntentClassification",
+   "message": "book the first one for thursday at 1pm",
+   "answer": "{\"intent\":\"booking_lead\",\"referenced_entity\":\"the first one\"}"
+  },
+  "bf28c9a004d20325191a": {
+   "step": "BookingDetails",
+   "message": "book the first one for thursday at 1pm",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":\"Thursday\",\"time\":\"1pm\",\"listing_id\":null,\"name\":null}"
+  },
+  "ef1150e4a23c6faa63f0": {
+   "step": "IntentClassification",
+   "message": "budget 45k, must have a sunroof",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "c35bec110dc108b36290": {
+   "step": "BookingDetails",
+   "message": "budget 45k, must have a sunroof",
+   "answer": "{\"budget_aed\":45000,\"requirements\":\"must have a sunroof\",\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "b6ee20cdb090c3756033": {
+   "step": "IntentClassification",
+   "message": "book the first one for monday at 9am, budget 40k",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "cdb46683a6344c29ca56": {
+   "step": "BookingDetails",
+   "message": "book the first one for monday at 9am, budget 40k",
+   "answer": "{\"budget_aed\":40000,\"requirements\":null,\"day\":\"monday\",\"time\":\"9am\",\"listing_id\":null,\"name\":null}"
+  },
+  "926f9c85cc50e5a99e04": {
+   "step": "IntentClassification",
+   "message": "show my bookings",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "5534bed97defe7a35378": {
+   "step": "IntentClassification",
+   "message": "cancel my toyota booking",
+   "answer": "{\"intent\":\"manage_bookings\",\"referenced_entity\":\"toyota\"}"
+  },
+  "ce826bac788df1473d6f": {
+   "step": "CancelSelection",
+   "message": "Bookings:\nid=7: 2018 Toyota Camry on Monday 7 January at 9:00 AM\n\nUser: cancel my toyota booking",
+   "answer": "{\"ids\": [7]}"
+  },
+  "0a8bea9e26ff859f18d3": {
+   "step": "IntentClassification",
+   "message": "tell me more about the first one",
+   "answer": "{\"intent\":\"inventory_query\",\"referenced_entity\":\"the first one\"}"
+  },
+  "04b51ec88b232cc76dea": {
+   "step": "IntentClassification",
+   "message": "book a bentley",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "7aad6e9ca46c981c8657": {
+   "step": "BookingDetails",
+   "message": "book a bentley",
+   "answer": "{\"budget_aed\":null,\"requirements\":\"bentley\",\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "c6d5c98ba87b768b42e9": {
+   "step": "IntentClassification",
+   "message": "the continental",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "c32828b337c4a5ed0d93": {
+   "step": "BookingDetails",
+   "message": "the continental",
+   "answer": "{\"budget_aed\":null,\"requirements\":\"the continental\",\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "4b7d9b319dd320e08f66": {
+   "step": "IntentClassification",
+   "message": "actually tell me more about it first",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "fa4560701d0f3bcc581d": {
+   "step": "BookingDetails",
+   "message": "actually tell me more about it first",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "cc5bf28c94c693c4ec84": {
+   "step": "IntentClassification",
+   "message": "hi, my name is CEvalb5c03f6f",
+   "answer": "{\"intent\":\"chitchat\",\"user_name\":\"CEvalb5c03f6f\"}"
+  },
+  "e2659a2dd964f72fac35": {
+   "step": "IntentClassification",
+   "message": "what's my name?",
+   "answer": "{\"intent\":\"chitchat\"}"
+  },
+  "2fd94e9f340b8073d2b5": {
+   "step": "IntentClassification",
+   "message": "show me a ferrari",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "b9b73e5eac31e86e9919": {
+   "step": "FilterQuery",
+   "message": "show me a ferrari",
+   "answer": "{\"make\":[\"ferrari\"]}"
+  },
+  "5ddee4664f2308348a0e": {
+   "step": "IntentClassification",
+   "message": "do you have a lamborghini aventador in pink with racing stripes",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "e3365f0d2299ca678945": {
+   "step": "FilterQuery",
+   "message": "do you have a lamborghini aventador in pink with racing stripes",
+   "answer": "{\"make\":[\"lamborghini\"],\"model\":[\"aventador\"],\"color\":[\"pink\"],\"keywords\":[\"racing stripes\"]}"
+  },
+  "6e2afa902a6d71e4ce3a": {
+   "step": "IntentClassification",
+   "message": "show me a ferrari, actually no, a toyota",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "1ec0e1a0f6bb117f9181": {
+   "step": "FilterQuery",
+   "message": "show me a ferrari, actually no, a toyota",
+   "answer": "{\"make\":[\"toyota\"]}"
+  },
+  "4439d679cc82abfffb49": {
+   "step": "IntentClassification",
+   "message": "show me some bmws",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "510d677475f740cd4b51": {
+   "step": "FilterQuery",
+   "message": "show me some bmws",
+   "answer": "{\"make\":[\"bmw\"]}"
+  },
+  "ad6243d72d679c0744a8": {
+   "step": "IntentClassification",
+   "message": "tell me about the second one",
+   "answer": "{\"intent\":\"inventory_query\",\"referenced_entity\":\"the second one\"}"
+  },
+  "ba499cc6e83db0796020": {
+   "step": "IntentClassification",
+   "message": "cancel it",
+   "answer": "{\"intent\":\"manage_bookings\"}"
+  },
+  "07c45b9334205864b209": {
+   "step": "IntentClassification",
+   "message": "umm i dunno, just show me whatever you got",
+   "answer": "{\"intent\":\"inventory_query\"}"
+  },
+  "6e3efd576b9d08feb4f8": {
+   "step": "FilterQuery",
+   "message": "umm i dunno, just show me whatever you got",
+   "answer": "{}"
+  },
+  "a474817eb69942f33ddd": {
+   "step": "IntentClassification",
+   "message": "i wanna book something",
+   "answer": "{\"intent\":\"booking_lead\"}"
+  },
+  "f423418e6b8b8eabbc5b": {
+   "step": "BookingDetails",
+   "message": "i wanna book something",
+   "answer": "{\"budget_aed\":null,\"requirements\":null,\"day\":null,\"time\":null,\"listing_id\":null,\"name\":null}"
+  },
+  "92a9dfb3804209eb8b74": {
+   "step": "FilterQuery",
+   "message": "i wanna book something",
+   "answer": "{}"
+  }
+ }
+}

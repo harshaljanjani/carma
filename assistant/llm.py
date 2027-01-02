@@ -34,8 +34,8 @@ def stream_complete(system: str, messages: List[dict], temperature: float = 0.3,
     yield from gateway().stream(_messages(system, messages), step=step, temperature=temperature, max_tokens=600)
 
 
-def read_ahead(system: str):
-    gateway().chat(_messages(system, [{"role": "user", "content": "hello"}]), step="read_ahead", max_tokens=1)
+def read_ahead(system: str, step: str = "read_ahead"):
+    gateway().chat(_messages(system, [{"role": "user", "content": "hello"}]), step=step, max_tokens=1)
 
 
 def schema_format(schema: Type[BaseModel]) -> dict:

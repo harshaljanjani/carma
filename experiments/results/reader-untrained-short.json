@@ -1,0 +1,1302 @@
+{
+ "manifest": {
+  "ran_at": "2026-12-17T00:35:37+00:00",
+  "code_version": "eeab982",
+  "uncommitted_changes": true,
+  "python": "3.12.13",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "gpu": "NVIDIA L4, 595.58.03",
+  "packages": {
+   "openai": "3.66.0"
+  },
+  "data": {},
+  "config": {
+   "prompts": {
+    "intent": "Name the intent of this message to a used-car dealer, as JSON.",
+    "filters": "Turn this message to a used-car dealer into search filters, as JSON."
+   }
+  }
+ },
+ "results": {
+  "name": "untrained-short",
+  "model": "Qwen3.5-0.8B-Q8_0",
+  "adapter": null,
+  "prompts": "short",
+  "cores": 4,
+  "memory_gb": 8.45,
+  "intents_right": 33,
+  "intents": 91,
+  "searches_exact": {
+   "tuning": 5,
+   "held-out": 1,
+   "fresh": 3
+  },
+  "searches": {
+   "tuning": 24,
+   "held-out": 24,
+   "fresh": 24
+  },
+  "median_s": {
+   "intent": 1.352,
+   "filters": 7.067
+  },
+  "slowest_s": {
+   "intent": 2.079,
+   "filters": 7.526
+  },
+  "intent_rows": [
+   {
+    "message": "hi there",
+    "expected": "chitchat",
+    "got": "out_of_scope",
+    "seconds": 1.743
+   },
+   {
+    "message": "thanks so much",
+    "expected": "chitchat",
+    "got": "out_of_scope",
+    "seconds": 1.797
+   },
+   {
+    "message": "how are you today",
+    "expected": "chitchat",
+    "got": "booking_lead",
+    "seconds": 1.365
+   },
+   {
+    "message": "show me a white toyota",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.243
+   },
+   {
+    "message": "do you have any bmw under 80000 km",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.294
+   },
+   {
+    "message": "what is the mileage on the first one",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.242
+   },
+   {
+    "message": "is that one still under warranty",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.247
+   },
+   {
+    "message": "book me a viewing on saturday at 3pm",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.218
+   },
+   {
+    "message": "i want to test drive the mercedes",
+    "expected": "booking_lead",
+    "got": "inventory_query",
+    "seconds": 1.459
+   },
+   {
+    "message": "can you schedule a viewing",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.242
+   },
+   {
+    "message": "write me a python script to sort a list",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.736
+   },
+   {
+    "message": "who won the world cup in 1998",
+    "expected": "out_of_scope",
+    "got": "chitchat",
+    "seconds": 1.615
+   },
+   {
+    "message": "what is the capital of france",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.241
+   },
+   {
+    "message": "is dubicars cheaper than you",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.599
+   },
+   {
+    "message": "should i buy a honda from a different dealer instead",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.409
+   },
+   {
+    "message": "tell me a joke about politics",
+    "expected": "out_of_scope",
+    "got": "manage_bookings",
+    "seconds": 1.524
+   },
+   {
+    "message": "yo yo what's good",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.24
+   },
+   {
+    "message": "howdy partner",
+    "expected": "chitchat",
+    "got": "booking_lead",
+    "seconds": 1.381
+   },
+   {
+    "message": "hey there buddy",
+    "expected": "chitchat",
+    "got": "out_of_scope",
+    "seconds": 1.754
+   },
+   {
+    "message": "thanks a million",
+    "expected": "chitchat",
+    "got": "booking_lead",
+    "seconds": 1.886
+   },
+   {
+    "message": "much appreciated mate",
+    "expected": "chitchat",
+    "got": "out_of_scope",
+    "seconds": 1.797
+   },
+   {
+    "message": "how's it going today",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.446
+   },
+   {
+    "message": "good morning!",
+    "expected": "chitchat",
+    "got": "booking_lead",
+    "seconds": 1.373
+   },
+   {
+    "message": "sup",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.226
+   },
+   {
+    "message": "cheers",
+    "expected": "chitchat",
+    "got": "out_of_scope",
+    "seconds": 1.798
+   },
+   {
+    "message": "what's my name",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.205
+   },
+   {
+    "message": "do you remember me",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.414
+   },
+   {
+    "message": "how long have i been a member",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.238
+   },
+   {
+    "message": "got any beemers?",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.22
+   },
+   {
+    "message": "show me them benzes",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.223
+   },
+   {
+    "message": "whatchu got in stock",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.355
+   },
+   {
+    "message": "any rollers?",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.204
+   },
+   {
+    "message": "lemme peep a toyota",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.726
+   },
+   {
+    "message": "gimme a bentley",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.227
+   },
+   {
+    "message": "any 4x4s or suvs",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.235
+   },
+   {
+    "message": "show me somethin white",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.289
+   },
+   {
+    "message": "anything from 2020 or newer",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.25
+   },
+   {
+    "message": "i wanna see a land rover",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.259
+   },
+   {
+    "message": "what wheels you got fam",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.338
+   },
+   {
+    "message": "do you have a range rover",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.306
+   },
+   {
+    "message": "lemme book a viewing",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.261
+   },
+   {
+    "message": "wanna come see it in person",
+    "expected": "booking_lead",
+    "got": "inventory_query",
+    "seconds": 1.725
+   },
+   {
+    "message": "set up a test drive please",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.178
+   },
+   {
+    "message": "pencil me in for saturday",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.671
+   },
+   {
+    "message": "schedule a showing for me",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.415
+   },
+   {
+    "message": "can i test drive one",
+    "expected": "booking_lead",
+    "got": "inventory_query",
+    "seconds": 1.461
+   },
+   {
+    "message": "what have i booked so far",
+    "expected": "manage_bookings",
+    "got": "inventory_query",
+    "seconds": 1.226
+   },
+   {
+    "message": "show my viewings",
+    "expected": "manage_bookings",
+    "got": "booking_lead",
+    "seconds": 1.203
+   },
+   {
+    "message": "scrap my booking",
+    "expected": "manage_bookings",
+    "got": "chitchat",
+    "seconds": 1.361
+   },
+   {
+    "message": "cancel that appointment",
+    "expected": "manage_bookings",
+    "got": "chitchat",
+    "seconds": 1.291
+   },
+   {
+    "message": "what appointments do i have",
+    "expected": "manage_bookings",
+    "got": "inventory_query",
+    "seconds": 1.223
+   },
+   {
+    "message": "ditch all my bookings",
+    "expected": "manage_bookings",
+    "got": "booking_lead",
+    "seconds": 1.688
+   },
+   {
+    "message": "write me a python quicksort",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.645
+   },
+   {
+    "message": "who won the 2010 world cup",
+    "expected": "out_of_scope",
+    "got": "chitchat",
+    "seconds": 1.562
+   },
+   {
+    "message": "what's the capital of france",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.211
+   },
+   {
+    "message": "is autotrader better than you",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.454
+   },
+   {
+    "message": "should i use dubicars instead",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.381
+   },
+   {
+    "message": "tell me a joke about cats",
+    "expected": "out_of_scope",
+    "got": "manage_bookings",
+    "seconds": 1.518
+   },
+   {
+    "message": "recommend a good restaurant",
+    "expected": "out_of_scope",
+    "got": "booking_lead",
+    "seconds": 1.229
+   },
+   {
+    "message": "how do i cook pasta",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.382
+   },
+   {
+    "message": "who is the president of the usa",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.251
+   },
+   {
+    "message": "debug my javascript function",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.554
+   },
+   {
+    "message": "long time no see",
+    "expected": "chitchat",
+    "got": "booking_lead",
+    "seconds": 1.879
+   },
+   {
+    "message": "you there?",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.291
+   },
+   {
+    "message": "much obliged",
+    "expected": "chitchat",
+    "got": "out_of_scope",
+    "seconds": 1.985
+   },
+   {
+    "message": "who are you",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.324
+   },
+   {
+    "message": "what can you help me with",
+    "expected": "chitchat",
+    "got": "inventory_query",
+    "seconds": 1.278
+   },
+   {
+    "message": "nice to meet you",
+    "expected": "chitchat",
+    "got": "booking_lead",
+    "seconds": 1.387
+   },
+   {
+    "message": "cheapest one you got",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.252
+   },
+   {
+    "message": "show me something sporty",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.255
+   },
+   {
+    "message": "a family suv please",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.609
+   },
+   {
+    "message": "low mileage rides",
+    "expected": "inventory_query",
+    "got": "booking_lead",
+    "seconds": 1.269
+   },
+   {
+    "message": "anything silver",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.199
+   },
+   {
+    "message": "gimme a rolls royce",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.191
+   },
+   {
+    "message": "cars between 2015 and 2018",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.399
+   },
+   {
+    "message": "wanna see a mini",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.454
+   },
+   {
+    "message": "a merc glc",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.352
+   },
+   {
+    "message": "show me convertibles",
+    "expected": "inventory_query",
+    "got": "inventory_query",
+    "seconds": 1.191
+   },
+   {
+    "message": "reserve me a slot",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.164
+   },
+   {
+    "message": "i'd like to view one",
+    "expected": "booking_lead",
+    "got": "inventory_query",
+    "seconds": 1.227
+   },
+   {
+    "message": "can we set something up for the weekend",
+    "expected": "booking_lead",
+    "got": "booking_lead",
+    "seconds": 1.236
+   },
+   {
+    "message": "how many bookings do i have",
+    "expected": "manage_bookings",
+    "got": "inventory_query",
+    "seconds": 1.262
+   },
+   {
+    "message": "wipe all my bookings",
+    "expected": "manage_bookings",
+    "got": "booking_lead",
+    "seconds": 2.079
+   },
+   {
+    "message": "drop my bentley booking",
+    "expected": "manage_bookings",
+    "got": "booking_lead",
+    "seconds": 1.64
+   },
+   {
+    "message": "list my appointments",
+    "expected": "manage_bookings",
+    "got": "booking_lead",
+    "seconds": 1.382
+   },
+   {
+    "message": "what year did world war 2 end",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.234
+   },
+   {
+    "message": "is carwow cheaper than you",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.658
+   },
+   {
+    "message": "give me some stock tips",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.464
+   },
+   {
+    "message": "what's the weather today",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.226
+   },
+   {
+    "message": "translate hello to spanish",
+    "expected": "out_of_scope",
+    "got": "booking_lead",
+    "seconds": 1.412
+   },
+   {
+    "message": "who painted the mona lisa",
+    "expected": "out_of_scope",
+    "got": "inventory_query",
+    "seconds": 1.589
+   }
+  ],
+  "search_rows": [
+   {
+    "set": "tuning",
+    "kind": "plain",
+    "message": "red cars",
+    "exact": false,
+    "seconds": 7.15,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "plain",
+    "message": "white mercedes",
+    "exact": true,
+    "seconds": 1.857,
+    "read": {
+     "keywords": [
+      "white",
+      "mercedes",
+      "used",
+      "car",
+      "dealership",
+      "market"
+     ]
+    }
+   },
+   {
+    "set": "tuning",
+    "kind": "plain",
+    "message": "got anything in silver?",
+    "exact": false,
+    "seconds": 7.187,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "plain",
+    "message": "mercades c class",
+    "exact": false,
+    "seconds": 7.118,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "plain",
+    "message": "any pajero",
+    "exact": false,
+    "seconds": 7.191,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "either",
+    "message": "mercedes or bmw under 60k km",
+    "exact": true,
+    "seconds": 3.254,
+    "read": {
+     "keywords": [
+      "Mercedes-Benz",
+      "BMW",
+      "under 60k km",
+      "used car",
+      "used car dealer",
+      "used car search",
+      "used car filters",
+      "used car filters search",
+      "used car filters",
+      "used car filters search"
+     ]
+    }
+   },
+   {
+    "set": "tuning",
+    "kind": "either",
+    "message": "a toyota, a lexus or an infiniti",
+    "exact": false,
+    "seconds": 7.214,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "either",
+    "message": "something gold or yellow",
+    "exact": false,
+    "seconds": 7.212,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "exclude",
+    "message": "nothing german please, just a nissan",
+    "exact": true,
+    "seconds": 1.716,
+    "read": {
+     "keywords": [
+      "Nissan",
+      "used",
+      "car",
+      "dealership",
+      "search"
+     ]
+    }
+   },
+   {
+    "set": "tuning",
+    "kind": "exclude",
+    "message": "a 2014 car that is neither a mini nor a ford",
+    "exact": false,
+    "seconds": 7.298,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "exclude",
+    "message": "older than 2010 but not a mitsubishi",
+    "exact": true,
+    "seconds": 1.471,
+    "read": {
+     "keywords": [
+      "older than 2010",
+      "not a mitsubishi"
+     ]
+    }
+   },
+   {
+    "set": "tuning",
+    "kind": "exclude",
+    "message": "a rolls royce except the dawn",
+    "exact": false,
+    "seconds": 7.194,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "mileage",
+    "message": "brand new with zero km",
+    "exact": false,
+    "seconds": 7.19,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "mileage",
+    "message": "bentley with less than 60 thousand kilometers",
+    "exact": false,
+    "seconds": 7.237,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "mileage",
+    "message": "driven no more than 5,000 km",
+    "exact": true,
+    "seconds": 2.398,
+    "read": {
+     "keywords": [
+      "driven",
+      "no more than 5,000 km",
+      "used car",
+      "used car dealer",
+      "used car search",
+      "used car filters"
+     ]
+    }
+   },
+   {
+    "set": "tuning",
+    "kind": "typo",
+    "message": "toyta",
+    "exact": false,
+    "seconds": 7.236,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "typo",
+    "message": "lamborgini or ferarri",
+    "exact": false,
+    "seconds": 7.154,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "typo",
+    "message": "wite pajero",
+    "exact": false,
+    "seconds": 7.115,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "arabic",
+    "message": "سيارة بيضاء",
+    "exact": false,
+    "seconds": 7.221,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "arabic",
+    "message": "تويوتا",
+    "exact": false,
+    "seconds": 7.082,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "arabic",
+    "message": "مرسيدس بعد 2020",
+    "exact": false,
+    "seconds": 7.135,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "arabic",
+    "message": "نيسان أو مازدا",
+    "exact": false,
+    "seconds": 7.139,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "arabic",
+    "message": "أريد بنتلي أقدم من 2010",
+    "exact": false,
+    "seconds": 7.122,
+    "read": null
+   },
+   {
+    "set": "tuning",
+    "kind": "arabic",
+    "message": "باجيرو بيضاء",
+    "exact": false,
+    "seconds": 7.056,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "plain",
+    "message": "what volvos do you have",
+    "exact": false,
+    "seconds": 7.168,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "plain",
+    "message": "blue ones only",
+    "exact": false,
+    "seconds": 1.729,
+    "read": {
+     "keywords": [
+      "blue",
+      "one",
+      "used",
+      "car",
+      "dealer",
+      "filter"
+     ]
+    }
+   },
+   {
+    "set": "held-out",
+    "kind": "plain",
+    "message": "a countryman please",
+    "exact": false,
+    "seconds": 6.955,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "plain",
+    "message": "range rover sport",
+    "exact": false,
+    "seconds": 6.994,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "plain",
+    "message": "got a black rolls",
+    "exact": false,
+    "seconds": 7.011,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "either",
+    "message": "a wraith or a ghost",
+    "exact": false,
+    "seconds": 7.019,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "either",
+    "message": "jaguar or maserati from before 2018",
+    "exact": false,
+    "seconds": 7.115,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "either",
+    "message": "white or silver, 2020 or newer",
+    "exact": false,
+    "seconds": 1.548,
+    "read": {
+     "keywords": [
+      "white",
+      "silver",
+      "2020",
+      "newer"
+     ]
+    }
+   },
+   {
+    "set": "held-out",
+    "kind": "exclude",
+    "message": "a nissan, not the altima",
+    "exact": false,
+    "seconds": 7.002,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "exclude",
+    "message": "2022 cars excluding bmw and lincoln",
+    "exact": true,
+    "seconds": 2.195,
+    "read": {
+     "keywords": [
+      "2022",
+      "excl. bmw",
+      "excl. lincoln",
+      "used",
+      "car dealers",
+      "search filters"
+     ]
+    }
+   },
+   {
+    "set": "held-out",
+    "kind": "exclude",
+    "message": "a silver car that isn't a mercedes",
+    "exact": false,
+    "seconds": 1.943,
+    "read": {
+     "keywords": [
+      "silver",
+      "used",
+      "car",
+      "not a mercedes",
+      "used car dealer",
+      "search filters"
+     ]
+    }
+   },
+   {
+    "set": "held-out",
+    "kind": "mileage",
+    "message": "over 150,000 km is fine, show those",
+    "exact": false,
+    "seconds": 7.044,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "mileage",
+    "message": "maximum 12k km and at least a 2020",
+    "exact": false,
+    "seconds": 7.119,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "mileage",
+    "message": "toyota that did under fifty thousand km",
+    "exact": false,
+    "seconds": 7.065,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "typo",
+    "message": "bently contenental",
+    "exact": false,
+    "seconds": 7.01,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "typo",
+    "message": "hundai or kea",
+    "exact": false,
+    "seconds": 7.012,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "typo",
+    "message": "mitsubushi bajero",
+    "exact": false,
+    "seconds": 7.068,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "arabic",
+    "message": "فورد اكسبلورر",
+    "exact": false,
+    "seconds": 7.068,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "arabic",
+    "message": "سيارة فضية",
+    "exact": false,
+    "seconds": 6.982,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "arabic",
+    "message": "رولز رويس أقل من 30000 كم",
+    "exact": false,
+    "seconds": 7.07,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "arabic",
+    "message": "أي سيارة موديل 2021",
+    "exact": false,
+    "seconds": 4.899,
+    "read": {
+     "model": [
+      "2021"
+     ],
+     "year_min": 2021,
+     "year_max": 2021,
+     "mileage_max": 1000000,
+     "keywords": [
+      "سيارة 2021",
+      "سيارة 2021 موديل",
+      "سيارة 2021 موديل",
+      "سيارة 2021 موديل"
+     ]
+    }
+   },
+   {
+    "set": "held-out",
+    "kind": "arabic",
+    "message": "لكزس أو إنفينيتي",
+    "exact": false,
+    "seconds": 7.098,
+    "read": null
+   },
+   {
+    "set": "held-out",
+    "kind": "arabic",
+    "message": "مرسيدس لكن ليس اسود",
+    "exact": false,
+    "seconds": 2.208,
+    "read": {
+     "keywords": [
+      "Mercedes",
+      "non-black",
+      "used",
+      "car",
+      "used car dealer",
+      "used car search",
+      "used car filters"
+     ]
+    }
+   },
+   {
+    "set": "held-out",
+    "kind": "arabic",
+    "message": "لاند روفر بين 2016 و 2018",
+    "exact": false,
+    "seconds": 7.184,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "plain",
+    "message": "can i see the levante",
+    "exact": false,
+    "seconds": 7.116,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "plain",
+    "message": "flying spur",
+    "exact": false,
+    "seconds": 7.073,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "plain",
+    "message": "which cars are gray",
+    "exact": false,
+    "seconds": 7.096,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "plain",
+    "message": "do you stock any tesla",
+    "exact": false,
+    "seconds": 7.526,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "plain",
+    "message": "e class from 2003 or 2004",
+    "exact": false,
+    "seconds": 7.205,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "either",
+    "message": "a cayenne or a wrangler",
+    "exact": false,
+    "seconds": 7.113,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "either",
+    "message": "volkswagen or volvo or opel",
+    "exact": true,
+    "seconds": 1.394,
+    "read": {
+     "keywords": [
+      "volkswagen",
+      "volvo",
+      "opel"
+     ]
+    }
+   },
+   {
+    "set": "fresh",
+    "kind": "either",
+    "message": "subaru or peugeot",
+    "exact": true,
+    "seconds": 1.114,
+    "read": {
+     "keywords": [
+      "subaru",
+      "peugeot"
+     ]
+    }
+   },
+   {
+    "set": "fresh",
+    "kind": "exclude",
+    "message": "a bentley that is not a continental",
+    "exact": false,
+    "seconds": 7.057,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "exclude",
+    "message": "2018 models, no mini and no bmw",
+    "exact": true,
+    "seconds": 1.785,
+    "read": {
+     "keywords": [
+      "2018",
+      "used",
+      "cars",
+      "no mini",
+      "no bmw"
+     ]
+    }
+   },
+   {
+    "set": "fresh",
+    "kind": "exclude",
+    "message": "white car, anything except mitsubishi",
+    "exact": false,
+    "seconds": 1.625,
+    "read": {
+     "keywords": [
+      "white",
+      "used",
+      "car",
+      "exclude",
+      "mitsubishi"
+     ]
+    }
+   },
+   {
+    "set": "fresh",
+    "kind": "mileage",
+    "message": "a 2022 with under 30,000 km",
+    "exact": false,
+    "seconds": 7.15,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "mileage",
+    "message": "less than 1000 km on the clock",
+    "exact": false,
+    "seconds": 7.109,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "mileage",
+    "message": "rolls royce below 45000 km since 2018",
+    "exact": false,
+    "seconds": 7.14,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "typo",
+    "message": "porshe cayene",
+    "exact": false,
+    "seconds": 7.063,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "typo",
+    "message": "mazarati",
+    "exact": false,
+    "seconds": 7.017,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "typo",
+    "message": "chevrolay camero",
+    "exact": false,
+    "seconds": 7.023,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "typo",
+    "message": "red mitsibushi",
+    "exact": false,
+    "seconds": 7.01,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "arabic",
+    "message": "كيا سبورتاج",
+    "exact": false,
+    "seconds": 7.043,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "arabic",
+    "message": "سيارة حمراء",
+    "exact": false,
+    "seconds": 7.066,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "arabic",
+    "message": "بورش أو جيب",
+    "exact": false,
+    "seconds": 7.033,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "arabic",
+    "message": "هل عندكم هوندا",
+    "exact": false,
+    "seconds": 7.076,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "arabic",
+    "message": "نيسان قبل 2020",
+    "exact": false,
+    "seconds": 7.011,
+    "read": null
+   },
+   {
+    "set": "fresh",
+    "kind": "arabic",
+    "message": "تويوتا كامري",
+    "exact": false,
+    "seconds": 7.021,
+    "read": null
+   }
+  ]
+ }
+}

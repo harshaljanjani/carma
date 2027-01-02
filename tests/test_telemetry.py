@@ -88,12 +88,12 @@ def test_exported_spans_are_nested_and_carry_no_text(database, monkeypatch):
 
 def test_warming_up_reads_each_prompt_once_and_stops_without_a_model(monkeypatch):
     read = []
-    monkeypatch.setattr(agent, "read_ahead", read.append)
+    monkeypatch.setattr(agent, "read_ahead", lambda system, step: read.append((system, step)))
     agent.warm_up()
     assert len(read) == len(set(read)) == 4
 
-    def unavailable(system):
-        read.append(system)
+    def unavailable(system, step):
+        read.append(step)
         raise agent.LLMError("no model")
 
     monkeypatch.setattr(agent, "read_ahead", unavailable)
@@ -110,3 +110,11 @@ def test_ready_only_while_the_database_answers(client, monkeypatch):
     monkeypatch.setattr(memory, "connect", no_database)
     assert client.get("/ready").status_code == 503
     assert client.get("/health").status_code == 200
+
+
+def test_the_matching_cars_arrive_before_the_words(database):
+    events = list(agent.stream_chat("cards", "cards", "show me a jeep"))
+    assert [event["type"] for event in events[:2]] == ["listings", "token"]
+    assert events[0]["listings"] == events[-1]["listings"] != []
+    greeting = list(agent.stream_chat("cards", "cards", "hello"))
+    assert "listings" not in {event["type"] for event in greeting}

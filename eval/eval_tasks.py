@@ -19,6 +19,9 @@ from experiments.manifest import save
 REPEATS = 3
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
+ARABIC_DAYS = {"monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الأربعاء", "thursday": "الخميس", "friday": "الجمعة", "saturday": "السبت"}
+SETS = ("held-out", "short")
+
 
 def day(offset):
     return datetime.datetime.now(ZONE).date() + datetime.timedelta(days=offset)
@@ -172,6 +175,26 @@ def held_out():
     ]
 
 
+def short():
+    first = open_day(1)
+    second = open_day(first)
+    soon, later = named(first), named(second)
+    return [
+        ("short", "two words each time", ["porsche?", f"{soon} 2pm", "90k", "yes"], [viewing(14, first, make="porsche")]),
+        ("short", "only a model name", ["sportage", "book it", f"{soon}", "10am", "60k", "ok"], [viewing(10, first, make="kia")]),
+        ("short", "asks, then books", ["got a genesis g90", "how old is it", f"see it {later} 3pm", "400k", "yep"],
+         [viewing(15, second, make="genesis")]),
+        ("short", "only looks", ["ferrari", "mileage?", "nice", "bye"], []),
+        ("short", "short arabic", ["ابي دودج", f"احجزها {ARABIC_DAYS[soon]} الساعة 5 مساء", "90 ألف", "نعم"],
+         [viewing(17, first, make="dodge")]),
+        ("short", "only an arabic name", ["بورش", "كم ماشية؟", f"book it {soon} 1pm, budget 90k", "ايوه"],
+         [viewing(13, first, make="porsche")]),
+        ("short", "arabic, then no", ["عندكم جيب؟", f"book it {soon} 1pm, budget 90k", "لا"], []),
+        ("short", "switches with one word", ["volvo", f"book it {soon} 11am, budget 100k", "مازدا", f"{soon} 11am", "yes"],
+         [viewing(11, first, make="mazda")]),
+    ]
+
+
 def matches(row, expected):
     start, listing = row["starts_at"].astimezone(ZONE), get_listing(row["listing_id"])
     right_car = all(getattr(listing, field) == value for field, value in expected["car"].items())
@@ -199,10 +222,11 @@ def attempt(turns, expected):
 
 
 if __name__ == "__main__":
-    hidden = "--held-out" in sys.argv
-    name, model = [*[a for a in sys.argv[1:] if a != "--held-out"], None][:2]
+    wanted = next((name for name in SETS if f"--{name}" in sys.argv), None)
+    name, model = [*[a for a in sys.argv[1:] if not a.startswith("--")], None][:2]
+    tasks = {None: cases, "held-out": held_out, "short": short}[wanted]()
     results = []
-    for kind, title, turns, expected in held_out() if hidden else cases():
+    for kind, title, turns, expected in tasks:
         tries = [attempt(turns, expected) for _ in range(REPEATS)]
         wins = sum(t["passed"] for t in tries)
         results.append({"kind": kind, "task": title, "wins": wins, "tries": tries})
@@ -212,4 +236,4 @@ if __name__ == "__main__":
     print(f"{len(promises)} false booking promises", *[p[:160] for p in promises[:4]], sep="\n  ")
     print(f"{name}: {sum(r['wins'] for r in results)}/{total * REPEATS} attempts right, "
           f"{sum(r['wins'] == REPEATS for r in results)}/{total} tasks right every time")
-    print(save(f"tasks-{'held-out-' if hidden else ''}{name}", {"model": model, "repeats": REPEATS}, results, ["openai"]))
+    print(save(f"tasks-{f'{wanted}-' if wanted else ''}{name}", {"model": model, "repeats": REPEATS}, results, ["openai"]))

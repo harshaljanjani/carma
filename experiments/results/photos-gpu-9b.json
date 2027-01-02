@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "ran_at": "2026-12-16T22:33:53+00:00",
-    "code_version": "c786006",
+    "ran_at": "2026-12-16T23:25:23+00:00",
+    "code_version": "eeab982",
     "uncommitted_changes": true,
     "python": "3.12.13",
     "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
@@ -35,6 +35,56 @@
         "not labelled": 8
       }
     },
+    "searches": [
+      {
+        "color": "white",
+        "cars": 29,
+        "found_before": 6,
+        "wrong_before": 0,
+        "found_after": 27,
+        "wrong_after": 0
+      },
+      {
+        "color": "black",
+        "cars": 22,
+        "found_before": 2,
+        "wrong_before": 0,
+        "found_after": 20,
+        "wrong_after": 1
+      },
+      {
+        "color": "gray",
+        "cars": 10,
+        "found_before": 3,
+        "wrong_before": 0,
+        "found_after": 8,
+        "wrong_after": 0
+      },
+      {
+        "color": "silver",
+        "cars": 13,
+        "found_before": 5,
+        "wrong_before": 0,
+        "found_after": 11,
+        "wrong_after": 1
+      },
+      {
+        "color": "blue",
+        "cars": 11,
+        "found_before": 2,
+        "wrong_before": 0,
+        "found_after": 9,
+        "wrong_after": 1
+      },
+      {
+        "color": "red",
+        "cars": 6,
+        "found_before": 1,
+        "wrong_before": 0,
+        "found_after": 5,
+        "wrong_after": 0
+      }
+    ],
     "rows": [
       {
         "car": "2: 2019 Mercedes-Benz C-Class",
